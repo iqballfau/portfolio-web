@@ -518,6 +518,12 @@ const EXPERIENCE = [
   },
 ];
 
+/* Each project's detail-page hero image is loaded automatically from
+   assets/images/pictpro/<code>.png (e.g. PRJ-04.png). If the file doesn't
+   exist yet, the image frame hides itself — no broken-image icon.
+   Optional field: imageRatio: "7 / 12" — overrides the default 12/7
+   (landscape) frame ratio for a specific project, e.g. a portrait
+   mobile-app screenshot. */
 const PROJECTS = [
   {
     id: "mac-centralized-platform",
@@ -1435,6 +1441,17 @@ function renderProjectDetail() {
   el.innerHTML = `
     <span class="card-tag">${project.code}</span>
     <h1 class="detail-title reveal">${escapeHtml(project.title[currentLang])}</h1>
+
+    <figure class="detail-image-frame reveal" style="${project.imageRatio ? `--img-ratio: ${project.imageRatio};` : ""}">
+      <img
+        src="assets/images/pictpro/${project.code}.png"
+        alt="${escapeHtml(project.title[currentLang])}"
+        class="detail-image"
+        loading="lazy"
+        onerror="this.closest('.detail-image-frame').classList.add('detail-image-frame--empty')"
+      />
+      <span class="detail-image-tag mono-tag">${project.code}</span>
+    </figure>
 
     <div class="detail-meta reveal">
       <div><span class="meta-label">${t("projects.company")}</span><span>${escapeHtml(project.company)}</span></div>

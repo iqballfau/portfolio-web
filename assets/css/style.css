@@ -506,6 +506,44 @@ a {
   margin: 14px 0 20px;
   line-height: 1.3;
 }
+
+/* Detail hero image — ratio adjustable per project via --img-ratio inline
+   style (see script.js), defaults to a 12:7 landscape (dashboard/screenshot
+   friendly). Swap to e.g. 7 / 12 for a portrait shot (mobile app screens). */
+.detail-image-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--img-ratio, 12 / 7);
+  overflow: hidden;
+  margin: 0 0 32px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--paper-alt);
+}
+.detail-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.detail-image-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+/* Hide the whole frame cleanly when a project has no image yet */
+.detail-image-frame--empty {
+  display: none;
+}
+
 .detail-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
