@@ -1442,7 +1442,7 @@ function renderProjectDetail() {
 
     <figure class="detail-image-frame reveal">
       <img
-        src="assets/images/pictpro/${project.code}.png"
+        src="assets/images/pictpro/${project.code}.webp"
         alt="${escapeHtml(project.title[currentLang])}"
         class="detail-image"
         loading="lazy"
