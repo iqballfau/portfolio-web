@@ -1441,13 +1441,16 @@ function renderProjectDetail() {
     <h1 class="detail-title reveal">${escapeHtml(project.title[currentLang])}</h1>
 
     <figure class="detail-image-frame reveal">
-      <img
-        src="assets/images/pictpro/${project.code}.webp"
-        alt="${escapeHtml(project.title[currentLang])}"
-        class="detail-image"
-        loading="lazy"
-        onerror="this.closest('.detail-image-frame').classList.add('detail-image-frame--empty')"
-      />
+      <picture>
+        <source srcset="assets/images/pictpro/${project.code}.webp" type="image/webp" />
+        <img
+          src="assets/images/pictpro/${project.code}.png"
+          alt="${escapeHtml(project.title[currentLang])}"
+          class="detail-image"
+          loading="lazy"
+          onerror="this.closest('.detail-image-frame').classList.add('detail-image-frame--empty')"
+        />
+      </picture>
       <span class="detail-image-tag mono-tag">${project.code}</span>
     </figure>
 
