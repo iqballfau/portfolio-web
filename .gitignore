@@ -1,0 +1,15 @@
+# Dependencies & local tooling
+node_modules/
+.npm/
+*.log
+
+# Local originals for image regeneration (restore from git history, see README)
+src/images/originals/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.bak
