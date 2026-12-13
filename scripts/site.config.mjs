@@ -19,6 +19,10 @@ export const SITE = {
     "assets/fonts/space-grotesk-latin-700-normal.woff2",
   ],
 
+  /* Commit that still holds the full-size image originals (pre-overhaul
+     baseline, tag v0-baseline). Used by `npm run images`. */
+  imageSourceRef: "9ccf96c",
+
   /* Widest profile variant used for the small CV portrait. */
   profileSmallMaxWidth: 200,
 

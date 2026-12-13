@@ -9,7 +9,7 @@
     <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.370993a224.css" />
-    <script src="assets/js/app.ce04423ceb.js" defer></script>
+    <script src="assets/js/app.a39d6c8660.js" defer></script>
   </head>
   <body class="font-body bg-paper text-ink">
 
@@ -69,7 +69,7 @@
 
               <div class="flex flex-wrap items-center gap-4 mb-8">
                 <a
-                  href="cv.html"
+                  href="assets/documents/Iqbal-Fauzan_CV_DE.pdf" data-lang-href="assets/documents/Iqbal-Fauzan_CV_{LANG}.pdf" download
                   class="btn bg-black text-white border-black hover:bg-white hover:text-black px-6 py-2.5 rounded-md font-medium transition-colors"
                   data-i18n="hero.ctaCV"
                 >Lebenslauf herunterladen</a>
@@ -89,11 +89,12 @@
             <!-- Image column -->
             <div class="relative z-0 w-full md:w-[50%] md:-ml-12 mt-8 md:mt-0 flex justify-center md:justify-end shrink-0">
               <picture>
-                
+                <source type="image/avif" srcset="assets/images/profile/profile-192.avif 192w, assets/images/profile/profile-480.avif 480w, assets/images/profile/profile-960.avif 960w" sizes="(min-width: 768px) 420px, min(360px, calc(100vw - 48px))" />
+                <source type="image/webp" srcset="assets/images/profile/profile-192.webp 192w, assets/images/profile/profile-480.webp 480w, assets/images/profile/profile-960.webp 960w" sizes="(min-width: 768px) 420px, min(360px, calc(100vw - 48px))" />
                 <img
-                  src="assets/images/profile/profile.webp"
-                  width="3303"
-                  height="3536"
+                  src="assets/images/profile/profile-960.webp"
+                  width="960"
+                  height="1028"
                   alt="Iqbal Fauzan"
                   class="hero-img-mask w-full max-w-[360px] md:max-w-[420px] h-auto object-contain object-bottom pointer-events-none"
                   decoding="async"

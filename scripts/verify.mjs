@@ -254,7 +254,39 @@ async function browserChecks(files) {
 function extraA11yPaths(files) {
   return files.map(urlPath).filter((p) => ["/impressum", "/datenschutz"].includes(p));
 }
-async function extraBrowserChecks() {}
+async function extraBrowserChecks({ newPage, ok, section, BASE }) {
+  section("Performance budget (uncompressed bytes, local server)");
+  for (const [path, width, budget] of [
+    ["/", 390, 450_000],
+    ["/", 1440, 500_000],
+    ["/projects/mac-centralized-platform", 390, 400_000],
+    ["/cv", 1440, 350_000],
+  ]) {
+    const { ctx, page } = await newPage({ viewport: { width, height: 800 }, deviceScaleFactor: 2 });
+    await page.goto(BASE + path, { waitUntil: "networkidle" });
+    const r = await page.evaluate(() => {
+      const res = performance.getEntriesByType("resource");
+      const nav = performance.getEntriesByType("navigation")[0];
+      const total = res.reduce((s, e) => s + e.decodedBodySize, nav.decodedBodySize);
+      const imgs = [...document.images].map((i) => ({
+        src: i.currentSrc.split("/").pop(),
+        lazy: i.loading,
+        prio: i.getAttribute("fetchpriority"),
+        hasDims: i.hasAttribute("width") && i.hasAttribute("height"),
+        top: i.getBoundingClientRect().top,
+      }));
+      return { total, imgs, n: res.length };
+    });
+    ok(r.total <= budget, `${path} @${width}: ${r.total} bytes > budget ${budget}`);
+    ok(r.imgs.every((i) => i.hasDims), `${path}: every <img> has width/height`);
+    const firstVisible = r.imgs.filter((i) => i.top < 800 && i.src)[0];
+    if (firstVisible)
+      ok(firstVisible.lazy !== "lazy" && firstVisible.prio === "high", `${path}: above-the-fold image not lazy + fetchpriority=high (${JSON.stringify(firstVisible)})`);
+    if (path === "/") ok(/profile-960\.avif$/.test(r.imgs[0].src), `${path} @${width}x2: hero uses 960 AVIF (${r.imgs[0].src})`);
+    console.log(`  ${path} @${width}: ${(r.total / 1024).toFixed(0)} KB, ${r.n + 1} requests`);
+    await ctx.close();
+  }
+}
 
 const files = staticChecks();
 await browserChecks(files);

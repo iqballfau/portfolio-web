@@ -9,7 +9,7 @@
     <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.370993a224.css" />
-    <script src="assets/js/app.ce04423ceb.js" defer></script>
+    <script src="assets/js/app.a39d6c8660.js" defer></script>
   </head>
   <body class="font-body bg-paper text-ink">
 
@@ -55,11 +55,12 @@
           <div class="photo-frame photo-frame-sm">
             <div class="photo-frame-ring" aria-hidden="true"></div>
             <picture>
-                
+                <source type="image/avif" srcset="assets/images/profile/profile-192.avif 192w" sizes="84px" />
+                <source type="image/webp" srcset="assets/images/profile/profile-192.webp 192w" sizes="84px" />
                 <img
-                  src="assets/images/profile/profile.webp"
-                  width="3303"
-                  height="3536"
+                  src="assets/images/profile/profile-192.webp"
+                  width="192"
+                  height="206"
                   alt="Iqbal Fauzan"
                   class="photo-frame-img"
                   decoding="async"
@@ -77,8 +78,12 @@
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
-          
-          <button type="button" data-action="print" class="btn btn-primary" data-i18n="cv.print">Drucken / als PDF speichern</button>
+          <a
+            href="assets/documents/Iqbal-Fauzan_CV_DE.pdf" data-lang-href="assets/documents/Iqbal-Fauzan_CV_{LANG}.pdf" download
+            class="btn btn-primary"
+            data-i18n="cv.download"
+          >PDF herunterladen</a>
+          <button type="button" data-action="print" class="btn btn-outline" data-i18n="cv.print">Drucken / als PDF speichern</button>
         </div>
       </div>
       <p class="text-xs text-inkmuted mb-10 no-print" data-i18n="cv.hint">Nutzen Sie die Druckfunktion Ihres Browsers (Strg/Cmd + P), um dies als PDF zu speichern.</p>
@@ -86,11 +91,12 @@
       <div class="hidden print:flex items-center gap-5 mb-8">
         <div class="photo-frame photo-frame-sm">
           <picture>
-                
+                <source type="image/avif" srcset="assets/images/profile/profile-192.avif 192w" sizes="84px" />
+                <source type="image/webp" srcset="assets/images/profile/profile-192.webp 192w" sizes="84px" />
                 <img
-                  src="assets/images/profile/profile.webp"
-                  width="3303"
-                  height="3536"
+                  src="assets/images/profile/profile-192.webp"
+                  width="192"
+                  height="206"
                   alt="Iqbal Fauzan"
                   class="photo-frame-img"
                   decoding="async"
