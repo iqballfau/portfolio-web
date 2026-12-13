@@ -288,7 +288,57 @@ async function extraBrowserChecks({ newPage, ok, section, BASE }) {
   }
 }
 
+/* ---------------- SEO checks ---------------- */
+function seoChecks(files) {
+  section("SEO (canonical, OG, JSON-LD, sitemap, robots)");
+  const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  ok(locs.length >= 3, "sitemap has URLs");
+  ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap), "sitemap has lastmod");
+  const robots = readFileSync(join(ROOT, "robots.txt"), "utf8");
+  ok(robots.includes(`Sitemap: ${SITE.origin}/sitemap.xml`), "robots.txt references sitemap");
+  const titles = new Map();
+  const descs = new Map();
+  for (const f of files) {
+    const rel = relative(ROOT, f);
+    const html = readFileSync(f, "utf8");
+    const noindex = /<meta name="robots" content="noindex"/.test(html);
+    const path = urlPath(f);
+    if (noindex) {
+      ok(!locs.includes(SITE.origin + path), `${rel}: noindex page listed in sitemap`);
+      continue;
+    }
+    ok(locs.includes(SITE.origin + path), `${rel}: indexable page missing from sitemap`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    ok(canonical === SITE.origin + path, `${rel}: canonical ${canonical}`);
+    for (const prop of ["og:title", "og:description", "og:url", "og:image", "og:type", "twitter:card"]) {
+      ok(new RegExp(`(property|name)="${prop}" content="[^"]+"`).test(html), `${rel}: ${prop}`);
+    }
+    const og = html.match(/property="og:image" content="([^"]+)"/)?.[1] || "";
+    ok(existsSync(join(ROOT, og.replace(SITE.origin, ""))), `${rel}: og:image file exists (${og})`);
+    const ld = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1];
+    try {
+      const data = JSON.parse(ld);
+      ok(Array.isArray(data["@graph"]) && data["@graph"].length > 0, `${rel}: JSON-LD @graph`);
+    } catch {
+      fail(`${rel}: JSON-LD missing or invalid`);
+    }
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    ok(!titles.has(title), `${rel}: duplicate <title> with ${titles.get(title)}`);
+    ok(!descs.has(desc), `${rel}: duplicate description with ${descs.get(desc)}`);
+    titles.set(title, rel);
+    descs.set(desc, rel);
+  }
+  for (const loc of locs) {
+    const path = loc.replace(SITE.origin, "");
+    const file = path === "/" ? "index.html" : path.slice(1) + ".html";
+    ok(existsSync(join(ROOT, file)), `sitemap URL without file: ${loc}`);
+  }
+}
+
 const files = staticChecks();
+seoChecks(files);
 await browserChecks(files);
 console.log(`\n${passes} checks passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

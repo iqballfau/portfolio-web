@@ -1,6 +1,7 @@
 /* Site-wide build configuration. */
 export const SITE = {
   origin: "https://iqbalfauzan.my.id",
+  themeColor: "#fafaf8",
   /* Order = order of the language buttons. defaultLang is the language
      every page is pre-rendered in (and the fallback for detection). */
   langs: ["de", "en", "id"],
@@ -30,7 +31,7 @@ export const SITE = {
   cvPdf: "assets/documents/Iqbal-Fauzan_CV_{LANG}.pdf",
 
   features: {
-    seo: false,
+    seo: true,
     legal: false,
   },
 };

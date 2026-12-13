@@ -245,7 +245,9 @@ async function main() {
     const out = pg.fn(d, ctx);
     Object.assign(ctx, out);
     if (pg.noindex) ctx.noindex = true;
-    ctx.seoHead = SITE.features.seo ? seoHead(d, ctx, pg, SITE, perLang) : "";
+    if (pg.noindex) pg.noindex = true;
+    else if (ctx.noindex) pg.noindex = true;
+    ctx.seoHead = SITE.features.seo ? seoHead(d, ctx, pg, SITE) : "";
     write(p(pg.file), layout(d, ctx));
     written.push(pg);
   }
@@ -254,9 +256,10 @@ async function main() {
   cleanHashed(p("projects"), /\.html$/, keep);
 
   if (SITE.features.seo) {
-    const { sitemap, robots } = await import("./lib/seo.mjs");
+    const { sitemap, robots, webmanifest } = await import("./lib/seo.mjs");
     write(p("sitemap.xml"), sitemap(written, SITE, date));
     write(p("robots.txt"), robots(SITE));
+    write(p("site.webmanifest"), webmanifest(d, SITE));
   }
   log(`wrote ${written.length} pages, build date ${date}`);
 }
