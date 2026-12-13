@@ -212,6 +212,7 @@ async function main() {
     process.exit(2);
   }
   if (missingLegal.length) log(`legal pages are drafts (noindex): missing ${missingLegal.join(", ")}`);
+  if (content.draftProjects.length) log(`draft projects not published: ${content.draftProjects.join(", ")}`);
   const images = await imageManifest();
   const perLang = Object.fromEntries(
     SITE.langs.map((l) => [l, contentFor(content, l, SITE.langs, images)]),

@@ -53,7 +53,8 @@ portfolio-web/
 │   ├── js/render.js          HTML render functions, shared by build (Node) and browser
 │   ├── js/main.js            browser logic: language detection/switching, nav, reveal, image fallback
 │   └── styles/site.css       Tailwind entry: design tokens, @font-face, site components
-├── scripts/                  build, serve, verify, images, og, pdf, site.config.mjs
+├── scripts/                  build, serve, verify, images, og, pdf, dist, new-project, site.config.mjs
+├── .github/workflows/        check.yml (CI: rebuild must match the commit, then verify)
 │
 ├── index.html  projects.html  cv.html  project.html  404.html  impressum.html  datenschutz.html
 ├── projects/<id>.html        one static, indexable page per project      ┐
@@ -67,6 +68,7 @@ portfolio-web/
 ├── assets/icons/             apple-touch-icon, manifest icons    ← npm run og
 ├── assets/documents/         Iqbal-Fauzan_CV_{DE,EN,ID}.pdf      ← npm run pdf
 ├── _headers                  Cloudflare headers (CSP, security, caching)   (hand-written)
+├── _redirects                blocks source paths (302 → /404)               ← npm run build
 ├── .assetsignore             files Workers static assets must not serve     (hand-written)
 └── favicon.ico
 ```
@@ -104,8 +106,66 @@ Never edit generated files by hand: the next build overwrites them.
 - **CV.** `cv.html` stays a text page with a print stylesheet. "Download CV" downloads the
   PDF for the active language; "Print / save PDF" remains available.
 - **Privacy by construction.** There are no cookies, no tracking, and no third-party
-  requests: fonts are self-hosted and no CDN scripts are loaded. The phone number and date
-  of birth are not included in the browser data files.
+  requests: fonts are self-hosted and no CDN scripts are loaded. E-mail and phone are not
+  in the browser data files and not in the HTML as plain text: they are stored encoded in
+  `data-contact` and decoded by JavaScript (with an obfuscated `[at]` fallback in
+  `<noscript>`). This keeps simple harvesters away; it is not a security boundary, and the
+  CV PDFs contain the contact details on purpose.
+
+## Common tasks
+
+### Add a project
+
+```bash
+npm run new-project -- plc-gateway-retrofit
+```
+
+This appends a skeleton to `src/data/projects.json` with the next code (`PRJ-14`, …), empty
+texts in every language and `"draft": true`. Drafts are ignored by the build. Fill in
+`period` (`"MM/YYYY — MM/YYYY"`, or `"MM/YYYY — Present"`; "Present" is translated by the UI
+key `experience.present`), `company`, `role`, `title`, `summary`, `description`,
+`responsibilities`, `tech`, and `featured` (home page). Optional image: save it as
+`src/images/originals/assets/images/pictpro/PRJ-14.png` and run `npm run images`. Then
+delete the `"draft": true` line and run `npm run og && npm run build && npm run verify`.
+The page appears at `/projects/<id>` and in the sitemap.
+
+### Change the photo
+
+Save the new portrait as `src/images/originals/assets/images/profile/profile.webp` (or
+replace that file; at least 960 px wide), then `npm run images`, `npm run og` (the social
+preview uses it) and `npm run build`. `src/images/originals/` is git-ignored: keep the
+original somewhere safe.
+
+### Update the CV PDFs
+
+The PDFs are printed from `cv.html`, so they always match the site: edit
+`src/data/*.json`, then `npm run pdf` (prints DE/EN/ID to
+`assets/documents/Iqbal-Fauzan_CV_<LANG>.pdf` and rebuilds). Open the three PDFs before
+committing. To ship a hand-made PDF instead, replace the file under the same name and do
+not run `npm run pdf` afterwards (it would overwrite it).
+
+### Add a language
+
+1. `scripts/site.config.mjs`: add the code to `langs` (order = button order) and a name to
+   `langNames`.
+2. `src/data/ui.json`: add a full block for the new code (copy `en`).
+3. Every translatable field in `src/data/*.json` must get the new key: a field is only
+   treated as translated when its keys are **exactly** the site languages. Fields still
+   missing it are rendered as raw objects, so translate everything before building.
+4. `scripts/lib/seo.mjs`: add the Open Graph locale to `LOCALES` (e.g. `fr: "fr_FR"`).
+5. `npm run build && npm run pdf && npm run verify`. Browser detection picks the new
+   language automatically when `navigator.language` starts with its code.
+
+## Continuous integration
+
+`.github/workflows/check.yml` runs on every push and pull request: `npm ci`, installs
+Chromium and `pdftotext`, runs `npm run build`, **fails if the build changed any committed
+file** (the output was not rebuilt or not committed), then runs `npm run verify`.
+
+If it fails at "Committed output is up to date": run `npm run build` locally, commit the
+changed files, push. The build date comes from the last commit touching `src/` or
+`scripts/`, so build after committing source changes on the same day, or rebuild and
+commit again if the job reports a changed date.
 
 ## Deployment (Cloudflare)
 
@@ -194,3 +254,27 @@ The Impressum and Datenschutzerklärung read every owner-specific value from
 5. Have the legal text reviewed. The template describes the technical facts of this site;
    it is not legal advice.
 6. Merge into `main` (see "Merge & rollback").
+
+## Merge & rollback
+
+The overhaul lives on the branch `overhaul/system`; `main` is unchanged until you merge.
+
+```bash
+git fetch origin
+git checkout main
+git pull --ff-only origin main
+git merge --no-ff origin/overhaul/system -m "Merge overhaul/system"
+git push origin main
+```
+
+Roll back after merging (creates a new commit, no history rewrite):
+
+```bash
+git checkout main
+git revert -m 1 <merge-commit-hash>
+git push origin main
+```
+
+Or in the Cloudflare dashboard: Workers & Pages → the project → Deployments → a previous
+deployment → "Rollback to this deployment" (instant, does not touch git). The pre-overhaul
+state is commit `9ccf96c` (tag `v0-baseline`).

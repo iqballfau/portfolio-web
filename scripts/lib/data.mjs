@@ -13,9 +13,13 @@ const NAMES = [
   "languages",
 ];
 
+/* Projects with "draft": true (e.g. fresh from `npm run new-project`)
+   are kept in the JSON but left out of every page, sitemap and image. */
 export function loadContent(dir) {
   const out = {};
   for (const n of NAMES) out[n] = JSON.parse(readFileSync(join(dir, `${n}.json`), "utf8"));
+  out.draftProjects = out.projects.filter((p) => p.draft).map((p) => p.id);
+  out.projects = out.projects.filter((p) => !p.draft);
   return out;
 }
 

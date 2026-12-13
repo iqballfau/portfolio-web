@@ -57,10 +57,10 @@ function detectLang() {
   const stored = readStoredLang();
   if (stored) return stored;
   const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-  const code = nav.toLowerCase();
-  if (code.startsWith("de")) return "de";
-  if (code.startsWith("id") || code.startsWith("in")) return "id";
-  if (code) return "en";
+  let base = nav.toLowerCase().split("-")[0];
+  if (base === "in") base = "id"; // legacy code for Indonesian
+  if (LANGS.includes(base)) return base;
+  if (base) return LANGS.includes("en") ? "en" : DEFAULT_LANG;
   return DEFAULT_LANG;
 }
 

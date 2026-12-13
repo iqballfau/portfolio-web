@@ -30,21 +30,25 @@ function readOriginal(path) {
   }
 }
 
+/* Originals in `dir`: the local folder plus the ones in git history
+   (local files win, see readOriginal), so adding one new image locally
+   does not drop the variants of all the others. */
 function listOriginals(dir) {
   const local = join(ORIG, dir);
-  if (existsSync(local)) return readdirSync(local).map((f) => `${dir}/${f}`);
+  const names = new Set(existsSync(local) ? readdirSync(local) : []);
   try {
-    return execFileSync("git", ["ls-tree", "--name-only", `${SITE.imageSourceRef}:${dir}`], {
+    execFileSync("git", ["ls-tree", "--name-only", `${SITE.imageSourceRef}:${dir}`], {
       cwd: ROOT,
       encoding: "utf8",
     })
       .trim()
       .split("\n")
       .filter(Boolean)
-      .map((f) => `${dir}/${f}`);
+      .forEach((f) => names.add(f));
   } catch {
-    return [];
+    // no git history available: local files only
   }
+  return [...names].sort().map((f) => `${dir}/${f}`);
 }
 
 async function variant(buf, width, out, format) {
