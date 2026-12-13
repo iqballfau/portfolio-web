@@ -1,0 +1,58 @@
+# Checks that the committed site matches its sources and passes QA.
+# The site is built locally and the output is committed; this job
+# rebuilds it and fails if the rebuild differs from the commit
+# (someone forgot `npm run build`), then runs `npm run verify`.
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history: the build date (footer, sitemap lastmod) is the
+          # date of the last commit touching src/ or scripts/.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          # The browser is installed with its system libraries below.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Install Chromium and pdftotext
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Build
+        run: npm run build
+
+      - name: Committed output is up to date
+        run: |
+          git add --intent-to-add --all
+          if ! git diff --exit-code --stat; then
+            echo "::error::The committed site differs from a fresh build. Run 'npm run build' and commit the result."
+            git diff | head -200
+            exit 1
+          fi
+
+      - name: Verify
+        run: npm run verify

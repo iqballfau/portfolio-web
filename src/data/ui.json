@@ -1,0 +1,392 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "skills": "Skills",
+      "experience": "Experience",
+      "projects": "Projects",
+      "contact": "Contact",
+      "cv": "CV",
+      "skip": "Skip to content",
+      "label": "Main navigation",
+      "menu": "Menu",
+      "language": "Language"
+    },
+    "hero": {
+      "eyebrow": "IOT & AUTOMATION ENGINEER",
+      "tagline": "Bridging OT & IT for Industry 4.0",
+      "status": "Open to new opportunities",
+      "ctaProjects": "View Projects",
+      "ctaCV": "Download CV",
+      "greeting": "hi, i’m"
+    },
+    "about": {
+      "label": "REC.01 — ABOUT",
+      "heading": "About me",
+      "stackLabel": "Primary stack"
+    },
+    "skills": {
+      "label": "REC.02 — SKILLS",
+      "heading": "Technical skills"
+    },
+    "experience": {
+      "label": "REC.03 — EXPERIENCE",
+      "heading": "Work history",
+      "current": "Present",
+      "stackLabel": "Tech stack",
+      "present": "Present"
+    },
+    "projects": {
+      "label": "REC.04 — PROJECTS",
+      "heading": "Featured projects",
+      "headingAll": "All projects",
+      "subheadingAll": "Full documentation of industrial IoT & automation projects I've worked on.",
+      "viewAll": "View all projects →",
+      "viewDetail": "View detail →",
+      "backToProjects": "← All projects",
+      "nextProject": "Next project →",
+      "role": "Role",
+      "company": "Company",
+      "period": "Period",
+      "description": "Description",
+      "responsibilities": "Responsibilities & technical tasks",
+      "technologies": "Technologies",
+      "notFound": "Project not found.",
+      "notFoundTitle": "Project not found",
+      "pagination": "Project navigation",
+      "noscript": "Please enable JavaScript to view this project, or open the project list."
+    },
+    "education": {
+      "label": "REC.05 — EDUCATION",
+      "heading": "Education"
+    },
+    "certifications": {
+      "label": "REC.06 — CERTIFICATIONS",
+      "heading": "Certifications & achievements"
+    },
+    "languages": {
+      "label": "REC.07 — LANGUAGES",
+      "heading": "Languages"
+    },
+    "contact": {
+      "label": "REC.08 — CONTACT",
+      "heading": "Let's connect",
+      "body": "Open to discussing IoT, industrial automation, or other collaboration opportunities.",
+      "emailCta": "Send an email"
+    },
+    "cv": {
+      "hint": "Use your browser's print function (Ctrl/Cmd + P) to save this as a PDF.",
+      "print": "Print / save PDF",
+      "download": "Download PDF"
+    },
+    "footer": {
+      "drawnBy": "DRAWN BY",
+      "date": "DATE",
+      "rev": "REV",
+      "rights": "All rights reserved.",
+      "legal": "LEGAL",
+      "imprint": "Imprint",
+      "privacy": "Privacy"
+    },
+    "notFound": {
+      "heading": "Page not found",
+      "body": "The page you are looking for does not exist or has been moved.",
+      "home": "Back to home",
+      "projects": "View projects"
+    },
+    "meta": {
+      "home": {
+        "title": "Iqbal Fauzan — IoT & Automation Engineer",
+        "description": "Portfolio of Iqbal Fauzan, an IoT & Automation Engineer focused on OT/IT integration, industrial networking, and factory digitalization."
+      },
+      "projects": {
+        "title": "Projects — Iqbal Fauzan",
+        "description": "Complete list of IoT & industrial automation projects by Iqbal Fauzan."
+      },
+      "project": {
+        "title": "Project detail — Iqbal Fauzan"
+      },
+      "cv": {
+        "title": "CV — Iqbal Fauzan",
+        "description": "Curriculum vitae of Iqbal Fauzan, IoT & Automation Engineer: experience, education, certifications, skills, and languages."
+      },
+      "notFound": {
+        "title": "Page not found — Iqbal Fauzan",
+        "description": "This page does not exist."
+      },
+      "imprint": {
+        "title": "Imprint — Iqbal Fauzan",
+        "description": "Legal notice (Impressum) for iqbalfauzan.my.id."
+      },
+      "privacy": {
+        "title": "Privacy policy — Iqbal Fauzan",
+        "description": "Privacy policy (Datenschutzerklärung) for iqbalfauzan.my.id.",
+        "heading": "Privacy policy"
+      }
+    },
+    "legal": {
+      "note": "This legal information is provided in German only."
+    }
+  },
+  "de": {
+    "nav": {
+      "home": "Startseite",
+      "about": "Über mich",
+      "skills": "Fähigkeiten",
+      "experience": "Erfahrung",
+      "projects": "Projekte",
+      "contact": "Kontakt",
+      "cv": "Lebenslauf",
+      "skip": "Zum Inhalt springen",
+      "label": "Hauptnavigation",
+      "menu": "Menü",
+      "language": "Sprache"
+    },
+    "hero": {
+      "eyebrow": "IOT & AUTOMATION ENGINEER",
+      "tagline": "OT & IT für Industrie 4.0 verbinden",
+      "status": "Offen für neue Möglichkeiten",
+      "ctaProjects": "Projekte ansehen",
+      "ctaCV": "Lebenslauf herunterladen",
+      "greeting": "hallo, ich bin"
+    },
+    "about": {
+      "label": "REC.01 — ÜBER MICH",
+      "heading": "Über mich",
+      "stackLabel": "Kerntechnologien"
+    },
+    "skills": {
+      "label": "REC.02 — FÄHIGKEITEN",
+      "heading": "Technische Fähigkeiten"
+    },
+    "experience": {
+      "label": "REC.03 — ERFAHRUNG",
+      "heading": "Berufserfahrung",
+      "current": "Aktuell",
+      "stackLabel": "Technologien",
+      "present": "heute"
+    },
+    "projects": {
+      "label": "REC.04 — PROJEKTE",
+      "heading": "Ausgewählte Projekte",
+      "headingAll": "Alle Projekte",
+      "subheadingAll": "Vollständige Dokumentation der industriellen IoT- und Automatisierungsprojekte, an denen ich gearbeitet habe.",
+      "viewAll": "Alle Projekte ansehen →",
+      "viewDetail": "Details ansehen →",
+      "backToProjects": "← Alle Projekte",
+      "nextProject": "Nächstes Projekt →",
+      "role": "Rolle",
+      "company": "Unternehmen",
+      "period": "Zeitraum",
+      "description": "Beschreibung",
+      "responsibilities": "Verantwortlichkeiten & technische Aufgaben",
+      "technologies": "Technologien",
+      "notFound": "Projekt nicht gefunden.",
+      "notFoundTitle": "Projekt nicht gefunden",
+      "pagination": "Projektnavigation",
+      "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste."
+    },
+    "education": {
+      "label": "REC.05 — AUSBILDUNG",
+      "heading": "Ausbildung"
+    },
+    "certifications": {
+      "label": "REC.06 — ZERTIFIZIERUNGEN",
+      "heading": "Zertifizierungen & Erfolge"
+    },
+    "languages": {
+      "label": "REC.07 — SPRACHEN",
+      "heading": "Sprachen"
+    },
+    "contact": {
+      "label": "REC.08 — KONTAKT",
+      "heading": "Lass uns in Kontakt treten",
+      "body": "Offen für Gespräche über IoT, industrielle Automatisierung oder andere Kooperationsmöglichkeiten.",
+      "emailCta": "E-Mail senden"
+    },
+    "cv": {
+      "hint": "Nutzen Sie die Druckfunktion Ihres Browsers (Strg/Cmd + P), um dies als PDF zu speichern.",
+      "print": "Drucken / als PDF speichern",
+      "download": "PDF herunterladen"
+    },
+    "footer": {
+      "drawnBy": "ERSTELLT VON",
+      "date": "DATUM",
+      "rev": "REV",
+      "rights": "Alle Rechte vorbehalten.",
+      "legal": "RECHTLICHES",
+      "imprint": "Impressum",
+      "privacy": "Datenschutz"
+    },
+    "notFound": {
+      "heading": "Seite nicht gefunden",
+      "body": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+      "home": "Zur Startseite",
+      "projects": "Projekte ansehen"
+    },
+    "meta": {
+      "home": {
+        "title": "Iqbal Fauzan — IoT & Automation Engineer",
+        "description": "Portfolio von Iqbal Fauzan, IoT- & Automatisierungsingenieur mit Schwerpunkt OT/IT-Integration, industrielle Netzwerke und Fabrikdigitalisierung."
+      },
+      "projects": {
+        "title": "Projekte — Iqbal Fauzan",
+        "description": "Vollständige Liste der IoT- und Industrieautomatisierungsprojekte von Iqbal Fauzan."
+      },
+      "project": {
+        "title": "Projektdetails — Iqbal Fauzan"
+      },
+      "cv": {
+        "title": "Lebenslauf — Iqbal Fauzan",
+        "description": "Lebenslauf von Iqbal Fauzan, IoT- & Automatisierungsingenieur: Berufserfahrung, Ausbildung, Zertifizierungen, Fähigkeiten und Sprachen."
+      },
+      "notFound": {
+        "title": "Seite nicht gefunden — Iqbal Fauzan",
+        "description": "Diese Seite existiert nicht."
+      },
+      "imprint": {
+        "title": "Impressum — Iqbal Fauzan",
+        "description": "Impressum von iqbalfauzan.my.id."
+      },
+      "privacy": {
+        "title": "Datenschutzerklärung — Iqbal Fauzan",
+        "description": "Datenschutzerklärung von iqbalfauzan.my.id.",
+        "heading": "Datenschutzerklärung"
+      }
+    },
+    "legal": {
+      "note": "Rechtlich maßgeblich ist die deutsche Fassung."
+    }
+  },
+  "id": {
+    "nav": {
+      "home": "Beranda",
+      "about": "Tentang",
+      "skills": "Keahlian",
+      "experience": "Pengalaman",
+      "projects": "Project",
+      "contact": "Kontak",
+      "cv": "CV",
+      "skip": "Langsung ke konten",
+      "label": "Navigasi utama",
+      "menu": "Menu",
+      "language": "Bahasa"
+    },
+    "hero": {
+      "eyebrow": "IOT & AUTOMATION ENGINEER",
+      "tagline": "Menjembatani OT & IT untuk Industry 4.0",
+      "status": "Terbuka untuk peluang baru",
+      "ctaProjects": "Lihat Project",
+      "ctaCV": "Unduh CV",
+      "greeting": "hai, saya"
+    },
+    "about": {
+      "label": "REC.01 — TENTANG",
+      "heading": "Tentang saya",
+      "stackLabel": "Stack utama"
+    },
+    "skills": {
+      "label": "REC.02 — KEAHLIAN",
+      "heading": "Keahlian teknis"
+    },
+    "experience": {
+      "label": "REC.03 — PENGALAMAN",
+      "heading": "Riwayat pekerjaan",
+      "current": "Saat ini",
+      "stackLabel": "Teknologi",
+      "present": "sekarang"
+    },
+    "projects": {
+      "label": "REC.04 — PROJECT",
+      "heading": "Project unggulan",
+      "headingAll": "Semua project",
+      "subheadingAll": "Dokumentasi lengkap project industrial IoT & automation yang pernah saya kerjakan.",
+      "viewAll": "Lihat semua project →",
+      "viewDetail": "Lihat detail →",
+      "backToProjects": "← Semua project",
+      "nextProject": "Project berikutnya →",
+      "role": "Peran",
+      "company": "Perusahaan",
+      "period": "Periode",
+      "description": "Deskripsi",
+      "responsibilities": "Tanggung jawab & tugas teknis",
+      "technologies": "Teknologi",
+      "notFound": "Project tidak ditemukan.",
+      "notFoundTitle": "Project tidak ditemukan",
+      "pagination": "Navigasi project",
+      "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project."
+    },
+    "education": {
+      "label": "REC.05 — EDUKASI",
+      "heading": "Pendidikan"
+    },
+    "certifications": {
+      "label": "REC.06 — SERTIFIKASI",
+      "heading": "Sertifikasi & prestasi"
+    },
+    "languages": {
+      "label": "REC.07 — BAHASA",
+      "heading": "Bahasa"
+    },
+    "contact": {
+      "label": "REC.08 — KONTAK",
+      "heading": "Mari terhubung",
+      "body": "Terbuka untuk diskusi seputar IoT, industrial automation, atau peluang kolaborasi lainnya.",
+      "emailCta": "Kirim email"
+    },
+    "cv": {
+      "hint": "Gunakan tombol cetak di browser (Ctrl/Cmd + P) untuk menyimpan sebagai PDF.",
+      "print": "Cetak / simpan PDF",
+      "download": "Unduh PDF"
+    },
+    "footer": {
+      "drawnBy": "DIBUAT OLEH",
+      "date": "TANGGAL",
+      "rev": "REV",
+      "rights": "Seluruh hak dilindungi.",
+      "legal": "LEGAL",
+      "imprint": "Impressum",
+      "privacy": "Privasi"
+    },
+    "notFound": {
+      "heading": "Halaman tidak ditemukan",
+      "body": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+      "home": "Kembali ke beranda",
+      "projects": "Lihat project"
+    },
+    "meta": {
+      "home": {
+        "title": "Iqbal Fauzan — IoT & Automation Engineer",
+        "description": "Portofolio Iqbal Fauzan, IoT & Automation Engineer dengan fokus integrasi OT/IT, jaringan industrial, dan digitalisasi pabrik."
+      },
+      "projects": {
+        "title": "Project — Iqbal Fauzan",
+        "description": "Daftar lengkap project IoT & industrial automation oleh Iqbal Fauzan."
+      },
+      "project": {
+        "title": "Detail project — Iqbal Fauzan"
+      },
+      "cv": {
+        "title": "CV — Iqbal Fauzan",
+        "description": "Curriculum vitae Iqbal Fauzan, IoT & Automation Engineer: pengalaman, pendidikan, sertifikasi, keahlian, dan bahasa."
+      },
+      "notFound": {
+        "title": "Halaman tidak ditemukan — Iqbal Fauzan",
+        "description": "Halaman ini tidak ada."
+      },
+      "imprint": {
+        "title": "Impressum — Iqbal Fauzan",
+        "description": "Impressum (informasi hukum) iqbalfauzan.my.id."
+      },
+      "privacy": {
+        "title": "Kebijakan privasi — Iqbal Fauzan",
+        "description": "Kebijakan privasi (Datenschutzerklärung) iqbalfauzan.my.id.",
+        "heading": "Kebijakan privasi"
+      }
+    },
+    "legal": {
+      "note": "Informasi hukum ini hanya tersedia dalam bahasa Jerman."
+    }
+  }
+}

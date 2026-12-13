@@ -1,0 +1,32 @@
+{
+  "degree": {
+    "en": "Bachelor of Applied Science (D4) in Automation Engineering",
+    "de": "Bachelor of Applied Science (D4) in Automatisierungstechnik",
+    "id": "Sarjana Terapan (D4) Teknik Otomasi"
+  },
+  "school": "Bandung Manufacturing Polytechnic",
+  "location": "Bandung, Indonesia",
+  "period": "08/2018 — 08/2022",
+  "stack": [
+    "SolidWorks",
+    "Unity 3D",
+    "WebGL",
+    "ReactJS",
+    "MongoDB",
+    "REST API"
+  ],
+  "bullets": {
+    "en": [
+      "Final project: Designed and built a web-based Digital Twin (SolidWorks/Unity 3D kinematics exported to WebGL, ReactJS dashboard) for a FANUC ROBOSHOT injection molding machine — Case Study: PT. Biggy Cemerlang — streaming live telemetry via REST API to MongoDB.",
+      "Used as a training tool for understanding injection molding machine operation without requiring physical machine access."
+    ],
+    "de": [
+      "Abschlussprojekt: Entwarf und baute einen webbasierten Digital Twin (SolidWorks/Unity-3D-Kinematik, exportiert nach WebGL, ReactJS-Dashboard) für eine FANUC-ROBOSHOT-Spritzgussmaschine – Fallstudie: PT. Biggy Cemerlang – mit Live-Telemetrie-Streaming via REST API nach MongoDB.",
+      "Diente als Trainingswerkzeug zum Verständnis des Betriebs von Spritzgussmaschinen ohne physischen Maschinenzugang."
+    ],
+    "id": [
+      "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — Studi Kasus: PT. Biggy Cemerlang — streaming telemetri live via REST API ke MongoDB.",
+      "Digunakan sebagai alat pelatihan untuk memahami operasional mesin injection molding tanpa memerlukan akses fisik ke mesin."
+    ]
+  }
+}

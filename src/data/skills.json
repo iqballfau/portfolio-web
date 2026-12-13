@@ -1,0 +1,103 @@
+[
+  {
+    "label": {
+      "en": "Automation & Industrial Control",
+      "de": "Automatisierung & industrielle Steuerung",
+      "id": "Automation & Industrial Control"
+    },
+    "items": [
+      "PLC Programming (Siemens S7-1200/TIA Portal, Mitsubishi FX5U, Keyence KV-8000)",
+      "OPC UA",
+      "SCADA/HMI Data Integration",
+      "Machine Vision (Keyence IV-3/IV-Navigator)"
+    ]
+  },
+  {
+    "label": {
+      "en": "Industrial Communication & Networking",
+      "de": "Industrielle Kommunikation & Netzwerktechnik",
+      "id": "Komunikasi & Jaringan Industrial"
+    },
+    "items": [
+      "Modbus RTU/TCP",
+      "Industrial Wireless Networking (Moxa AWK Series, Turbo Roaming)",
+      "Industrial Ethernet",
+      "TCP/IP"
+    ]
+  },
+  {
+    "label": {
+      "en": "IIoT & Data Pipeline",
+      "de": "IIoT & Datenpipeline",
+      "id": "IIoT & Data Pipeline"
+    },
+    "items": [
+      "Node-RED",
+      "IoT Data Acquisition",
+      "Raspberry Pi 4",
+      "NodeMCU",
+      "LiDAR (Hokuyo)",
+      "AMR/AGV Systems",
+      "Linux"
+    ]
+  },
+  {
+    "label": {
+      "en": "Visualization & Reporting",
+      "de": "Visualisierung & Reporting",
+      "id": "Visualisasi & Reporting"
+    },
+    "items": [
+      "Power BI",
+      "ReactJS",
+      "WebGL"
+    ]
+  },
+  {
+    "label": {
+      "en": "Programming Languages",
+      "de": "Programmiersprachen",
+      "id": "Bahasa Pemrograman"
+    },
+    "items": [
+      "Python",
+      "JavaScript",
+      "PHP"
+    ]
+  },
+  {
+    "label": {
+      "en": "Databases & Cloud",
+      "de": "Datenbanken & Cloud",
+      "id": "Database & Cloud"
+    },
+    "items": [
+      "MSSQL",
+      "MySQL",
+      "MongoDB",
+      "Firebase"
+    ]
+  },
+  {
+    "label": {
+      "en": "Engineering & Design Tools",
+      "de": "Engineering- & Design-Tools",
+      "id": "Tools Rekayasa & Desain"
+    },
+    "items": [
+      "SolidWorks (CAD)",
+      "Unity 3D"
+    ]
+  },
+  {
+    "label": {
+      "en": "Mobile App Development",
+      "de": "Mobile-App-Entwicklung",
+      "id": "Pengembangan Mobile App"
+    },
+    "items": [
+      "Flutter",
+      "Dart"
+    ]
+  }
+]

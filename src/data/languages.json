@@ -1,0 +1,50 @@
+[
+  {
+    "name": {
+      "en": "Indonesian",
+      "de": "Indonesisch",
+      "id": "Indonesian"
+    },
+    "level": {
+      "en": "Native",
+      "de": "Muttersprache",
+      "id": "Native"
+    }
+  },
+  {
+    "name": {
+      "en": "English",
+      "de": "Englisch",
+      "id": "English"
+    },
+    "level": {
+      "en": "Intermediate (B1)",
+      "de": "Mittelstufe (B1)",
+      "id": "Intermediate (B1)"
+    }
+  },
+  {
+    "name": {
+      "en": "German",
+      "de": "Deutsch",
+      "id": "German"
+    },
+    "level": {
+      "en": "A2 (Reading comprehension closer to B1)",
+      "de": "A2 (Leseverständnis nahe B1)",
+      "id": "A2 (Kemampuan membaca mendekati B1)"
+    }
+  },
+  {
+    "name": {
+      "en": "Hungarian (Magyar)",
+      "de": "Ungarisch (Magyar)",
+      "id": "Hungarian (Magyar)"
+    },
+    "level": {
+      "en": "Elementary (A1)",
+      "de": "Anfänger (A1)",
+      "id": "Pemula (A1)"
+    }
+  }
+]

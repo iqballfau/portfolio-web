@@ -1,0 +1,16 @@
+{
+  "_comment": "Impressum/Datenschutz data. Empty strings are placeholders: pages stay noindex and npm run build:production fails until every required field is filled. phone is optional (null = not shown). analytics: \"none\" if no statistics/tracking service is enabled, otherwise the service name (e.g. \"Cloudflare Web Analytics\").",
+  "name": "Iqbal Fauzan",
+  "address": {
+    "street": "Limbangan",
+    "postalCodeCity": "44186 Garut",
+    "country": "Indonesia"
+  },
+  "email": "iqbaalfau@gmail.com",
+  "phone": "+62 812-2022-7189",
+  "analytics": "none",
+  "hosting": {
+    "provider": "Cloudflare, Inc.",
+    "address": "101 Townsend St., San Francisco, CA 94107, USA"
+  }
+}
