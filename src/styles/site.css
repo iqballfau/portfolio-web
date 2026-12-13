@@ -903,4 +903,35 @@
   .skip-link:focus {
     top: 12px;
   }
+
+  /* ---------- Legal pages ---------- */
+  .legal {
+    max-width: 68ch;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .legal h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 32px 0 8px;
+  }
+  .legal p {
+    margin-bottom: 12px;
+  }
+  .legal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .placeholder {
+    background: #fff4d6;
+    color: var(--ink);
+    padding: 0 4px;
+    border: 1px dashed #b7791f;
+    border-radius: 2px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85em;
+  }
+  .legal-draft {
+    margin-bottom: 24px;
+  }
 }

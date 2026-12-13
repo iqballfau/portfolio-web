@@ -230,7 +230,7 @@ async function browserChecks(files) {
   section("Accessibility (axe-core, serious/critical)");
   for (const path of ["/", "/projects", "/cv", "/projects/mac-centralized-platform", "/project?id=unknown-id", "/does-not-exist", ...extraA11yPaths(files)]) {
     for (const width of [390, 1280]) {
-      const { ctx, page } = await newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const { ctx, page } = await newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce", bypassCSP: true });
       await page.goto(BASE + path);
       await page.addScriptTag({ content: axeSource });
       const res = await page.evaluate(async () => {
@@ -255,6 +255,17 @@ function extraA11yPaths(files) {
   return files.map(urlPath).filter((p) => ["/impressum", "/datenschutz"].includes(p));
 }
 async function extraBrowserChecks({ newPage, ok, section, BASE }) {
+  section("HTTP headers (_headers via local server)");
+  {
+    const html = await fetch(BASE + "/");
+    for (const h of ["content-security-policy", "x-content-type-options", "referrer-policy", "permissions-policy", "x-frame-options"])
+      ok(html.headers.get(h), `/: header ${h}`);
+    ok(!/immutable/.test(html.headers.get("cache-control") || ""), "/: HTML is not cached as immutable");
+    const css = readFileSync(join(ROOT, "index.html"), "utf8").match(/href="(assets\/css\/[^"]+)"/)[1];
+    const res = await fetch(`${BASE}/${css}`);
+    ok(/immutable/.test(res.headers.get("cache-control") || ""), `${css}: immutable cache`);
+  }
+
   section("Performance budget (uncompressed bytes, local server)");
   for (const [path, width, budget] of [
     ["/", 390, 450_000],

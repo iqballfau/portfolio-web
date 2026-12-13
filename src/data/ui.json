@@ -120,8 +120,12 @@
       },
       "privacy": {
         "title": "Privacy policy — Iqbal Fauzan",
-        "description": "Privacy policy (Datenschutzerklärung) for iqbalfauzan.my.id."
+        "description": "Privacy policy (Datenschutzerklärung) for iqbalfauzan.my.id.",
+        "heading": "Privacy policy"
       }
+    },
+    "legal": {
+      "note": "This legal information is provided in German only."
     }
   },
   "de": {
@@ -245,8 +249,12 @@
       },
       "privacy": {
         "title": "Datenschutzerklärung — Iqbal Fauzan",
-        "description": "Datenschutzerklärung von iqbalfauzan.my.id."
+        "description": "Datenschutzerklärung von iqbalfauzan.my.id.",
+        "heading": "Datenschutzerklärung"
       }
+    },
+    "legal": {
+      "note": "Rechtlich maßgeblich ist die deutsche Fassung."
     }
   },
   "id": {
@@ -370,8 +378,12 @@
       },
       "privacy": {
         "title": "Kebijakan privasi — Iqbal Fauzan",
-        "description": "Kebijakan privasi (Datenschutzerklärung) iqbalfauzan.my.id."
+        "description": "Kebijakan privasi (Datenschutzerklärung) iqbalfauzan.my.id.",
+        "heading": "Kebijakan privasi"
       }
+    },
+    "legal": {
+      "note": "Informasi hukum ini hanya tersedia dalam bahasa Jerman."
     }
   }
 }

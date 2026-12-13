@@ -32,6 +32,6 @@ export const SITE = {
 
   features: {
     seo: true,
-    legal: false,
+    legal: true,
   },
 };
