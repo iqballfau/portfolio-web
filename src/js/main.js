@@ -256,6 +256,31 @@ function initNav() {
   });
 }
 
+/* Decode obfuscated contacts (see src/templates/contact.mjs). */
+function decodeContact(s) {
+  try {
+    const bin = atob(s);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return [...new TextDecoder().decode(bytes)].reverse().join("");
+  } catch {
+    return "";
+  }
+}
+
+function initContacts() {
+  document.querySelectorAll("[data-contact]").forEach((el) => {
+    const value = decodeContact(el.dataset.contact);
+    if (!value) return;
+    const href = el.dataset.kind === "email" ? `mailto:${value}` : `tel:${value.replace(/[^+\d]/g, "")}`;
+    if (el.dataset.hrefOnly) {
+      el.setAttribute("href", href);
+      return;
+    }
+    el.textContent = value;
+    if (el.dataset.link) el.setAttribute("href", href);
+  });
+}
+
 function initPrintButtons() {
   document.querySelectorAll("[data-action='print']").forEach((btn) =>
     btn.addEventListener("click", () => window.print()),
@@ -276,6 +301,7 @@ function init() {
   initLangButtons();
   initNav();
   initPrintButtons();
+  initContacts();
   initImageFallbacks();
   initReveal();
 

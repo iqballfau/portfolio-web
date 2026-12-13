@@ -58,6 +58,21 @@ function parseHeaders() {
   }));
 }
 
+/* Parse Cloudflare _redirects: "from to [status]", "*" splat. */
+function parseRedirects() {
+  const f = join(ROOT, "_redirects");
+  if (!existsSync(f)) return [];
+  return readFileSync(f, "utf8")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => {
+      const [from, to, status = "302"] = l.split(/\s+/);
+      const re = new RegExp("^" + from.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "(.*)") + "$");
+      return { re, to, status: Number(status) };
+    });
+}
+
 function resolve(urlPath) {
   const clean = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, "");
   const abs = join(ROOT, clean);
@@ -68,11 +83,21 @@ function resolve(urlPath) {
   return null;
 }
 
-export function startServer(port = PORT) {
+/* opts.redirects=false: internal use by scripts/og.mjs, which renders
+   temporary cards from node_modules/.cache (blocked for visitors). */
+export function startServer(port = PORT, opts = {}) {
   const rules = parseHeaders();
+  const redirects = opts.redirects === false ? [] : parseRedirects();
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
     let path = url.pathname;
+    for (const r of redirects) {
+      const m = path.match(r.re);
+      if (m) {
+        res.writeHead(r.status, { Location: r.to.replace(":splat", m[1] || "") });
+        return res.end();
+      }
+    }
     if (path.endsWith(".html")) {
       const to = path === "/index.html" ? "/" : path.endsWith("/index.html") ? path.slice(0, -10) : path.slice(0, -5);
       res.writeHead(308, { Location: to + url.search });

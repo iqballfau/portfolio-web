@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:dist": "node scripts/dist.mjs",
     "images": "node scripts/images.mjs",
     "og": "node scripts/og.mjs",
     "pdf": "node scripts/pdf.mjs",

@@ -1,14 +1,12 @@
 # Files Cloudflare Workers static assets must not upload/serve.
-# (Cloudflare Pages ignores this file — see README "Deployment".)
-.git
-.github
-node_modules
+# (Cloudflare Pages ignores this file; there, _redirects blocks the same
+# paths — see scripts/lib/public-files.mjs and README "Deployment".)
+.*
 src
 scripts
+docs
+node_modules
+dist
 package.json
 package-lock.json
-README.md
-.editorconfig
-.gitignore
-.gitattributes
-.assetsignore
+*.md

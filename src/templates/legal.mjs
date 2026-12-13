@@ -11,6 +11,7 @@
    ========================================================= */
 import { escapeHtml as e, t } from "../js/render.js";
 import { i18n } from "./layout.mjs";
+import { contactLink } from "./contact.mjs";
 
 const ph = (text) => `<mark class="placeholder">[PLATZHALTER: ${e(text)}]</mark>`;
 
@@ -52,7 +53,7 @@ function impressum(d, ctx) {
 
             <h2>Kontakt</h2>
             <p>
-              E-Mail: <a href="mailto:${e(p.email)}">${e(p.email)}</a><br />
+              E-Mail: ${contactLink("email", p.email)}<br />
               Telefon: ${ph("optional — Telefonnummer oder Zeile entfernen")}
             </p>
 
@@ -84,7 +85,7 @@ function datenschutz(d, ctx) {
             <p>
               ${e(p.name)}<br />
               ${ph("Anschrift wie im Impressum")}<br />
-              E-Mail: <a href="mailto:${e(p.email)}">${e(p.email)}</a>
+              E-Mail: ${contactLink("email", p.email)}
             </p>
 
             <h2>2. Hosting und Server-Logfiles</h2>

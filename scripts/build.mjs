@@ -34,6 +34,7 @@ import {
 } from "../src/templates/pages.mjs";
 import { legalPages } from "../src/templates/legal.mjs";
 import { seoHead } from "./lib/seo.mjs";
+import { redirectsFile } from "./lib/public-files.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const p = (...s) => join(ROOT, ...s);
@@ -262,6 +263,7 @@ async function main() {
     write(p("robots.txt"), robots(SITE));
     write(p("site.webmanifest"), webmanifest(d, SITE));
   }
+  write(p("_redirects"), redirectsFile());
   log(`wrote ${written.length} pages, build date ${date}`);
 }
 

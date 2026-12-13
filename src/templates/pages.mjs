@@ -14,6 +14,7 @@ import {
   renderCV,
 } from "../js/render.js";
 import { i18n } from "./layout.mjs";
+import { contactText, contactHrefAttrs, obfuscate } from "./contact.mjs";
 
 /* "Download CV": the PDF for the page language when PDFs exist
    (ctx.cvDownload), otherwise the HTML CV page. */
@@ -145,10 +146,11 @@ export function homePage(d, ctx) {
         ${i18n(d, "contact.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-4 reveal"')}
         ${i18n(d, "contact.body", "p", 'class="text-inkmuted mb-8 max-w-lg reveal"')}
         <div class="flex flex-wrap gap-4 reveal">
-          <a class="btn btn-primary" href="mailto:${e(p.email)}" data-i18n="contact.emailCta">${e(t(d, "contact.emailCta"))}</a>
+          <a class="btn btn-primary" ${contactHrefAttrs("email", p.email, "#contact-email")} data-i18n="contact.emailCta">${e(t(d, "contact.emailCta"))}</a>
           <a class="btn btn-outline" href="${e(p.githubUrl)}" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-outline" href="${e(p.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+        <noscript><p id="contact-email" class="text-inkmuted mt-6">E-Mail: ${e(obfuscate("email", p.email))}</p></noscript>
       </section>
     </main>`,
   };
@@ -234,7 +236,7 @@ export function cvPage(d, ctx) {
           <div>
             <h1 class="font-display text-3xl font-medium">Iqbal Fauzan</h1>
             <p class="text-inkmuted text-sm mt-1">
-              ${e(p.location)} · ${e(p.phone)} · ${e(p.email)}
+              ${e(p.location)} · ${contactText("phone", p.phone)} · ${contactText("email", p.email)}
             </p>
           </div>
         </div>
@@ -257,7 +259,7 @@ export function cvPage(d, ctx) {
         <div>
           <p class="font-display text-2xl font-medium">Iqbal Fauzan</p>
           <p class="text-xs mt-1">
-            ${e(p.location)} · ${e(p.phone)} · ${e(p.email)} ·
+            ${e(p.location)} · ${contactText("phone", p.phone)} · ${contactText("email", p.email)} ·
             ${e(p.linkedin)}
           </p>
         </div>

@@ -13,6 +13,10 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { startServer } from "./serve.mjs";
 import { SITE } from "./site.config.mjs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { listPublicFiles, BLOCKED_PATHS, checkDistDir } from "./lib/public-files.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -32,7 +36,7 @@ function htmlFiles(dir = ROOT) {
   const out = [];
   for (const f of readdirSync(dir)) {
     const abs = join(dir, f);
-    if (["node_modules", ".git", "src", "scripts"].includes(f)) continue;
+    if (["node_modules", ".git", "src", "scripts", "dist", "docs"].includes(f)) continue;
     if (statSync(abs).isDirectory()) out.push(...htmlFiles(abs));
     else if (f.endsWith(".html")) out.push(abs);
   }
@@ -348,8 +352,89 @@ function seoChecks(files) {
   }
 }
 
+/* ---------------- Privacy & deploy-content checks ---------------- */
+function deployableTextFiles() {
+  return listPublicFiles(ROOT).filter((f) => /\.(html|js|css|json|xml|txt|webmanifest)$|^_/.test(f));
+}
+
+function pdfText(file) {
+  try {
+    return execFileSync("pdftotext", [file, "-"], { encoding: "utf8" });
+  } catch {
+    return null;
+  }
+}
+
+function privacyChecks() {
+  section("Privacy (birth date, contact data) & deploy contents");
+  const profile = JSON.parse(readFileSync(join(ROOT, "src/data/profile.json"), "utf8"));
+  const contacts = [profile.email, profile.phone, profile.phone.replace(/\s+/g, ""), profile.phone.replace(/\D/g, "")];
+  // Birth-date guard without storing the date itself: no date-like token
+  // with a year 1985–2006 (CV dates start in 2018) and no DOB field names.
+  const birthLike = /\b(0?[1-9]|[12]\d|3[01])[./ -](0?[1-9]|1[0-2]|[A-Za-zÄäÖöÜü]{3,9})[./ -](19(8[5-9]|9\d)|200[0-6])\b|\b(19(8[5-9]|9\d)|200[0-6])-\d{2}-\d{2}\b/;
+  const dobKey = /"dob"|birthdate|birth_date|date of birth|geburtsdatum|geboren am|tanggal lahir/i;
+  for (const f of readdirSync(join(ROOT, "src/data"))) {
+    const txt = readFileSync(join(ROOT, "src/data", f), "utf8");
+    ok(!dobKey.test(txt) && !birthLike.test(txt), `src/data/${f}: contains a birth-date field or birth-year date`);
+  }
+  for (const f of deployableTextFiles()) {
+    const txt = readFileSync(join(ROOT, f), "utf8");
+    ok(!dobKey.test(txt) && !birthLike.test(txt), `${f}: birth-date-like content`);
+    const leak = contacts.find((c) => c && c.length > 5 && txt.includes(c));
+    ok(!leak, `${f}: plain-text contact data (${leak && leak.slice(0, 4)}…)`);
+  }
+  const pdfs = listPublicFiles(ROOT).filter((f) => f.endsWith(".pdf"));
+  let pdfChecked = 0;
+  for (const f of pdfs) {
+    const txt = pdfText(join(ROOT, f));
+    if (txt === null) continue;
+    pdfChecked++;
+    ok(!dobKey.test(txt) && !birthLike.test(txt), `${f}: birth-date-like content in PDF`);
+  }
+  console.log(`  ${pdfs.length} PDFs, ${pdfChecked} text-checked${pdfChecked < pdfs.length ? " (install poppler-utils for pdftotext)" : ""}`);
+
+  // dist/ must only hold public files.
+  const tmp = mkdtempSync(join(tmpdir(), "pf-dist-"));
+  execFileSync(process.execPath, [join(ROOT, "scripts/dist.mjs"), tmp], { stdio: "ignore" });
+  const bad = checkDistDir(tmp);
+  ok(bad.length === 0, `dist contains non-public files: ${bad.join(", ")}`);
+  ok(existsSync(join(tmp, "index.html")) && existsSync(join(tmp, "_headers")) && existsSync(join(tmp, "404.html")), "dist has index.html, _headers, 404.html");
+  rmSync(tmp, { recursive: true, force: true });
+
+  // .assetsignore covers every blocked path.
+  const ignore = readFileSync(join(ROOT, ".assetsignore"), "utf8").split("\n").map((l) => l.trim());
+  for (const b of BLOCKED_PATHS) {
+    const name = b.slice(1);
+    const covered = ignore.includes(name) || (name.startsWith(".") && ignore.includes(".*")) || (name.endsWith(".md") && ignore.includes("*.md"));
+    ok(covered, `.assetsignore does not cover ${b}`);
+  }
+}
+
+async function serverChecks() {
+  section("Served paths (curl-like, via local Cloudflare-like server)");
+  const server = await startServer(PORT + 1);
+  const base = `http://localhost:${PORT + 1}`;
+  const probes = BLOCKED_PATHS.flatMap((b) => (/\.[a-z]+$/.test(b) ? [b] : [b, `${b}/`, `${b}/x.json`]));
+  probes.push("/src/data/profile.json", "/scripts/build.mjs", "/node_modules/axe-core/package.json");
+  for (const path of probes) {
+    const res = await fetch(base + path, { redirect: "manual" });
+    ok(res.status !== 200, `${path} served with 200`);
+  }
+  const profile = JSON.parse(readFileSync(join(ROOT, "src/data/profile.json"), "utf8"));
+  const contacts = [profile.email, profile.phone, profile.phone.replace(/\s+/g, "")];
+  for (const f of listPublicFiles(ROOT).filter((x) => x.endsWith(".html"))) {
+    const path = f === "index.html" ? "/" : "/" + f.replace(/\.html$/, "");
+    const body = await (await fetch(base + path)).text();
+    const leak = contacts.find((c) => body.includes(c));
+    ok(!leak, `${path}: plain-text contact in served HTML`);
+  }
+  server.close();
+}
+
 const files = staticChecks();
 seoChecks(files);
+privacyChecks();
+await serverChecks();
 await browserChecks(files);
 console.log(`\n${passes} checks passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

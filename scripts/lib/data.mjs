@@ -55,11 +55,11 @@ export function contentFor(content, lang, langs, images) {
 }
 
 /* What the browser needs to re-render (drops fields only used at build
-   time, e.g. phone/date of birth, so they are not shipped twice). */
+   time, e.g. phone and e-mail, which are only rendered obfuscated). */
 export function clientData(d) {
-  const { name, about, primaryStack, email, githubUrl, linkedinUrl } = d.profile;
+  const { name, about, primaryStack, githubUrl, linkedinUrl } = d.profile;
   return {
     ...d,
-    profile: { name, about, primaryStack, email, githubUrl, linkedinUrl },
+    profile: { name, about, primaryStack, githubUrl, linkedinUrl },
   };
 }
