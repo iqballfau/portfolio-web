@@ -3,8 +3,8 @@ export const SITE = {
   origin: "https://iqbalfauzan.my.id",
   /* Order = order of the language buttons. defaultLang is the language
      every page is pre-rendered in (and the fallback for detection). */
-  langs: ["en", "de", "id"],
-  defaultLang: "en",
+  langs: ["de", "en", "id"],
+  defaultLang: "de",
   langNames: { de: "Deutsch", en: "English", id: "Bahasa Indonesia" },
 
   /* Self-hosted fonts (@fontsource package → weights). */

@@ -136,6 +136,8 @@ function projectFigure(p, root) {
 
 export function renderProjectNotFound(d, root) {
   return `
+    <span class="card-tag">404</span>
+    <h1 class="detail-title">${e(t(d, "projects.notFoundTitle"))}</h1>
     <p class="text-inkmuted">${e(t(d, "projects.notFound"))}</p>
     <p class="mt-6"><a href="${e(root)}projects.html" class="link-arrow">${e(t(d, "projects.backToProjects"))}</a></p>`;
 }

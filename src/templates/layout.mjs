@@ -29,7 +29,7 @@ export function nav(d, ctx) {
   const langButtons = ctx.langs
     .map(
       (l) =>
-        `<button type="button" class="lang-btn${l === d.lang ? " is-active" : ""}" data-lang="${l}" lang="${l}" aria-pressed="${l === d.lang}" aria-label="${e(ctx.langNames[l])}">${l.toUpperCase()}</button>`,
+        `<button type="button" class="lang-btn${l === d.lang ? " is-active" : ""}" data-lang="${l}" lang="${l}" aria-pressed="${l === d.lang}">${l.toUpperCase()}<span class="sr-only"> – ${e(ctx.langNames[l])}</span></button>`,
     )
     .join("\n            ");
   return `
@@ -52,7 +52,7 @@ export function nav(d, ctx) {
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
-        <div id="nav-menu" class="md:flex items-center gap-7">
+        <div id="nav-menu" class="md:flex md:items-center md:gap-7">
           ${links.map((l) => navLink(d, ctx, l)).join("\n          ")}
           <div class="lang-switch flex gap-1" role="group" aria-label="${e(t(d, "nav.language"))}" data-i18n-attr="aria-label:nav.language">
             ${langButtons}

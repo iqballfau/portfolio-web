@@ -187,6 +187,7 @@ export function projectDynamicPage(d, ctx) {
     <main class="max-w-3xl mx-auto px-6 py-16 md:py-24" id="main" tabindex="-1">
       <div id="project-detail">
         <noscript>
+          <h1 class="detail-title">${e(t(d, "meta.project.title"))}</h1>
           <p class="text-inkmuted">${e(t(d, "projects.noscript"))}</p>
           <p class="mt-6"><a href="${ctx.root}projects.html" class="link-arrow">${e(t(d, "projects.backToProjects"))}</a></p>
         </noscript>

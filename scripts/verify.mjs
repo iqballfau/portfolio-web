@@ -1,0 +1,262 @@
+/* =========================================================
+   Automated QA for the built site.  `npm run verify`
+   Static checks (HTML, links, SEO, headers) + browser checks
+   (Playwright/Chromium: layout at 5 widths, console errors,
+   mobile nav, language detection, no-JS rendering, axe a11y).
+   Playwright is not a dependency of this repo: install it
+   globally or with `npx playwright install chromium` +
+   `npm i -D playwright` when you need the browser checks.
+   ========================================================= */
+import { createRequire } from "node:module";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { startServer } from "./serve.mjs";
+import { SITE } from "./site.config.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const require = createRequire(import.meta.url);
+const PORT = 8123;
+const BASE = `http://localhost:${PORT}`;
+
+let failures = 0;
+let passes = 0;
+const fail = (msg) => {
+  failures++;
+  console.log("  ✗", msg);
+};
+const ok = (cond, msg) => (cond ? passes++ : fail(msg));
+const section = (s) => console.log(`\n# ${s}`);
+
+function htmlFiles(dir = ROOT) {
+  const out = [];
+  for (const f of readdirSync(dir)) {
+    const abs = join(dir, f);
+    if (["node_modules", ".git", "src", "scripts"].includes(f)) continue;
+    if (statSync(abs).isDirectory()) out.push(...htmlFiles(abs));
+    else if (f.endsWith(".html")) out.push(abs);
+  }
+  return out;
+}
+
+/* URL path served by Cloudflare for a built file. */
+const urlPath = (abs) => {
+  const rel = relative(ROOT, abs).split("\\").join("/");
+  if (rel === "index.html") return "/";
+  return "/" + rel.replace(/\.html$/, "");
+};
+
+/* ---------------- Static checks ---------------- */
+function staticChecks() {
+  section("Static HTML checks");
+  const files = htmlFiles();
+  for (const f of files) {
+    const rel = relative(ROOT, f);
+    const html = readFileSync(f, "utf8");
+    ok(/<html lang="(de|en|id)"/.test(html), `${rel}: <html lang>`);
+    ok(/<title>[^<]+<\/title>/.test(html), `${rel}: <title>`);
+    ok(/<meta name="description" content="[^"]+"/.test(html), `${rel}: meta description`);
+    ok(!/\son[a-z]+\s*=/i.test(html), `${rel}: inline event handler (CSP)`);
+    ok(!/\sstyle\s*=/i.test(html), `${rel}: inline style attribute (CSP)`);
+    const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)].filter(
+      (m) => !/type="application\/ld\+json"/.test(m[1]),
+    );
+    ok(inlineScripts.length === 0, `${rel}: inline <script> (CSP)`);
+    ok(!/cdn\.tailwindcss|jsdelivr|fonts\.googleapis|fonts\.gstatic/.test(html), `${rel}: third-party runtime asset`);
+    const h1 = (html.match(/<h1[\s>]/g) || []).length;
+    if (!rel.endsWith("project.html")) ok(h1 === 1, `${rel}: expected 1 <h1>, found ${h1}`);
+
+    // Every local href/src/srcset resolves to a file.
+    const refs = [
+      ...[...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]),
+      ...[...html.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((m) => m[1].split(",").map((s) => s.trim().split(/\s+/)[0])),
+    ];
+    for (const ref of refs) {
+      if (/^(https?:|mailto:|tel:|#|data:)/.test(ref)) continue;
+      const clean = ref.split(/[?#]/)[0];
+      if (!clean) continue;
+      const target = clean.startsWith("/") ? join(ROOT, clean) : join(dirname(f), clean);
+      const exists =
+        (existsSync(target) && statSync(target).isFile()) ||
+        existsSync(target + ".html") ||
+        existsSync(join(target, "index.html"));
+      ok(exists, `${rel}: broken local reference ${ref}`);
+    }
+  }
+  console.log(`  ${files.length} HTML files checked`);
+  return files;
+}
+
+/* ---------------- Browser checks ---------------- */
+async function browserChecks(files) {
+  let chromium;
+  try {
+    ({ chromium } = require("playwright"));
+  } catch {
+    console.log("\n# Browser checks skipped (playwright not installed)");
+    return;
+  }
+  const server = await startServer(PORT);
+  const browser = await chromium.launch();
+  const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+
+  const newPage = async (opts = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
+    const page = await ctx.newPage();
+    page._errors = [];
+    page.on("pageerror", (e) => page._errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && page._errors.push(m.text()));
+    page.on("response", (r) => {
+      if (r.url().startsWith(BASE) && r.status() >= 400 && !r.url().includes("/does-not-exist"))
+        page._errors.push(`${r.status()} ${r.url()}`);
+    });
+    page.on("requestfailed", (r) => page._errors.push(`request failed ${r.url()}`));
+    return { ctx, page };
+  };
+
+  const paths = files.map(urlPath).filter((p) => p !== "/404");
+  paths.push("/project?id=amr-system", "/project?id=unknown-id");
+
+  section("Layout at 360/390/768/1024/1440 + console/network errors");
+  for (const path of paths) {
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      const { ctx, page } = await newPage({ viewport: { width, height: 800 } });
+      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      ok(overflow <= 0, `${path} @${width}: horizontal overflow ${overflow}px`);
+      ok(page._errors.length === 0, `${path} @${width}: errors ${page._errors.join(" | ")}`);
+      if (width === 1280 || width === 1440) {
+        const h1 = await page.locator("h1").count();
+        ok(h1 === 1, `${path}: ${h1} <h1> after render`);
+      }
+      await ctx.close();
+    }
+  }
+
+  section("404 handling");
+  {
+    const { ctx, page } = await newPage();
+    const res = await page.goto(BASE + "/does-not-exist");
+    ok(res.status() === 404, "unknown URL returns 404");
+    ok((await page.locator("h1").count()) === 1, "404 page has h1");
+    await ctx.close();
+  }
+
+  section("Mobile navigation (390px)");
+  for (const path of ["/", "/projects", "/cv", "/projects/amr-system"]) {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 800 } });
+    await page.goto(BASE + path);
+    const closed = await page.evaluate(() => {
+      const m = document.getElementById("nav-menu");
+      const r = m.getBoundingClientRect();
+      return { vis: getComputedStyle(m).visibility, h: r.height };
+    });
+    ok(closed.vis === "hidden" && closed.h < 1, `${path}: closed menu hidden (${JSON.stringify(closed)})`);
+    await page.click("#nav-toggle");
+    await page.waitForTimeout(350);
+    const open = await page.evaluate(() => {
+      const m = document.getElementById("nav-menu").getBoundingClientRect();
+      const bar = document.querySelector(".site-nav").getBoundingClientRect();
+      const links = [...document.querySelectorAll("#nav-menu a, #nav-menu button")].map((a) => a.getBoundingClientRect());
+      return {
+        top: m.top,
+        barBottom: bar.bottom,
+        bottom: m.bottom,
+        vh: innerHeight,
+        minTarget: Math.min(...links.map((r) => r.height)),
+        expanded: document.getElementById("nav-toggle").getAttribute("aria-expanded"),
+      };
+    });
+    ok(Math.abs(open.top - open.barBottom) < 2, `${path}: open menu starts below bar ${JSON.stringify(open)}`);
+    ok(open.bottom <= open.vh, `${path}: open menu fits viewport`);
+    ok(open.minTarget >= 44, `${path}: tap targets >= 44px (min ${open.minTarget})`);
+    ok(open.expanded === "true", `${path}: aria-expanded true`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(350);
+    ok((await page.getAttribute("#nav-toggle", "aria-expanded")) === "false", `${path}: Escape closes menu`);
+    await ctx.close();
+  }
+
+  section("Language detection & switching");
+  const cases = [
+    { locale: "de-DE", stored: null, expect: "de" },
+    { locale: "de-AT", stored: null, expect: "de" },
+    { locale: "en-US", stored: null, expect: "en" },
+    { locale: "id-ID", stored: null, expect: "id" },
+    { locale: "fr-FR", stored: null, expect: "en" },
+    { locale: "en-US", stored: "id", expect: "id" },
+    { locale: "id-ID", stored: "xx", expect: "id" },
+  ];
+  for (const c of cases) {
+    const { ctx, page } = await newPage({ locale: c.locale });
+    if (c.stored) await page.addInitScript((v) => localStorage.setItem("lang", v), c.stored);
+    await page.goto(BASE + "/");
+    await page.waitForFunction((l) => document.documentElement.lang === l, c.expect, { timeout: 3000 }).catch(() => {});
+    const lang = await page.evaluate(() => document.documentElement.lang);
+    const pressed = await page.getAttribute(".lang-btn[aria-pressed=true]", "data-lang");
+    ok(lang === c.expect && pressed === c.expect, `locale ${c.locale} stored ${c.stored}: got ${lang}/${pressed}, want ${c.expect}`);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await newPage({ locale: "de-DE" });
+    await page.goto(BASE + "/");
+    const order = await page.$$eval(".lang-btn", (b) => b.map((x) => x.dataset.lang).join("|"));
+    ok(order === SITE.langs.join("|"), `language button order ${order}`);
+    const before = await page.textContent("#about h2");
+    await page.click('.lang-btn[data-lang="en"]');
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    const after = await page.textContent("#about h2");
+    ok(before !== after && after.trim() === "About me", `switch DE→EN re-renders (${before} → ${after})`);
+    ok((await page.evaluate(() => localStorage.getItem("lang"))) === "en", "language choice persisted");
+    await page.goto(BASE + "/projects/amr-system");
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    ok((await page.textContent("h1")).includes("Autonomous Mobile Robot"), "persisted language applied on next page");
+    ok(page._errors.length === 0, `language switch errors ${page._errors.join(" | ")}`);
+    await ctx.close();
+  }
+
+  section("No-JS rendering");
+  for (const path of ["/", "/projects", "/cv", "/projects/mac-centralized-platform"]) {
+    const { ctx, page } = await newPage({ javaScriptEnabled: false });
+    await page.goto(BASE + path);
+    const hidden = await page.evaluate(
+      () => [...document.querySelectorAll("main *")].filter((el) => getComputedStyle(el).opacity === "0").length,
+    );
+    const textLen = await page.evaluate(() => document.querySelector("main").innerText.length);
+    ok(hidden === 0 && textLen > 300, `${path}: content visible without JS (hidden ${hidden}, text ${textLen})`);
+    await ctx.close();
+  }
+
+  section("Accessibility (axe-core, serious/critical)");
+  for (const path of ["/", "/projects", "/cv", "/projects/mac-centralized-platform", "/project?id=unknown-id", "/does-not-exist", ...extraA11yPaths(files)]) {
+    for (const width of [390, 1280]) {
+      const { ctx, page } = await newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      await page.goto(BASE + path);
+      await page.addScriptTag({ content: axeSource });
+      const res = await page.evaluate(async () => {
+        const r = await window.axe.run(document, { resultTypes: ["violations"] });
+        return r.violations
+          .filter((v) => ["serious", "critical"].includes(v.impact))
+          .map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0].target.join(" ")}`);
+      });
+      ok(res.length === 0, `${path} @${width}: axe ${res.join("; ")}`);
+      await ctx.close();
+    }
+  }
+
+  await extraBrowserChecks({ newPage, ok, section, BASE });
+
+  await browser.close();
+  server.close();
+}
+
+/* Hooks extended by later checks (SEO, headers). */
+function extraA11yPaths(files) {
+  return files.map(urlPath).filter((p) => ["/impressum", "/datenschutz"].includes(p));
+}
+async function extraBrowserChecks() {}
+
+const files = staticChecks();
+await browserChecks(files);
+console.log(`\n${passes} checks passed, ${failures} failed`);
+process.exit(failures ? 1 : 0);

@@ -266,6 +266,12 @@ function initPrintButtons() {
    7. INIT
 --------------------------------------------------------- */
 function init() {
+  // Elements already on screen are shown immediately (no flash of
+  // hidden content); the rest fade in on scroll. Without JS, .reveal
+  // content simply stays visible (see .js .reveal in the CSS).
+  document.querySelectorAll(".reveal").forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-visible");
+  });
   html.classList.add("js");
   initLangButtons();
   initNav();
