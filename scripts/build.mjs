@@ -44,20 +44,21 @@ const write = (file, content) => {
 };
 const log = (...a) => console.log("[build]", ...a);
 
-/* Build date = date of the last commit touching the sources, so a rebuild
-   without content changes produces identical files. */
+/* Build date ("last updated" in the footer, sitemap lastmod):
+   - today, if src/ or scripts/ have uncommitted changes (you are editing);
+   - otherwise the date of the last commit touching them, so a rebuild
+     without source changes produces byte-identical output.
+   Override with BUILD_DATE=YYYY-MM-DD. */
 function buildDate() {
   if (process.env.BUILD_DATE) return process.env.BUILD_DATE;
+  const today = new Date().toISOString().slice(0, 10);
   try {
-    const d = execFileSync("git", ["log", "-1", "--format=%cs", "--", "src", "scripts"], {
-      cwd: ROOT,
-      encoding: "utf8",
-    }).trim();
-    if (d) return d;
+    const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
+    if (git("status", "--porcelain", "--", "src", "scripts")) return today;
+    return git("log", "-1", "--format=%cs", "--", "src", "scripts") || today;
   } catch {
-    /* not a git checkout */
+    return today; // not a git checkout
   }
-  return new Date().toISOString().slice(0, 10);
 }
 
 /* Remove files in dir matching `prefix.*.ext` except the ones kept. */
