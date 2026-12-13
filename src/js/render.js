@@ -18,6 +18,14 @@ export function escapeHtml(str) {
 }
 const e = escapeHtml;
 
+/* Localises the open end of a period ("01/2025 — Present") with the
+   UI key experience.present. Content keeps the English word as its
+   neutral marker; only that word is translated, the rest stays as is. */
+export function formatPeriod(d, period) {
+  const present = t(d, "experience.present");
+  return String(period ?? "").replace(/\bPresent\b/, present || "Present");
+}
+
 /* Looks up a dotted UI key ("projects.viewAll") in the UI dictionary. */
 export function t(d, path) {
   return path
@@ -60,7 +68,7 @@ export function renderExperienceTimeline(d) {
       <div class="timeline-node ${job.current ? "is-current" : ""}"></div>
       <div class="timeline-content">
         <div class="timeline-meta">
-          <span class="mono-tag">${e(job.period)}</span>
+          <span class="mono-tag">${e(formatPeriod(d, job.period))}</span>
           ${job.current ? `<span class="badge-current">${e(t(d, "experience.current"))}</span>` : ""}
         </div>
         <h3 class="timeline-role">${e(job.role)}</h3>
@@ -77,12 +85,14 @@ export function renderExperienceTimeline(d) {
     .join("");
 }
 
-export function renderProjectCard(d, p, root) {
+/* level: heading level of the card title (2 on /projects, where the
+   cards sit directly under the page h1; 3 under a section h2). */
+export function renderProjectCard(d, p, root, level = 3) {
   return `
     <a href="${e(projectUrl(root, p))}" class="card-project reveal">
       <span class="card-tag">${e(p.code)}</span>
-      <span class="mono-tag card-period">${e(p.period)}</span>
-      <h3 class="card-title">${e(p.title)}</h3>
+      <span class="mono-tag card-period">${e(formatPeriod(d, p.period))}</span>
+      <h${level} class="card-title">${e(p.title)}</h${level}>
       <p class="card-summary">${e(p.summary)}</p>
       <div class="skill-tags">
         ${p.tech
@@ -102,7 +112,7 @@ export function renderFeaturedProjects(d, root) {
 }
 
 export function renderProjectsList(d, root) {
-  return d.projects.map((p) => renderProjectCard(d, p, root)).join("");
+  return d.projects.map((p) => renderProjectCard(d, p, root, 2)).join("");
 }
 
 /* Responsive <picture> for a project image (variants listed by the build
@@ -156,7 +166,7 @@ export function renderProjectDetail(d, id, root) {
     <div class="detail-meta reveal">
       <div><span class="meta-label">${e(t(d, "projects.company"))}</span><span>${e(project.company)}</span></div>
       <div><span class="meta-label">${e(t(d, "projects.role"))}</span><span>${e(project.role)}</span></div>
-      <div><span class="meta-label">${e(t(d, "projects.period"))}</span><span class="mono-tag">${e(project.period)}</span></div>
+      <div><span class="meta-label">${e(t(d, "projects.period"))}</span><span class="mono-tag">${e(formatPeriod(d, project.period))}</span></div>
     </div>
 
     <div class="detail-section reveal">
@@ -200,7 +210,7 @@ export function renderCV(d) {
         <div class="cv-entry">
           <div class="cv-entry-head">
             <strong>${e(job.role)}</strong>
-            <span class="mono-tag">${e(job.period)}</span>
+            <span class="mono-tag">${e(formatPeriod(d, job.period))}</span>
           </div>
           <p class="cv-entry-sub">${e(job.company)} — ${e(job.location)}</p>
           <ul>${job.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>
@@ -214,7 +224,7 @@ export function renderCV(d) {
       <div class="cv-entry">
         <div class="cv-entry-head">
           <strong>${e(d.education.degree)}</strong>
-          <span class="mono-tag">${e(d.education.period)}</span>
+          <span class="mono-tag">${e(formatPeriod(d, d.education.period))}</span>
         </div>
         <p class="cv-entry-sub">${e(d.education.school)} — ${e(d.education.location)}</p>
         <ul>${d.education.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>

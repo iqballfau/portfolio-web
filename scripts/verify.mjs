@@ -3,9 +3,8 @@
    Static checks (HTML, links, SEO, headers) + browser checks
    (Playwright/Chromium: layout at 5 widths, console errors,
    mobile nav, language detection, no-JS rendering, axe a11y).
-   Playwright is not a dependency of this repo: install it
-   globally or with `npx playwright install chromium` +
-   `npm i -D playwright` when you need the browser checks.
+   Playwright is a devDependency; `npm ci` also fetches its
+   Chromium (scripts/ensure-browser.mjs).
    ========================================================= */
 import { createRequire } from "node:module";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -97,7 +96,7 @@ async function browserChecks(files) {
   try {
     ({ chromium } = require("playwright"));
   } catch {
-    console.log("\n# Browser checks skipped (playwright not installed)");
+    fail("browser checks: playwright not installed, run `npm ci` (it is a devDependency)");
     return;
   }
   const server = await startServer(PORT);
@@ -465,7 +464,22 @@ async function legalChecks(files) {
   }
 }
 
+/* ---------------- i18n checks ---------------- */
+/* Pages are pre-rendered in the default language: no English system
+   words may leak into them (periods use the UI key experience.present). */
+function i18nChecks(files) {
+  section("i18n (pre-rendered default language)");
+  const ui = JSON.parse(readFileSync(join(ROOT, "src/data/ui.json"), "utf8"));
+  for (const l of SITE.langs) ok(ui[l]?.experience?.present, `ui.json ${l}: experience.present missing`);
+  if (SITE.defaultLang === "en") return;
+  for (const f of files) {
+    const html = readFileSync(f, "utf8");
+    ok(!/\d{4}\s*[—–-]\s*Present\b/.test(html), `${relative(ROOT, f)}: untranslated "Present" in a period`);
+  }
+}
+
 const files = staticChecks();
+i18nChecks(files);
 seoChecks(files);
 await legalChecks(files);
 privacyChecks();

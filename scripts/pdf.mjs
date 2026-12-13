@@ -22,7 +22,7 @@ let chromium;
 try {
   ({ chromium } = require("playwright"));
 } catch {
-  console.error("playwright is required: npm i -D playwright && npx playwright install chromium");
+  console.error("playwright is missing: run `npm ci` (devDependency; postinstall fetches Chromium)");
   process.exit(1);
 }
 

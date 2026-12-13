@@ -18,6 +18,7 @@ export const SITE = {
   preloadFonts: [
     "assets/fonts/inter-latin-400-normal.woff2",
     "assets/fonts/space-grotesk-latin-700-normal.woff2",
+    "assets/fonts/space-grotesk-latin-500-normal.woff2",
   ],
 
   /* Commit that still holds the full-size image originals (pre-overhaul

@@ -13,17 +13,19 @@ repository root as they are; no build step runs there. Edit the sources in `src/
 ## Quick start
 
 ```bash
-npm ci                # once: dev tools (Tailwind CLI, esbuild, sharp, fonts, axe-core)
+npm ci                # once: dev tools (Tailwind CLI, esbuild, sharp, fonts, Playwright, axe-core)
 npm run build         # regenerate the site from src/
 npm run serve         # preview at http://localhost:8080 (Cloudflare-like)
-npm run verify        # automated QA (needs Playwright, see below)
+npm run verify        # automated QA
 ```
 
 Requires Node.js ≥ 20. Opening `index.html` directly from disk also works. Language
 switching works there too, but fonts are blocked by the browser on `file://`.
 
-Optional scripts that need **Playwright + Chromium** (not a dependency of this repo; install
-it with `npm i -D playwright && npx playwright install chromium` when you need them):
+Playwright is a devDependency (pinned version). `npm ci` runs `scripts/ensure-browser.mjs`,
+which downloads its Chromium once if it is missing (skip with
+`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`). If the download failed, run
+`npx playwright install chromium`.
 
 | Command | What it does | Run when |
 |---|---|---|
@@ -107,27 +109,71 @@ Never edit generated files by hand: the next build overwrites them.
 
 ## Deployment (Cloudflare)
 
-The repository root is the site root. The project works with either:
+The build runs **locally** and its output is committed: Cloudflare only serves files, it
+never needs Node. Two ways to host it:
 
-- **Cloudflare Pages (Git integration):** build command *empty*, output directory `/`.
-  `_headers` and `404.html` are applied automatically. Pages does **not** read
-  `.assetsignore`, so `src/`, `scripts/`, `package.json` and this README are publicly
-  reachable (they contain nothing secret, only the site source). To avoid that, move the
-  generated output into a sub-folder later and set it as the output directory.
-- **Workers static assets:** assets directory `.`, `.assetsignore` excludes sources and
-  tooling. Set `not_found_handling = "404-page"` so `404.html` is used.
+| | Cloudflare **Pages** (Git integration) | Cloudflare **Workers** static assets |
+|---|---|---|
+| Source of files | repo root (default) or `dist/` (recommended, see below) | repo root, filtered by `.assetsignore` |
+| `_headers`, `_redirects` | applied | applied |
+| `404.html` | used automatically | set `not_found_handling = "404-page"` |
+| Hides `src/`, `scripts/`, `package.json` … | only via `_redirects` (302 → `/404`) or by serving `dist/` | `.assetsignore` (files are not uploaded) |
+
+**Pages, current setup (output = repo root).** Build command empty, output directory `/`.
+Pages does not read `.assetsignore`, so the source files are uploaded; the generated
+`_redirects` sends every request under `/src`, `/scripts`, `/docs`, `/node_modules`, … and
+`/package.json`, `/README.md` to `/404` with a **302** (`_redirects` cannot answer 404
+directly). The files are still uploaded, they are just not reachable by URL.
+
+**Pages, recommended (output = `dist/`).** Only the public files are uploaded:
+
+1. Dashboard → Workers & Pages → the project → Settings → Build:
+   build command `node scripts/dist.mjs`, build output directory `dist`.
+   (`scripts/dist.mjs` has no dependencies, so Cloudflare does not need `npm install`;
+   it copies the committed site, it does not rebuild it.)
+2. Optional: set the environment variable `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` if you ever
+   add `npm ci` to the build command.
+3. Redeploy and check that `/package.json` returns 302/404 and `/` returns 200.
+
+Test the same thing locally with `npm run build:dist` (writes `dist/`, which is git-ignored).
+
+**Workers static assets.** Assets directory `.` (or `dist` after `npm run build:dist`),
+`not_found_handling = "404-page"`, `html_handling = "auto-trailing-slash"` (default).
+
+**Dashboard settings (manual, not in the repo):**
+
+- `www` → apex: Rules → Redirect Rules (or Bulk Redirects), `https://www.iqbalfauzan.my.id/*`
+  → `https://iqbalfauzan.my.id/${1}`, 301, keep query string. A proxied DNS record for
+  `www` is needed. This cannot be done in `_redirects`.
+- Speed → Optimization: Brotli on (default on current plans), **Early Hints on** (uses the
+  font `Link` preloads), Rocket Loader **off** (it would rewrite the scripts and break the
+  CSP).
+- SSL/TLS: "Always Use HTTPS" on; HSTS is already sent by `_headers`.
+- Pages → Settings → Preview deployments / Access policy: disable branch previews or
+  protect `*.pages.dev` with Cloudflare Access if previews should not be public. Preview
+  builds of a draft (incomplete `legal.json`) are `noindex` anyway.
 
 `/foo.html` is redirected to `/foo` by Cloudflare automatically, and canonical URLs and the
-sitemap use the clean form. Configure the redirect from `www` to the apex domain as a
-Bulk Redirect or Redirect Rule in the dashboard; it cannot be expressed in `_redirects`.
+sitemap use the clean form.
 
 **Caching:** hashed CSS/JS and fonts are cached for 1 year (`immutable`), images for
 30 days, PDFs for 1 hour, and HTML is revalidated on every request. Each build changes the
 CSS/JS file names, so there is no stale-cache problem.
 
+**Text compression:** the local server (`npm run serve`) sends files uncompressed, so
+Lighthouse run locally reports "enable text compression". Cloudflare compresses HTML, CSS,
+JS and JSON (gzip/Brotli) automatically; nothing to change in the repo.
+
+**Languages and URLs.** All languages share one URL per page (the language is chosen in the
+browser and stored in `localStorage`); pages are pre-rendered in German. There is therefore
+no `hreflang` (it needs one URL per language); `og:locale` is `de_DE` with `en_US` and
+`id_ID` as `og:locale:alternate`, and `<html lang>` follows the active language. If you
+later want indexable English/Indonesian pages, add `/en/…` and `/id/…` builds and emit
+`hreflang` + `x-default` then.
+
 **Rollback:** every deploy is a commit. Revert it, or use "Rollback" on a previous
 deployment in the Cloudflare dashboard. The state before the overhaul is tagged
-`v0-baseline` (commit `9ccf96c`).
+`v0-baseline` (commit `9ccf96c`). See also "Merge & rollback" below.
 
 ## Go-live checklist
 

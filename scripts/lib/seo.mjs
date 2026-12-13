@@ -112,7 +112,7 @@ function jsonLd(d, ctx, pg, SITE) {
       creator: { "@id": `${SITE.origin}/#person` },
       author: { "@type": "Person", "@id": `${SITE.origin}/#person`, name: d.profile.name },
       sourceOrganization: { "@type": "Organization", name: p.company },
-      temporalCoverage: p.period,
+      temporalCoverage: isoPeriod(p.period),
       image: abs(SITE, "/" + ogImage(SITE, pg)),
       isPartOf: { "@id": `${SITE.origin}/#website` },
     });
@@ -224,4 +224,17 @@ export function webmanifest(d, SITE) {
       2,
     ) + "\n"
   );
+}
+
+/* "04/2026 — Present" → "2026-04/.." (ISO 8601 interval, open end). */
+function isoPeriod(period) {
+  const ym = (s) => {
+    const m = /^(\d{2})\/(\d{4})$/.exec(s.trim());
+    return m ? `${m[2]}-${m[1]}` : null;
+  };
+  const [from, to = ""] = String(period ?? "").split(/\s*[—–-]\s*/);
+  const a = ym(from || "");
+  if (!a) return undefined;
+  const b = /present/i.test(to) ? ".." : ym(to);
+  return b ? `${a}/${b}` : a;
 }

@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { startServer } from "./serve.mjs";
 import { SITE } from "./site.config.mjs";
 import { loadContent, resolveLang } from "./lib/data.mjs";
-import { escapeHtml as e } from "../src/js/render.js";
+import { escapeHtml as e, formatPeriod } from "../src/js/render.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -27,7 +27,7 @@ let chromium;
 try {
   ({ chromium } = require("playwright"));
 } catch {
-  console.error("playwright is required: npm i -D playwright && npx playwright install chromium");
+  console.error("playwright is missing: run `npm ci` (devDependency; postinstall fetches Chromium)");
   process.exit(1);
 }
 
@@ -110,7 +110,7 @@ function projectCard(p) {
     <div class="text">
       <div class="label">${e(p.code)} — ${e(ui.nav.projects.toUpperCase())}</div>
       <h1>${e(p.title)}</h1>
-      <div class="meta">${e(p.company)}<br>${e(p.period)}</div>
+      <div class="meta">${e(p.company)}<br>${e(formatPeriod({ ui }, p.period))}</div>
       <div class="tags">${p.tech.slice(0, 3).map((t) => `<span>${e(t)}</span>`).join("")}</div>
     </div>
     ${footer("IQBAL FAUZAN — " + ui.hero.eyebrow)}

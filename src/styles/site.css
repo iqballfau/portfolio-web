@@ -17,12 +17,40 @@
   --color-signal: #1e8f6f;
   --color-hairline: #d7dbe0;
   --color-paper-alt: #f1f2ee;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
+  --font-body: "Inter", "Inter Fallback", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
 }
 
 /* ---------- Self-hosted fonts (latin subset, no third-party requests) ---------- */
+/* Metric-matched fallbacks: while a web font loads (font-display: swap)
+   text is set in a local system font scaled to the web font's metrics,
+   so the swap does not move the layout (CLS). Values measured from the
+   woff2 files against Arial/Liberation (same metrics). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 107.18%;
+  ascent-override: 90.38%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 108.9%;
+  ascent-override: 90.36%;
+  descent-override: 26.81%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono"), local("Courier");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
@@ -128,7 +156,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", "Inter Fallback", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -136,7 +164,7 @@
   h2,
   h3,
   .font-display {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
     letter-spacing: -0.01em;
   }
 
@@ -145,7 +173,7 @@
   .card-tag,
   .section-label,
   .badge-current {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
   }
 
   a {
@@ -217,7 +245,7 @@
     background: var(--hairline);
   }
   .section-sublabel {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 12px;
     letter-spacing: 0.06em;
     color: var(--blueprint);
@@ -308,7 +336,7 @@
   }
 
   .lang-btn {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 11px;
     padding: 3px 8px;
     border: 1px solid var(--hairline);
@@ -356,7 +384,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 12px;
     color: var(--ink-muted);
   }
@@ -421,7 +449,7 @@
     justify-content: center;
     border: 2px solid var(--ink);
     background: var(--paper-alt);
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Space Grotesk", "Space Grotesk Fallback", sans-serif;
     font-size: 44px;
     font-weight: 600;
     color: var(--blueprint);
@@ -438,7 +466,7 @@
     right: -8px;
     background: var(--ink);
     color: var(--paper);
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 10px;
     letter-spacing: 0.04em;
     padding: 3px 7px;
@@ -470,7 +498,7 @@
   /* ---------- Tags ---------- */
   .tag {
     display: inline-block;
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 12px;
     padding: 4px 10px;
     border: 1px solid var(--hairline);
@@ -485,7 +513,7 @@
   }
 
   .mono-tag {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 12px;
     color: var(--blueprint);
   }
@@ -701,7 +729,7 @@
     gap: 4px;
   }
   .meta-label {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 11px;
     color: var(--ink-muted);
     text-transform: uppercase;
@@ -768,7 +796,7 @@
   /* ---------- Title block footer ---------- */
   .title-block {
     border-top: 1px solid var(--hairline);
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 11px;
     color: var(--ink-muted);
   }
@@ -798,6 +826,10 @@
     gap: 4px 12px;
   }
   .title-block-links a {
+    /* 24px tall hit area (WCAG 2.2 target size) */
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--hairline);
@@ -928,7 +960,7 @@
     padding: 0 4px;
     border: 1px dashed #b7791f;
     border-radius: 2px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
     font-size: 0.85em;
   }
   .legal-draft {
