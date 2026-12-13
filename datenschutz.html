@@ -61,53 +61,49 @@
           <h1 class="font-display text-3xl md:text-5xl font-medium mb-4" data-i18n="meta.privacy.heading">Datenschutzerklärung</h1>
           <p class="text-sm text-inkmuted mb-10" data-i18n="legal.note">Rechtlich maßgeblich ist die deutsche Fassung.</p>
           <div class="legal" lang="de">
-            <p class="legal-draft"><mark class="placeholder">[PLATZHALTER: Vorlage — vor Veröffentlichung alle Platzhalter ausfüllen und Text prüfen lassen; danach diesen Hinweis entfernen]</mark></p>
+            <p class="legal-draft"><mark class="placeholder">[ENTWURF: Platzhalter in src/data/legal.json ausfüllen, dann npm run build:production]</mark></p>
             
             <h2>1. Verantwortlicher</h2>
             <p>
               Iqbal Fauzan<br />
-              <mark class="placeholder">[PLATZHALTER: Anschrift wie im Impressum]</mark><br />
+              <mark class="placeholder">[PLATZHALTER: Straße und Hausnummer — src/data/legal.json → address.street]</mark>, <mark class="placeholder">[PLATZHALTER: PLZ und Ort — src/data/legal.json → address.postalCodeCity]</mark>, <mark class="placeholder">[PLATZHALTER: Land — src/data/legal.json → address.country]</mark><br />
               E-Mail: <a class="js-contact" data-contact="bW9jLmxpYW1nQHVhZmxhYWJxaQ==" data-kind="email" data-link="true"><noscript>iqbaalfau [at] gmail [dot] com</noscript></a>
             </p>
 
             <h2>2. Hosting und Server-Logfiles</h2>
             <p>
-              Diese Website wird über Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA)
-              ausgeliefert. Beim Aufruf der Seiten verarbeitet Cloudflare technisch notwendige Verbindungsdaten
-              (insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene URL, Referrer, Browser-Kennung), um die Website
-              auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
-              (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). Eine Übermittlung in die USA
-              erfolgt auf Grundlage des EU-US Data Privacy Framework, <mark class="placeholder">[PLATZHALTER: Zertifizierung von Cloudflare und Auftragsverarbeitungsvertrag (DPA) prüfen]</mark>.
+              Diese Website wird als statische Website über Cloudflare, Inc.
+              (101 Townsend St., San Francisco, CA 94107, USA) ausgeliefert. Beim Aufruf einer Seite
+              verarbeitet der Anbieter technisch notwendige Verbindungsdaten (insbesondere IP-Adresse, Datum und
+              Uhrzeit, aufgerufene URL, Referrer und Browser-Kennung), um die Seite auszuliefern und vor Missbrauch
+              zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Der Anbieter kann diese Daten auch
+              außerhalb der EU, insbesondere in den USA, verarbeiten.
             </p>
-            <p><mark class="placeholder">[PLATZHALTER: Angeben, ob Cloudflare Web Analytics oder andere Statistikdienste aktiviert sind — sonst diesen Satz entfernen]</mark></p>
 
-            <h2>3. Keine Cookies, kein Tracking</h2>
+            <h2>3. Cookies, Analyse und lokale Speicherung</h2>
+            <p><mark class="placeholder">[PLATZHALTER: &quot;none&quot; oder Name des Statistikdienstes — src/data/legal.json → analytics]</mark></p>
             <p>
-              Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die gewählte
-              Anzeigesprache wird ausschließlich lokal in Ihrem Browser (localStorage, Schlüssel „lang“) gespeichert
-              und nicht an einen Server übertragen. Die Speicherung ist für die von Ihnen gewünschte Sprachwahl
-              unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit über die
+              Die gewählte Anzeigesprache wird ausschließlich lokal in Ihrem Browser (localStorage, Schlüssel
+              „lang“) gespeichert und nicht an einen Server übertragen. Sie können den Eintrag jederzeit über die
               Browsereinstellungen löschen.
             </p>
 
             <h2>4. Schriftarten</h2>
             <p>
-              Alle Schriftarten werden lokal von diesem Server geladen. Es findet keine Verbindung zu Servern von
-              Google oder anderen Schriftanbietern statt.
+              Alle Schriftarten werden von diesem Server geladen. Es werden keine Verbindungen zu Servern von
+              Google oder anderen Schriftanbietern aufgebaut.
             </p>
 
             <h2>5. Kontakt per E-Mail</h2>
             <p>
               Wenn Sie mich per E-Mail kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet
-              (Art. 6 Abs. 1 lit. b DSGVO bei Anfragen zu einer Zusammenarbeit oder Anstellung, sonst lit. f) und
-              gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten
-              entgegenstehen.
+              (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und gelöscht, sobald sie dafür nicht mehr erforderlich sind.
             </p>
 
             <h2>6. Externe Links</h2>
             <p>
               Links zu GitHub und LinkedIn werden erst beim Anklicken aufgerufen; erst dann werden Daten an den
-              jeweiligen Anbieter übertragen. Es gelten dessen Datenschutzbestimmungen.
+              jeweiligen Anbieter übertragen.
             </p>
 
             <h2>7. Ihre Rechte</h2>

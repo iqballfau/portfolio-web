@@ -431,8 +431,43 @@ async function serverChecks() {
   server.close();
 }
 
+/* ---------------- Legal pages & go-live guard ---------------- */
+async function legalChecks(files) {
+  section("Legal pages (footer links, draft state, production guard)");
+  const { missingLegalFields } = await import("../src/templates/legal.mjs");
+  const legal = JSON.parse(readFileSync(join(ROOT, "src/data/legal.json"), "utf8"));
+  const missing = missingLegalFields(legal);
+  for (const f of files) {
+    const rel = relative(ROOT, f);
+    const html = readFileSync(f, "utf8");
+    ok(/href="[^"]*impressum\.html" data-i18n="footer\.imprint"/.test(html), `${rel}: footer links Impressum`);
+    ok(/href="[^"]*datenschutz\.html" data-i18n="footer\.privacy"/.test(html), `${rel}: footer links Datenschutz`);
+  }
+  for (const lang of SITE.langs) {
+    const ui = JSON.parse(readFileSync(join(ROOT, "src/data/ui.json"), "utf8"))[lang];
+    ok(ui.footer.imprint && ui.footer.privacy && ui.footer.legal, `ui.${lang}.footer has legal labels`);
+  }
+  for (const page of ["impressum.html", "datenschutz.html"]) {
+    const html = readFileSync(join(ROOT, page), "utf8");
+    const noindex = /<meta name="robots" content="noindex"/.test(html);
+    const hasPlaceholder = /PLATZHALTER/.test(html);
+    ok(noindex === missing.length > 0, `${page}: noindex must match draft state (missing: ${missing.join(", ") || "none"})`);
+    ok(hasPlaceholder === missing.length > 0, `${page}: placeholders shown iff legal.json incomplete`);
+  }
+  if (missing.length) {
+    let code = 0;
+    try {
+      execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs"), "--production"], { stdio: "ignore" });
+    } catch (err) {
+      code = err.status;
+    }
+    ok(code !== 0, "build:production must fail while legal.json has placeholders");
+  }
+}
+
 const files = staticChecks();
 seoChecks(files);
+await legalChecks(files);
 privacyChecks();
 await serverChecks();
 await browserChecks(files);

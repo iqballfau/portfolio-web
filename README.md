@@ -129,8 +129,22 @@ CSS/JS file names, so there is no stale-cache problem.
 deployment in the Cloudflare dashboard. The state before the overhaul is tagged
 `v0-baseline` (commit `9ccf96c`).
 
-## Before publishing
+## Go-live checklist
 
-- `impressum.html` and `datenschutz.html` are **templates**. Fill in every
-  `[PLATZHALTER …]` in `src/templates/legal.mjs`, have the text reviewed, remove the draft
-  notice, then rebuild.
+The Impressum and Datenschutzerklärung read every owner-specific value from
+**`src/data/legal.json`**. While a required field is empty, both pages show a highlighted
+`[PLATZHALTER …]`, stay `noindex`, and are left out of the sitemap.
+
+1. Fill in `src/data/legal.json`: `address.street`, `address.postalCodeCity`,
+   `address.country`, and `analytics` (`"none"`, or the name of the statistics service if
+   you enable one, e.g. Cloudflare Web Analytics). `phone` is optional (`null` hides it).
+   Check `name`, `email` and `hosting`.
+2. Run `npm run build:production`. It **fails** (exit code 2) and lists the missing fields
+   while any placeholder is left. On success the legal pages become indexable and are added
+   to the sitemap.
+3. Run `npm run verify`, then commit and push the branch.
+4. Check the Cloudflare preview deployment of the branch: legal pages, CV PDFs (DE/EN/ID),
+   language switching, and the mobile menu.
+5. Have the legal text reviewed. The template describes the technical facts of this site;
+   it is not legal advice.
+6. Merge into `main` (see "Merge & rollback").

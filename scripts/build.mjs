@@ -32,7 +32,7 @@ import {
   cvPage,
   notFoundPage,
 } from "../src/templates/pages.mjs";
-import { legalPages } from "../src/templates/legal.mjs";
+import { legalPages, missingLegalFields } from "../src/templates/legal.mjs";
 import { seoHead } from "./lib/seo.mjs";
 import { redirectsFile } from "./lib/public-files.mjs";
 
@@ -196,9 +196,22 @@ function cvDownload() {
   return { href: (l) => files[l], template: SITE.cvPdf };
 }
 
+const PRODUCTION = process.argv.includes("--production");
+
 async function main() {
   const date = buildDate();
   const content = loadContent(p("src/data"));
+  const legal = JSON.parse(readFileSync(p("src/data/legal.json"), "utf8"));
+  const missingLegal = SITE.features.legal ? missingLegalFields(legal) : [];
+  if (PRODUCTION && missingLegal.length) {
+    console.error(
+      "\n[build:production] FAILED — src/data/legal.json still has placeholders:\n" +
+        missingLegal.map((f) => `  - ${f}`).join("\n") +
+        "\nFill them in (see README → Go-live checklist) and run again.\n",
+    );
+    process.exit(2);
+  }
+  if (missingLegal.length) log(`legal pages are drafts (noindex): missing ${missingLegal.join(", ")}`);
   const images = await imageManifest();
   const perLang = Object.fromEntries(
     SITE.langs.map((l) => [l, contentFor(content, l, SITE.langs, images)]),
@@ -235,7 +248,7 @@ async function main() {
       project: proj,
       fn: (dd, ctx) => projectStaticPage(dd, ctx, proj),
     })),
-    ...(SITE.features.legal ? legalPages : []),
+    ...(SITE.features.legal ? legalPages.map((lp) => ({ ...lp, fn: (dd, c) => lp.fn(dd, c, legal) })) : []),
   ];
 
   const written = [];

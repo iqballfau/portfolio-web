@@ -124,7 +124,15 @@ function jsonLd(d, ctx, pg, SITE) {
       ]),
     );
   } else {
-    return "";
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${url}#page`,
+      url,
+      name: ctx.title,
+      description: ctx.description,
+      inLanguage: d.lang,
+      isPartOf: { "@id": `${SITE.origin}/#website` },
+    });
   }
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return `    <script type="application/ld+json">${json}</script>\n`;
