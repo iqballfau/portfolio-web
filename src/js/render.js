@@ -1,0 +1,241 @@
+/* =========================================================
+   Shared render functions.
+   Used twice: by scripts/build.mjs (Node) to pre-render every
+   page in the default language, and by the browser bundle
+   (src/js/main.js) to re-render on a language switch.
+   Every function takes `d`, the content resolved for ONE language
+   (see resolveLang in scripts/lib/data.mjs), and returns HTML.
+   ========================================================= */
+
+/* Escapes text for safe use in HTML text and attribute values. */
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+const e = escapeHtml;
+
+/* Looks up a dotted UI key ("projects.viewAll") in the UI dictionary. */
+export function t(d, path) {
+  return path
+    .split(".")
+    .reduce(
+      (acc, key) => (acc && acc[key] !== undefined ? acc[key] : null),
+      d.ui,
+    );
+}
+
+export function projectUrl(root, p) {
+  return `${root}projects/${encodeURIComponent(p.id)}.html`;
+}
+
+export function renderPrimaryStack(d) {
+  return d.profile.primaryStack
+    .map((s) => `<span class="tag">${e(s)}</span>`)
+    .join("");
+}
+
+export function renderSkills(d) {
+  return d.skills
+    .map(
+      (group) => `
+    <div class="skill-group reveal">
+      <h3 class="skill-group-label">${e(group.label)}</h3>
+      <div class="skill-tags">
+        ${group.items.map((item) => `<span class="tag">${e(item)}</span>`).join("")}
+      </div>
+    </div>`,
+    )
+    .join("");
+}
+
+export function renderExperienceTimeline(d) {
+  return d.experience
+    .map(
+      (job) => `
+    <div class="timeline-item reveal">
+      <div class="timeline-node ${job.current ? "is-current" : ""}"></div>
+      <div class="timeline-content">
+        <div class="timeline-meta">
+          <span class="mono-tag">${e(job.period)}</span>
+          ${job.current ? `<span class="badge-current">${e(t(d, "experience.current"))}</span>` : ""}
+        </div>
+        <h3 class="timeline-role">${e(job.role)}</h3>
+        <p class="timeline-company">${e(job.company)} — ${e(job.location)}</p>
+        <ul class="timeline-bullets">
+          ${job.bullets.map((b) => `<li>${e(b)}</li>`).join("")}
+        </ul>
+        <div class="skill-tags">
+          ${job.stack.map((s) => `<span class="tag tag-sm">${e(s)}</span>`).join("")}
+        </div>
+      </div>
+    </div>`,
+    )
+    .join("");
+}
+
+export function renderProjectCard(d, p, root) {
+  return `
+    <a href="${e(projectUrl(root, p))}" class="card-project reveal">
+      <span class="card-tag">${e(p.code)}</span>
+      <span class="mono-tag card-period">${e(p.period)}</span>
+      <h3 class="card-title">${e(p.title)}</h3>
+      <p class="card-summary">${e(p.summary)}</p>
+      <div class="skill-tags">
+        ${p.tech
+          .slice(0, 4)
+          .map((s) => `<span class="tag tag-sm">${e(s)}</span>`)
+          .join("")}
+      </div>
+      <span class="card-link">${e(t(d, "projects.viewDetail"))}</span>
+    </a>`;
+}
+
+export function renderFeaturedProjects(d, root) {
+  return d.projects
+    .filter((p) => p.featured)
+    .map((p) => renderProjectCard(d, p, root))
+    .join("");
+}
+
+export function renderProjectsList(d, root) {
+  return d.projects.map((p) => renderProjectCard(d, p, root)).join("");
+}
+
+/* Responsive <picture> for a project image (variants listed by the build
+   in p.image). Returns "" when the project has no image yet. */
+function projectFigure(p, root) {
+  const img = p.image;
+  if (!img) return "";
+  const srcset = img.variants
+    .map((v) => `${root}${v.src} ${v.width}w`)
+    .join(", ");
+  const largest = img.variants[img.variants.length - 1];
+  return `
+    <figure class="detail-image-frame reveal">
+      <picture>
+        <img
+          src="${e(root + largest.src)}"
+          srcset="${e(srcset)}"
+          sizes="(min-width: 816px) 766px, calc(100vw - 50px)"
+          width="${img.width}"
+          height="${img.height}"
+          alt="${e(p.title)}"
+          class="detail-image"
+          decoding="async"
+          fetchpriority="high"
+          data-fallback="detail-image-frame--empty"
+        />
+      </picture>
+      <span class="detail-image-tag mono-tag">${e(p.code)}</span>
+    </figure>`;
+}
+
+export function renderProjectNotFound(d, root) {
+  return `
+    <p class="text-inkmuted">${e(t(d, "projects.notFound"))}</p>
+    <p class="mt-6"><a href="${e(root)}projects.html" class="link-arrow">${e(t(d, "projects.backToProjects"))}</a></p>`;
+}
+
+export function renderProjectDetail(d, id, root) {
+  const index = d.projects.findIndex((p) => p.id === id);
+  const project = d.projects[index];
+  if (!project) return null;
+  const next = d.projects[(index + 1) % d.projects.length];
+
+  return `
+    <span class="card-tag">${e(project.code)}</span>
+    <h1 class="detail-title reveal">${e(project.title)}</h1>
+    ${projectFigure(project, root)}
+
+    <div class="detail-meta reveal">
+      <div><span class="meta-label">${e(t(d, "projects.company"))}</span><span>${e(project.company)}</span></div>
+      <div><span class="meta-label">${e(t(d, "projects.role"))}</span><span>${e(project.role)}</span></div>
+      <div><span class="meta-label">${e(t(d, "projects.period"))}</span><span class="mono-tag">${e(project.period)}</span></div>
+    </div>
+
+    <div class="detail-section reveal">
+      <h2 class="section-sublabel">${e(t(d, "projects.description"))}</h2>
+      <p>${e(project.description)}</p>
+    </div>
+
+    <div class="detail-section reveal">
+      <h2 class="section-sublabel">${e(t(d, "projects.responsibilities"))}</h2>
+      <ul class="timeline-bullets">
+        ${project.responsibilities.map((b) => `<li>${e(b)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="detail-section reveal">
+      <h2 class="section-sublabel">${e(t(d, "projects.technologies"))}</h2>
+      <div class="skill-tags">
+        ${project.tech.map((s) => `<span class="tag">${e(s)}</span>`).join("")}
+      </div>
+    </div>
+
+    <nav class="detail-nav reveal" aria-label="${e(t(d, "projects.pagination"))}">
+      <a href="${e(root)}projects.html" class="link-arrow">${e(t(d, "projects.backToProjects"))}</a>
+      <a href="${e(projectUrl(root, next))}" class="link-arrow">${e(t(d, "projects.nextProject"))}</a>
+    </nav>
+  `;
+}
+
+export function renderCV(d) {
+  return `
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "about.heading"))}</h2>
+      <p>${e(d.profile.about)}</p>
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "experience.heading"))}</h2>
+      ${d.experience
+        .map(
+          (job) => `
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <strong>${e(job.role)}</strong>
+            <span class="mono-tag">${e(job.period)}</span>
+          </div>
+          <p class="cv-entry-sub">${e(job.company)} — ${e(job.location)}</p>
+          <ul>${job.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>
+        </div>`,
+        )
+        .join("")}
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "education.heading"))}</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <strong>${e(d.education.degree)}</strong>
+          <span class="mono-tag">${e(d.education.period)}</span>
+        </div>
+        <p class="cv-entry-sub">${e(d.education.school)} — ${e(d.education.location)}</p>
+        <ul>${d.education.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>
+      </div>
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "certifications.heading"))}</h2>
+      <ul class="cv-list">
+        ${d.certifications.map((c) => `<li><span class="mono-tag">${e(c.year)}</span> ${e(c.title)} — ${e(c.org)}</li>`).join("")}
+      </ul>
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "skills.heading"))}</h2>
+      ${d.skills.map((g) => `<p><strong>${e(g.label)}:</strong> ${e(g.items.join(", "))}</p>`).join("")}
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "languages.heading"))}</h2>
+      <ul class="cv-list">
+        ${d.languages.map((l) => `<li>${e(l.name)} — ${e(l.level)}</li>`).join("")}
+      </ul>
+    </section>
+  `;
+}

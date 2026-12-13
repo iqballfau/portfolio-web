@@ -1,0 +1,28 @@
+{
+  "name": "Iqbal Fauzan",
+  "location": "Bekasi, Indonesia",
+  "phone": "+62 812 2022 7189",
+  "email": "iqbaalfau@gmail.com",
+  "github": "github.com/iqballfau",
+  "githubUrl": "https://github.com/iqballfau",
+  "linkedin": "linkedin.com/in/iqbaalfauzan",
+  "linkedinUrl": "https://linkedin.com/in/iqbaalfauzan",
+  "website": "iqbalfauzan.my.id",
+  "dob": "04 January 2000",
+  "about": {
+    "en": "IoT and Automation Engineer with a progressive path from hands-on machine operation in a European automotive manufacturing environment to leading industrial IIoT platform integration. Proven track record bridging Operational Technology (OT) and Information Technology (IT): designing plant-wide industrial wireless networks, integrating heterogeneous PLC brands (Siemens, Mitsubishi, Keyence) via OPC UA and Modbus RTU/TCP, and architecting centralized IIoT monitoring platforms that support Industry 4.0 digitalization roadmaps. Experienced across the full automation stack — from AGV/AMR control systems and real-time data acquisition to Power BI-based reporting for production, energy, and quality management.",
+    "de": "IoT- und Automatisierungsingenieur mit einem stetigen Werdegang – vom praktischen Maschinenbetrieb in einem europäischen Automobil-Fertigungsumfeld bis zur Leitung der Integration industrieller IIoT-Plattformen. Nachgewiesene Erfolgsbilanz in der Verbindung von Operational Technology (OT) und Information Technology (IT): Entwurf werksweiter industrieller Funknetzwerke, Integration heterogener SPS-Marken (Siemens, Mitsubishi, Keyence) über OPC UA und Modbus RTU/TCP sowie die Konzeption zentraler IIoT-Überwachungsplattformen zur Unterstützung von Industrie-4.0-Digitalisierungs-Roadmaps. Erfahren im gesamten Automatisierungs-Stack – von AGV/AMR-Steuerungssystemen und Echtzeit-Datenerfassung bis hin zu Power-BI-basiertem Reporting für Produktion, Energie und Qualitätsmanagement.",
+    "id": "IoT and Automation Engineer dengan perjalanan karier yang terus berkembang — mulai dari pengoperasian mesin secara langsung di lingkungan manufaktur otomotif berstandar Eropa hingga memimpin integrasi platform IIoT industrial. Memiliki track record dalam menjembatani Operational Technology (OT) dan Information Technology (IT): merancang jaringan wireless industrial plant-wide, mengintegrasikan berbagai merek PLC (Siemens, Mitsubishi, Keyence) melalui OPC UA dan Modbus RTU/TCP, serta merancang platform monitoring IIoT terpusat yang mendukung roadmap digitalisasi Industry 4.0. Berpengalaman di seluruh automation stack — mulai dari sistem kontrol AGV/AMR dan real-time data acquisition hingga reporting berbasis Power BI untuk manajemen produksi, energi, dan kualitas."
+  },
+  "primaryStack": [
+    "OPC UA",
+    "Modbus RTU/TCP",
+    "Node-RED",
+    "Siemens TIA Portal (S7-1200)",
+    "Mitsubishi & Keyence PLCs",
+    "Moxa Industrial Wireless Networking",
+    "Power BI",
+    "MSSQL",
+    "Python"
+  ]
+}

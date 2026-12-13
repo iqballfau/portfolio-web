@@ -1,0 +1,28 @@
+{
+  "name": "iqbalfauzan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio site for iqbalfauzan.my.id. Source in src/, generated output committed at repo root.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "images": "node scripts/images.mjs",
+    "og": "node scripts/og.mjs",
+    "pdf": "node scripts/pdf.mjs",
+    "verify": "node scripts/verify.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
