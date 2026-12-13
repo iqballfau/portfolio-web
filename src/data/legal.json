@@ -8,7 +8,7 @@
   },
   "email": "iqbaalfau@gmail.com",
   "phone": null,
-  "analytics": "",
+  "analytics": "none",
   "hosting": {
     "provider": "Cloudflare, Inc.",
     "address": "101 Townsend St., San Francisco, CA 94107, USA"
