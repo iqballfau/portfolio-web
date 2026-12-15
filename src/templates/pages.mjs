@@ -6,6 +6,7 @@ import {
   escapeHtml as e,
   t,
   renderPrimaryStack,
+  youtubeId,
   renderSkills,
   renderExperienceTimeline,
   renderFeaturedProjects,
@@ -15,6 +16,20 @@ import {
 } from "../js/render.js";
 import { i18n } from "./layout.mjs";
 import { contactText, contactHrefAttrs, obfuscate } from "./contact.mjs";
+
+/* Introduction video (profile.introVideo.url). Rendered only for a valid
+   YouTube URL, as a plain link to youtube.com: no embed, so no third-party
+   request, no CSP change and nothing new for the privacy policy. */
+function introVideo(d) {
+  const id = youtubeId(d.profile.introVideo?.url);
+  if (!id) return "";
+  return `
+            <div class="mt-8">
+              ${i18n(d, "about.video.heading", "p", 'class="meta-label mb-3"')}
+              <a class="btn btn-outline" href="https://www.youtube.com/watch?v=${e(id)}" target="_blank" rel="noopener" data-i18n="about.video.cta">${e(t(d, "about.video.cta"))}</a>
+              ${i18n(d, "about.video.note", "p", 'class="text-xs text-inkmuted mt-2"')}
+            </div>`;
+}
 
 /* "Download CV": the PDF for the page language when PDFs exist
    (ctx.cvDownload), otherwise the HTML CV page. */
@@ -112,6 +127,7 @@ export function homePage(d, ctx) {
           <div class="reveal">
             ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
             <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
+            ${introVideo(d)}
           </div>
         </div>
       </section>

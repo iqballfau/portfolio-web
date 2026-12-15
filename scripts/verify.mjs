@@ -16,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { listPublicFiles, BLOCKED_PATHS, checkDistDir } from "./lib/public-files.mjs";
+import { youtubeId } from "../src/js/render.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -29,6 +30,13 @@ const fail = (msg) => {
   console.log("  ✗", msg);
 };
 const ok = (cond, msg) => (cond ? passes++ : fail(msg));
+/* Known, accepted gaps (placeholders the owner fills in later). They are
+   printed but do not fail the run; every other check stays an error. */
+const warnings = [];
+const warn = (msg) => {
+  warnings.push(msg);
+  console.log("  ⚠", msg);
+};
 const section = (s) => console.log(`\n# ${s}`);
 
 function htmlFiles(dir = ROOT) {
@@ -478,12 +486,45 @@ function i18nChecks(files) {
   }
 }
 
+/* ---------------- Owner placeholders ---------------- */
+function placeholderChecks(files) {
+  section("Owner placeholders (CV PDFs, introduction video)");
+  // CV PDFs: placeholders are allowed while SITE.cvPdfPlaceholder is true.
+  const cvFiles = SITE.langs.map((l) => SITE.cvPdf.replace("{LANG}", l.toUpperCase()));
+  const missing = cvFiles.filter((f) => !existsSync(join(ROOT, f)));
+  if (SITE.cvPdfPlaceholder) {
+    warn(`CV PDFs are placeholders, replace them: ${cvFiles.join(", ")} (then set cvPdfPlaceholder: false)`);
+    if (missing.length) warn(`CV PDFs missing (pages fall back to cv.html): ${missing.join(", ")}`);
+  } else {
+    ok(missing.length === 0, `final CV PDFs missing: ${missing.join(", ")}`);
+  }
+
+  // Introduction video: only a valid YouTube URL is rendered, never the placeholder.
+  ok(youtubeId("https://www.youtube.com/watch?v=dQw4w9WgXcQ") === "dQw4w9WgXcQ", "youtubeId: watch URL not recognised");
+  ok(youtubeId("https://youtu.be/dQw4w9WgXcQ") === "dQw4w9WgXcQ", "youtubeId: short URL not recognised");
+  ok(youtubeId("YOUTUBE_URL_PLACEHOLDER") === null, "youtubeId: placeholder must not be accepted");
+  ok(youtubeId("https://evil.example/watch?v=dQw4w9WgXcQ") === null, "youtubeId: foreign host must not be accepted");
+  const profile = JSON.parse(readFileSync(join(ROOT, "src/data/profile.json"), "utf8"));
+  const id = youtubeId(profile.introVideo?.url);
+  for (const f of files) {
+    const html = readFileSync(f, "utf8");
+    ok(!html.includes("YOUTUBE_URL_PLACEHOLDER"), `${relative(ROOT, f)}: video placeholder rendered`);
+  }
+  const index = readFileSync(join(ROOT, "index.html"), "utf8");
+  if (id) ok(index.includes(`https://www.youtube.com/watch?v=${id}`), "index.html: introduction video link missing");
+  else {
+    ok(!/youtube\.com|youtu\.be/.test(index), "index.html: video link rendered without a valid URL");
+    warn("introduction video not set: fill src/data/profile.json → introVideo.url");
+  }
+}
+
 const files = staticChecks();
 i18nChecks(files);
+placeholderChecks(files);
 seoChecks(files);
 await legalChecks(files);
 privacyChecks();
 await serverChecks();
 await browserChecks(files);
-console.log(`\n${passes} checks passed, ${failures} failed`);
+console.log(`\n${passes} checks passed, ${failures} failed, ${warnings.length} warnings (accepted placeholders)`);
 process.exit(failures ? 1 : 0);

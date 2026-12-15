@@ -26,6 +26,16 @@ export function formatPeriod(d, period) {
   return String(period ?? "").replace(/\bPresent\b/, present || "Present");
 }
 
+/* YouTube video id from a watch/short/embed URL, or null. Anything else,
+   including the placeholder YOUTUBE_URL_PLACEHOLDER, gives null, so the
+   video block is simply not rendered. */
+export function youtubeId(url) {
+  const m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/.exec(
+    String(url ?? "").trim(),
+  );
+  return m ? m[1] : null;
+}
+
 /* Looks up a dotted UI key ("projects.viewAll") in the UI dictionary. */
 export function t(d, path) {
   return path

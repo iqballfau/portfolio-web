@@ -24,7 +24,12 @@
     "about": {
       "label": "REC.01 — ABOUT",
       "heading": "About me",
-      "stackLabel": "Primary stack"
+      "stackLabel": "Primary stack",
+      "video": {
+        "heading": "Introduction video",
+        "cta": "Watch on YouTube",
+        "note": "Opens youtube.com in a new tab."
+      }
     },
     "skills": {
       "label": "REC.04 — SKILLS",
@@ -167,7 +172,12 @@
     "about": {
       "label": "REC.01 — ÜBER MICH",
       "heading": "Über mich",
-      "stackLabel": "Kerntechnologien"
+      "stackLabel": "Kerntechnologien",
+      "video": {
+        "heading": "Vorstellungsvideo",
+        "cta": "Auf YouTube ansehen",
+        "note": "Öffnet youtube.com in einem neuen Tab."
+      }
     },
     "skills": {
       "label": "REC.04 — FÄHIGKEITEN",
@@ -310,7 +320,12 @@
     "about": {
       "label": "REC.01 — TENTANG",
       "heading": "Tentang saya",
-      "stackLabel": "Stack utama"
+      "stackLabel": "Stack utama",
+      "video": {
+        "heading": "Video perkenalan",
+        "cta": "Tonton di YouTube",
+        "note": "Membuka youtube.com di tab baru."
+      }
     },
     "skills": {
       "label": "REC.04 — KEAHLIAN",
