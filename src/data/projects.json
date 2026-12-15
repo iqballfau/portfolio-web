@@ -9,9 +9,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Centralized IoT Monitoring & Digitalization Platform (MAC)",
@@ -19,14 +19,14 @@
       "id": "Platform Monitoring & Digitalisasi IoT Terpusat (MAC)"
     },
     "summary": {
-      "en": "Central IIoT platform that brings machine, production, AGV/AMR and energy data from separate plant systems into one live dashboard. It is the plant's standard reference platform for weekly production evaluation.",
-      "de": "Zentrale IIoT-Plattform, die Maschinen-, Produktions-, AGV/AMR- und Energiedaten aus getrennten Werkssystemen in einem Live-Dashboard zusammenführt. Sie ist die Standard-Referenzplattform des Werks für die wöchentliche Produktionsauswertung.",
-      "id": "Platform IIoT terpusat yang menyatukan data mesin, produksi, AGV/AMR, dan energi dari sistem pabrik yang terpisah ke dalam satu dashboard live. Platform ini menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan."
+      "en": "Central IIoT platform that brings machine, production, AGV/AMR and energy data from separate plant systems into one live dashboard. It is used for the weekly production evaluation.",
+      "de": "Zentrale IIoT-Plattform, die Maschinen-, Produktions-, AGV/AMR- und Energiedaten aus getrennten Werkssystemen in einem Live-Dashboard zusammenführt. Sie dient der wöchentlichen Produktionsauswertung.",
+      "id": "Platform IIoT terpusat yang menyatukan data mesin, produksi, AGV/AMR, dan energi dari sistem pabrik yang terpisah ke dalam satu dashboard live. Platform ini dipakai untuk evaluasi produksi mingguan."
     },
     "description": {
-      "en": "Design and integration lead for MAC, the plant's central IIoT monitoring platform. MAC is the end result: one central dashboard. The sub-projects for forging, heat treatment, energy, the AMR (PRJ-06), the industrial wireless network (PRJ-07) and the AGVs (PRJ-08) are not separate solutions; they are part of MAC and feed its common data pipeline.",
-      "de": "Konzeption und Integrationsleitung von MAC, der zentralen IIoT-Überwachungsplattform des Werks. MAC ist das Endergebnis: ein zentrales Dashboard. Die Teilprojekte für Schmiede, Wärmebehandlung, Energie, den AMR (PRJ-06), das industrielle WLAN (PRJ-07) und die AGVs (PRJ-08) sind keine eigenständigen Lösungen, sondern Teil von MAC und speisen seine gemeinsame Datenpipeline.",
-      "id": "Merancang dan memimpin integrasi MAC, platform monitoring IIoT terpusat milik pabrik. MAC adalah hasil akhirnya: satu central dashboard. Sub-project forging, heat treatment, energi, AMR (PRJ-06), jaringan industrial wireless (PRJ-07), dan AGV (PRJ-08) bukan solusi terpisah, melainkan bagian dari MAC yang memasok data pipeline bersamanya."
+      "en": "Implementation of MAC, the plant's central IIoT monitoring platform, in a team of two. MAC is the end result: one central dashboard. The sub-projects for forging, heat treatment, energy, the AMR (PRJ-06), the industrial wireless network (PRJ-07) and the AGVs (PRJ-08) are not separate solutions; they are part of MAC and feed its common data pipeline.",
+      "de": "Umsetzung von MAC, der zentralen IIoT-Überwachungsplattform des Werks, im Zweierteam. MAC ist das Endergebnis: ein zentrales Dashboard. Die Teilprojekte für Schmiede, Wärmebehandlung, Energie, den AMR (PRJ-06), das industrielle WLAN (PRJ-07) und die AGVs (PRJ-08) sind keine eigenständigen Lösungen, sondern Teil von MAC und speisen seine gemeinsame Datenpipeline.",
+      "id": "Implementasi MAC, platform monitoring IIoT terpusat milik pabrik, dalam tim dua orang. MAC adalah hasil akhirnya: satu central dashboard. Sub-project forging, heat treatment, energi, AMR (PRJ-06), jaringan industrial wireless (PRJ-07), dan AGV (PRJ-08) bukan solusi terpisah, melainkan bagian dari MAC yang memasok data pipeline bersamanya."
     },
     "responsibilities": {
       "en": [
@@ -58,9 +58,9 @@
         "id": "Data produksi, mesin, AGV/AMR, dan energi tersebar di sistem pabrik yang terpisah, dan mesin-mesinnya memakai PLC dari vendor berbeda (Siemens, Mitsubishi, Keyence). Roadmap Industry 4.0 pabrik membutuhkan satu tampilan real-time lintas sistem tersebut yang bisa diperluas ke kelompok mesin berikutnya."
       },
       "architecture": {
-        "en": "I designed the overall architecture and coordinate the integration of PLCs, sensors and network infrastructure across the sub-projects. Each machine group is connected through a standardised interface and lands in the same database, so every dashboard reads from one source.",
-        "de": "Ich habe die Gesamtarchitektur entworfen und koordiniere die Anbindung von SPS, Sensorik und Netzwerkinfrastruktur über alle Teilprojekte. Jede Maschinengruppe wird über eine standardisierte Schnittstelle angebunden und landet in derselben Datenbank; alle Dashboards lesen aus dieser einen Quelle.",
-        "id": "Saya merancang arsitektur keseluruhan dan mengoordinasikan integrasi PLC, sensor, dan infrastruktur jaringan di semua sub-project. Setiap kelompok mesin terhubung lewat interface terstandar dan masuk ke database yang sama, sehingga semua dashboard membaca dari satu sumber."
+        "en": "Working in a team of two, I designed the overall architecture and coordinate the integration of PLCs, sensors and network infrastructure across the sub-projects. Each machine group is connected through a standardised interface and lands in the same database, so every dashboard reads from one source.",
+        "de": "Im Zweierteam habe ich die Gesamtarchitektur entworfen und koordiniere die Anbindung von SPS, Sensorik und Netzwerkinfrastruktur über alle Teilprojekte. Jede Maschinengruppe wird über eine standardisierte Schnittstelle angebunden und landet in derselben Datenbank; alle Dashboards lesen aus dieser einen Quelle.",
+        "id": "Dalam tim dua orang, saya merancang arsitektur keseluruhan dan mengoordinasikan integrasi PLC, sensor, dan infrastruktur jaringan di semua sub-project. Setiap kelompok mesin terhubung lewat interface terstandar dan masuk ke database yang sama, sehingga semua dashboard membaca dari satu sumber."
       },
       "flow": {
         "en": [
@@ -103,9 +103,9 @@
         ]
       },
       "outcome": {
-        "en": "MAC is the central dashboard of the plant: machine status, production parameters and historical performance are available in one place, and it is the plant's standard reference platform for weekly production evaluation. Connected through the sub-projects so far: 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
-        "de": "MAC ist das zentrale Dashboard des Werks: Maschinenstatus, Produktionsparameter und historische Leistungsdaten sind an einer Stelle verfügbar, und MAC ist die Standard-Referenzplattform des Werks für die wöchentliche Produktionsauswertung. Über die Teilprojekte angebunden sind bisher 13 Schmiedemaschinen, 9 Wärmebehandlungsanlagen und 130 Energiemesspunkte.",
-        "id": "MAC adalah central dashboard pabrik: status mesin, parameter produksi, dan histori performa tersedia di satu tempat, dan MAC menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan. Sejauh ini terhubung lewat sub-project: 13 mesin forging, 9 mesin heat treatment, dan 130 titik ukur energi."
+        "en": "MAC is the central dashboard of the plant: machine status, production parameters and historical performance are available in one place, and it is used for the weekly production evaluation. Connected through the sub-projects so far: 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
+        "de": "MAC ist das zentrale Dashboard des Werks: Maschinenstatus, Produktionsparameter und historische Leistungsdaten sind an einer Stelle verfügbar, und MAC dient der wöchentlichen Produktionsauswertung. Über die Teilprojekte angebunden sind bisher 13 Schmiedemaschinen, 9 Wärmebehandlungsanlagen und 130 Energiemesspunkte.",
+        "id": "MAC adalah central dashboard pabrik: status mesin, parameter produksi, dan histori performa tersedia di satu tempat, dan MAC dipakai untuk evaluasi produksi mingguan. Sejauh ini terhubung lewat sub-project: 13 mesin forging, 9 mesin heat treatment, dan 130 titik ukur energi."
       }
     },
     "tech": [
@@ -129,9 +129,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Real-Time Monitoring System for Press Forging Machines",
@@ -139,9 +139,9 @@
       "id": "Sistem Monitoring Real-Time untuk Mesin Press Forging"
     },
     "summary": {
-      "en": "Extension of MAC to 13 forging machines with more than 33 parameters each, including values the machine controllers do not provide.",
-      "de": "Erweiterung von MAC auf 13 Schmiedemaschinen mit mehr als 33 Parametern je Maschine, einschließlich Werten, die die Maschinensteuerungen nicht bereitstellen.",
-      "id": "Perluasan MAC ke 13 mesin forging dengan lebih dari 33 parameter per mesin, termasuk nilai yang tidak disediakan controller mesin."
+      "en": "Extension of MAC to 13 forging machines with 33 parameters each, including values the machine controllers do not provide.",
+      "de": "Erweiterung von MAC auf 13 Schmiedemaschinen mit 33 Parametern je Maschine, einschließlich Werten, die die Maschinensteuerungen nicht bereitstellen.",
+      "id": "Perluasan MAC ke 13 mesin forging dengan 33 parameter per mesin, termasuk nilai yang tidak disediakan controller mesin."
     },
     "description": {
       "en": "Integration of 13 press forging machines with different controllers into the MAC platform, including 13 external sensors for parameters that were not available from the existing machine interfaces.",
@@ -151,19 +151,19 @@
     "responsibilities": {
       "en": [
         "Integrated 13 forging machines with different PLCs/controllers into a centralized MAC monitoring platform.",
-        "Standardized data acquisition across heterogeneous machine interfaces, capturing more than 33 operational and production parameters per machine.",
+        "Standardized data acquisition across heterogeneous machine interfaces, capturing 33 operational and production parameters per machine.",
         "Identified and integrated 13 external sensors to capture parameters unavailable through existing machine interfaces.",
         "Designed the machine-to-network data integration architecture for reliable and standardized production data transmission."
       ],
       "de": [
         "Integrierte 13 Schmiedemaschinen mit unterschiedlichen SPS/Controllern in eine zentrale MAC-Überwachungsplattform.",
-        "Standardisierte die Datenerfassung über heterogene Maschinenschnittstellen hinweg und erfasste mehr als 33 Betriebs- und Produktionsparameter pro Maschine.",
+        "Standardisierte die Datenerfassung über heterogene Maschinenschnittstellen hinweg und erfasste 33 Betriebs- und Produktionsparameter pro Maschine.",
         "Identifizierte und integrierte 13 externe Sensoren zur Erfassung von Parametern, die über bestehende Maschinenschnittstellen nicht verfügbar waren.",
         "Entwarf die Datenintegrationsarchitektur von Maschine zu Netzwerk für eine zuverlässige und standardisierte Produktionsdatenübertragung."
       ],
       "id": [
         "Mengintegrasikan 13 mesin forging dengan PLC/controller berbeda ke dalam platform monitoring MAC terpusat.",
-        "Menstandarisasi data acquisition di berbagai interface mesin yang heterogen, menangkap lebih dari 33 parameter operasional dan produksi per mesin.",
+        "Menstandarisasi data acquisition di berbagai interface mesin yang heterogen, menangkap 33 parameter operasional dan produksi per mesin.",
         "Mengidentifikasi dan mengintegrasikan 13 sensor eksternal untuk menangkap parameter yang tidak tersedia melalui interface mesin yang ada.",
         "Merancang arsitektur integrasi data machine-to-network untuk transmisi data produksi yang reliable dan terstandarisasi."
       ]
@@ -183,19 +183,19 @@
         "en": [
           "Field level: machine PLCs and controllers, plus 13 external sensors",
           "Network: machines connected to the industrial plant network",
-          "MAC data pipeline: standardised data set of more than 33 parameters per machine",
+          "MAC data pipeline: standardised data set of 33 parameters per machine",
           "Visualisation: MAC dashboards"
         ],
         "de": [
           "Feldebene: Maschinen-SPS und -Steuerungen sowie 13 externe Sensoren",
           "Netzwerk: Anbindung der Maschinen an das industrielle Werksnetz",
-          "MAC-Datenpipeline: standardisierter Datensatz mit mehr als 33 Parametern je Maschine",
+          "MAC-Datenpipeline: standardisierter Datensatz mit 33 Parametern je Maschine",
           "Visualisierung: MAC-Dashboards"
         ],
         "id": [
           "Field level: PLC dan controller mesin, ditambah 13 sensor eksternal",
           "Jaringan: mesin terhubung ke jaringan industrial pabrik",
-          "Data pipeline MAC: data set terstandar lebih dari 33 parameter per mesin",
+          "Data pipeline MAC: data set terstandar 33 parameter per mesin",
           "Visualisasi: dashboard MAC"
         ]
       },
@@ -214,9 +214,9 @@
         ]
       },
       "outcome": {
-        "en": "All 13 forging machines are monitored in MAC with more than 33 parameters each, including values that the machine interfaces themselves do not provide.",
-        "de": "Alle 13 Schmiedemaschinen werden in MAC mit mehr als 33 Parametern je Maschine überwacht, darunter Werte, die die Maschinenschnittstellen selbst nicht bereitstellen.",
-        "id": "Ke-13 mesin forging dimonitor di MAC dengan lebih dari 33 parameter per mesin, termasuk nilai yang tidak disediakan oleh interface mesin itu sendiri."
+        "en": "All 13 forging machines are monitored in MAC with 33 parameters each, including values that the machine interfaces themselves do not provide.",
+        "de": "Alle 13 Schmiedemaschinen werden in MAC mit 33 Parametern je Maschine überwacht, darunter Werte, die die Maschinenschnittstellen selbst nicht bereitstellen.",
+        "id": "Ke-13 mesin forging dimonitor di MAC dengan 33 parameter per mesin, termasuk nilai yang tidak disediakan oleh interface mesin itu sendiri."
       }
     },
     "tech": [
@@ -237,9 +237,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "OPC UA-Based Real-Time Monitoring System for Hatebur Forging Machines",
@@ -313,9 +313,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Industrial Energy Monitoring & Digitalization System",
@@ -426,9 +426,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Real-Time Monitoring System for Heat Treatment Machines",
@@ -550,9 +550,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Autonomous Mobile Robot (AMR) System",
@@ -601,9 +601,9 @@
         "id": "Dalam penerapan AMR, saya menyiapkan dan mengalibrasi area, mengonfigurasi mapping dan navigasi, memvalidasi rute, serta mendukung integrasinya ke produksi."
       },
       "outcome": {
-        "en": "QC samples are transported automatically; the daily workload of the QC staff is about 10% lower.",
-        "de": "QS-Proben werden automatisch transportiert; die tägliche Arbeitslast des QS-Personals ist um etwa 10 % gesunken.",
-        "id": "Sampel QC diantar secara otomatis; beban kerja harian staf QC berkurang sekitar 10%."
+        "en": "QC samples are transported automatically; the time per QC round fell from 20 to 10 minutes.",
+        "de": "QS-Proben werden automatisch transportiert; die Zeit pro QS-Runde sank von 20 auf 10 Minuten.",
+        "id": "Sampel QC diantar secara otomatis; waktu per putaran QC turun dari 20 menjadi 10 menit."
       }
     },
     "tech": [
@@ -624,9 +624,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Industrial Wireless Network Infrastructure",
@@ -698,9 +698,9 @@
       "id": "Pabrik komponen otomotif multinasional"
     },
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "title": {
       "en": "Automated Guided Vehicle (AGV) Control & Navigation System",
@@ -752,9 +752,9 @@
         "id": "Saya membangun kontrol AGV dengan PLC Keyence KV-8000, LiDAR Hokuyo UST-30LC-X01 untuk deteksi rintangan, dan kamera Keyence IV-3 untuk positioning berbasis vision. PLC Mitsubishi FX5U di lini memicu dispatch lewat sistem Line Call; AGV berkomunikasi lewat jaringan wireless pabrik."
       },
       "outcome": {
-        "en": "AGVs are dispatched directly by production-line signals; the daily workload of the PPC staff is about 20% lower.",
-        "de": "AGVs werden direkt durch Liniensignale angefordert; die tägliche Arbeitslast des PPC-Personals ist um etwa 20 % gesunken.",
-        "id": "AGV dipanggil langsung oleh sinyal lini; beban kerja harian staf PPC berkurang sekitar 20%."
+        "en": "AGVs are dispatched directly by production-line signals; the daily PPC workload fell from 8 to 6.4 hours.",
+        "de": "AGVs werden direkt durch Liniensignale angefordert; der tägliche Aufwand in der Produktionsplanung (PPC) sank von 8 auf 6,4 Stunden.",
+        "id": "AGV dipanggil langsung oleh sinyal lini; beban kerja harian PPC turun dari 8 menjadi 6,4 jam."
       }
     },
     "tech": [
@@ -903,9 +903,9 @@
         "id": "PLC Haiwell AC16S0R menggerakkan motor stepper NEMA 23, dengan proximity sensor untuk positioning dan batas keamanan. Gateway Raspberry Pi 4 menghubungkan PLC ke backend Python dan antarmuka web PHP/MySQL; kunci elektronik dan indikator status dikendalikan secara digital."
       },
       "outcome": {
-        "en": "Shelves are moved and documents tracked through the web interface, also remotely.",
-        "de": "Regale werden über die Weboberfläche bewegt und Dokumente nachverfolgt, auch aus der Ferne.",
-        "id": "Rak digerakkan dan dokumen dilacak lewat antarmuka web, termasuk dari jarak jauh."
+        "en": "Shelves are moved and documents tracked through the web interface, also remotely; document retrieval time fell from 10 to 5 minutes.",
+        "de": "Regale werden über die Weboberfläche bewegt und Dokumente nachverfolgt, auch aus der Ferne; die Suchzeit pro Dokument sank von 10 auf 5 Minuten.",
+        "id": "Rak digerakkan dan dokumen dilacak lewat antarmuka web, termasuk dari jarak jauh; waktu pencarian dokumen turun dari 10 menjadi 5 menit."
       }
     },
     "tech": [
