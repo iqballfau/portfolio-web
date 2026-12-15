@@ -79,11 +79,14 @@
       "label": "REC.05 — EDUCATION",
       "heading": "Education",
       "recognitionLabel": "Degree recognition (Germany)",
-      "recognitionLink": "View evaluation (PDF)"
+      "recognitionLink": "View evaluation (PDF)",
+      "diplomaLabel": "Diploma",
+      "diplomaLink": "View diploma (PDF)"
     },
     "certifications": {
       "label": "REC.06 — CERTIFICATIONS",
-      "heading": "Certifications & achievements"
+      "heading": "Certifications & achievements",
+      "link": "View document"
     },
     "languages": {
       "label": "REC.07 — LANGUAGES",
@@ -229,11 +232,14 @@
       "label": "REC.05 — AUSBILDUNG",
       "heading": "Ausbildung",
       "recognitionLabel": "Anerkennung des Abschlusses (Deutschland)",
-      "recognitionLink": "Bewertung ansehen (PDF)"
+      "recognitionLink": "Bewertung ansehen (PDF)",
+      "diplomaLabel": "Abschlusszeugnis",
+      "diplomaLink": "Zeugnis ansehen (PDF)"
     },
     "certifications": {
       "label": "REC.06 — ZERTIFIZIERUNGEN",
-      "heading": "Zertifizierungen & Erfolge"
+      "heading": "Zertifizierungen & Erfolge",
+      "link": "Dokument ansehen"
     },
     "languages": {
       "label": "REC.07 — SPRACHEN",
@@ -379,11 +385,14 @@
       "label": "REC.05 — EDUKASI",
       "heading": "Pendidikan",
       "recognitionLabel": "Penyetaraan ijazah (Jerman)",
-      "recognitionLink": "Lihat hasil penyetaraan (PDF)"
+      "recognitionLink": "Lihat hasil penyetaraan (PDF)",
+      "diplomaLabel": "Ijazah",
+      "diplomaLink": "Lihat ijazah (PDF)"
     },
     "certifications": {
       "label": "REC.06 — SERTIFIKASI",
-      "heading": "Sertifikasi & prestasi"
+      "heading": "Sertifikasi & prestasi",
+      "link": "Lihat dokumen"
     },
     "languages": {
       "label": "REC.07 — BAHASA",

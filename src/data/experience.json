@@ -2,11 +2,7 @@
   {
     "id": "iot-lead-integrator",
     "period": "01/2025 — Present",
-    "company": {
-      "en": "Multinational automotive parts manufacturer",
-      "de": "Multinationaler Automobilzulieferer",
-      "id": "Pabrik komponen otomotif multinasional"
-    },
+    "company": "PT. Musashi Auto Parts Indonesia",
     "location": "Bekasi, Indonesia",
     "current": true,
     "role": {
@@ -49,11 +45,7 @@
   {
     "id": "it-engineer",
     "period": "06/2024 — 12/2024",
-    "company": {
-      "en": "University (logistics and business)",
-      "de": "Hochschule (Logistik und Wirtschaft)",
-      "id": "Universitas bidang logistik dan bisnis"
-    },
+    "company": "Universitas Logistik dan Bisnis Internasional (ULBI)",
     "location": "Bandung, Indonesia",
     "current": false,
     "role": {
@@ -84,11 +76,7 @@
   {
     "id": "iot-automation-engineer",
     "period": "11/2023 — 05/2024",
-    "company": {
-      "en": "Automation and IoT solutions company",
-      "de": "Unternehmen für Automatisierungs- und IoT-Lösungen",
-      "id": "Perusahaan solusi otomasi dan IoT"
-    },
+    "company": "PT. Samudra Teknologi Pertiwi",
     "location": "Bandung, Indonesia",
     "current": false,
     "role": {
@@ -125,11 +113,7 @@
   {
     "id": "autoclave-operator",
     "period": "12/2022 — 11/2023",
-    "company": {
-      "en": "European automotive supplier",
-      "de": "Europäischer Automobilzulieferer",
-      "id": "Pemasok otomotif Eropa"
-    },
+    "company": "Continental Kft.",
     "location": "Mako, Hungary",
     "current": false,
     "role": {
@@ -163,11 +147,7 @@
   {
     "id": "maintenance-intern",
     "period": "02/2021 — 09/2021",
-    "company": {
-      "en": "Industrial manufacturing company",
-      "de": "Industrielles Fertigungsunternehmen",
-      "id": "Perusahaan manufaktur industri"
-    },
+    "company": "PT. Mekar Armada Jaya",
     "location": "Bekasi, Indonesia",
     "current": false,
     "role": {

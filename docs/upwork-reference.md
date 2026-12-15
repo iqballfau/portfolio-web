@@ -17,10 +17,14 @@ Status: 2026-12-15.
 | Title | Industrial IoT Engineer, PLC to Dashboard, OPC UA, Modbus, MQTT (as on Upwork, 2026-12-15) |
 | Overview | Summary: connects Siemens S7, Mitsubishi FX5U and Keyence KV-8000 machines to live dashboards without replacing the existing equipment; results from a multinational auto-parts plant; small first steps (integration plan, PLC → gateway → database, dashboard MVP). |
 | Positioning | Industrial IoT (IIoT), PLC programming (Siemens S7, Mitsubishi FX5U, Keyence), OT/IT integration, dashboards |
-| Client wording | anonymous: "a multinational auto-parts plant"; no company, client or employer names on the site |
+| Client wording | anonymous: "a multinational auto-parts plant" on project pages; employer names only in the experience section and on the CV |
 | Main focus | Full-time role first; the freelance side is built up step by step. |
 | Freelance services | PLC-to-dashboard integration; machine data acquisition and monitoring; alerts and workflows; integration planning. |
 | Collaboration model | Remote. The partner prepares the PLC side and the database interface; I take over from the gateway onwards: gateway → database → dashboard → alerts. |
+
+Credentials (site follows the documents, 2026-12-15): KRAI honorable mention 2019 (same
+as Upwork); BNSP "Electrical Maintenance Junior Engineer" issued 17.10.2022 (Upwork:
+12/2021, fix on Upwork); BNSP Complex Industrial Electrical Maintenance 2020 (same as Upwork).
 
 Differences between the Upwork overview and the site (decide on the Upwork side, not here):
 Upwork lists Node-RED (forbidden on the site), MQTT and Python edge gateways (no project
@@ -76,24 +80,25 @@ says otherwise). Legal pages (Impressum, Datenschutz) are not scanned.
 
 ## Hidden names
 
-Names that must never appear anywhere on the site (owner decisions 2026-12-15: hidden as on
-Upwork on the project pages, and employer names hidden in the experience section too).
-Legal pages are not scanned.
+Names that must never appear anywhere on the site. Legal pages are not scanned.
 
-- Musashi
-- Samudra Teknologi
 - Biggy Cemerlang
-- Mekar Armada
-- `re:/\bContinental\b/`
-- Universitas Logistik
-- `re:/\bULBI\b/`
-- International University of Logistics
+- Musashi Active Connection
 
 ## Hidden names (project pages)
 
-Additional names hidden only in `src/data/projects.json` and the project pages.
+Hidden as on Upwork (owner decision 2026-12-15: "iya sembunyikan"). Checked in
+`src/data/projects.json` and the project pages only. The employer names in the experience
+section and on the CV are real data and stay public (owner decision 2026-12-15, after the
+go-live of PR #3).
 
-- —
+- Musashi
+- Samudra Teknologi
+- Mekar Armada
+- `re:/\bContinental\b/`
+- `re:/\bULBI\b/`
+- Universitas Logistik
+- International University of Logistics
 
 ## Official numbers
 
