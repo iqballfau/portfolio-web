@@ -62,9 +62,14 @@ export function contentFor(content, lang, langs, images) {
    time, e.g. phone and e-mail, which are only rendered obfuscated). */
 export function clientData(d) {
   const { name, about, primaryStack, githubUrl, linkedinUrl, upworkUrl } = d.profile;
-  // The recognition document URL is only shipped once it may be linked.
+  // Document URLs (recognition, diploma) are only shipped once they may be linked.
   const rec = d.education.recognition;
-  const education = rec && !rec.linkPublic ? { ...d.education, recognition: { text: rec.text, linkPublic: false } } : d.education;
+  const dip = d.education.diploma;
+  const education = {
+    ...d.education,
+    ...(rec && !rec.linkPublic ? { recognition: { text: rec.text, linkPublic: false } } : {}),
+    ...(dip && !dip.linkPublic ? { diploma: { linkPublic: false } } : {}),
+  };
   return {
     ...d,
     profile: { name, about, primaryStack, githubUrl, linkedinUrl, upworkUrl },

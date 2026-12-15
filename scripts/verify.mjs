@@ -525,6 +525,25 @@ function placeholderChecks(files) {
   // Thumbnails are self-hosted: no page may load images from YouTube's servers.
   for (const f of files) ok(!/ytimg\.com|img\.youtube\.com/.test(readFileSync(f, "utf8")), `${relative(ROOT, f)}: loads a YouTube-hosted image`);
 
+  // Diploma and certificate documents: links rendered as configured, and no
+  // personal identifiers from the scanned documents on the site (16-digit NIK).
+  const dip = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8")).diploma;
+  if (dip?.url) {
+    const shown = files.some((f) => readFileSync(f, "utf8").includes(dip.url));
+    if (dip.linkPublic) ok(shown, "diploma link missing although linkPublic is true");
+    else {
+      ok(!shown, "diploma link rendered although linkPublic is false");
+      warn("diploma document not linked: the scan shows the NIK; upload a redacted copy, then set education.json → diploma.linkPublic: true");
+    }
+  }
+  const certs = JSON.parse(readFileSync(join(ROOT, "src/data/certifications.json"), "utf8"));
+  const cv = readFileSync(join(ROOT, "cv.html"), "utf8");
+  for (const c of certs.filter((c) => c.url)) ok(cv.includes(c.url), `cv.html: certificate link missing (${c.year})`);
+  const dataDir = join(ROOT, "src/data");
+  for (const f of [...files, ...readdirSync(dataDir).filter((n) => n.endsWith(".json")).map((n) => join(dataDir, n))]) {
+    ok(!/(?<!\d)\d{16}(?!\d)/.test(readFileSync(f, "utf8")), `${relative(ROOT, f)}: 16-digit number (NIK?) found`);
+  }
+
   // Degree recognition: the document link is rendered only when linkPublic is true.
   const edu = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8"));
   const rec = edu.recognition;

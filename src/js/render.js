@@ -284,6 +284,7 @@ export function renderCV(d) {
         </div>
         <p class="cv-entry-sub">${e(d.education.school)} — ${e(d.education.location)}</p>
         <ul>${d.education.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>
+        ${d.education.diploma?.linkPublic && d.education.diploma.url ? `<p class="cv-entry-note"><strong>${e(t(d, "education.diplomaLabel"))}:</strong> <a href="${e(d.education.diploma.url)}" target="_blank" rel="noopener">${e(t(d, "education.diplomaLink"))}</a></p>` : ""}
         ${d.education.recognition ? `<p class="cv-entry-note"><strong>${e(t(d, "education.recognitionLabel"))}:</strong> ${e(d.education.recognition.text)}${d.education.recognition.linkPublic && d.education.recognition.url ? ` <a href="${e(d.education.recognition.url)}" target="_blank" rel="noopener">${e(t(d, "education.recognitionLink"))}</a>` : ""}</p>` : ""}
       </div>
     </section>
@@ -291,7 +292,7 @@ export function renderCV(d) {
     <section class="cv-block">
       <h2 class="section-sublabel">${e(t(d, "certifications.heading"))}</h2>
       <ul class="cv-list">
-        ${d.certifications.map((c) => `<li><span class="mono-tag">${e(c.year)}</span> ${e(c.title)} — ${e(c.org)}</li>`).join("")}
+        ${d.certifications.map((c) => `<li><span class="mono-tag">${e(c.year)}</span> ${e(c.title)} — ${e(c.org)}${c.url ? ` · <a href="${e(c.url)}" target="_blank" rel="noopener">${e(t(d, "certifications.link"))}</a>` : ""}</li>`).join("")}
       </ul>
     </section>
 

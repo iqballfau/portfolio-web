@@ -1,8 +1,8 @@
 {
   "degree": {
-    "en": "Bachelor of Applied Science (D4) in Automation Engineering",
-    "de": "Bachelor of Applied Science (D4) in Automatisierungstechnik",
-    "id": "Sarjana Terapan (D4) Teknik Otomasi"
+    "en": "Applied Bachelor of Engineering (Sarjana Terapan Teknik, S.Tr.T), D4 Automation Engineering Technology",
+    "de": "Angewandter Bachelor in Ingenieurwissenschaften (Sarjana Terapan Teknik, S.Tr.T), D4 Automatisierungstechnik",
+    "id": "Sarjana Terapan Teknik (S.Tr.T), D4 Teknologi Rekayasa Otomasi"
   },
   "school": "Bandung Manufacturing Polytechnic",
   "location": "Bandung, Indonesia",
@@ -28,6 +28,10 @@
       "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — studi kasus di perusahaan injection molding — streaming telemetri live via REST API ke MongoDB.",
       "Digunakan sebagai alat pelatihan untuk memahami operasional mesin injection molding tanpa memerlukan akses fisik ke mesin."
     ]
+  },
+  "diploma": {
+    "url": "https://drive.google.com/file/d/1y0AT8U3f2nu8t6ExtXP3E1MLuSVltnLO/view?usp=drivesdk",
+    "linkPublic": false
   },
   "recognition": {
     "text": {

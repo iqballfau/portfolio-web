@@ -733,6 +733,7 @@
     font-size: 13px;
     margin-top: 8px;
   }
+  .cv-list a,
   .cv-entry-note a {
     text-decoration: underline;
     text-underline-offset: 2px;
