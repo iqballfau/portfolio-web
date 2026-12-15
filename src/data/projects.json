@@ -24,9 +24,9 @@
       "id": "Platform IIoT terpusat yang menyatukan data mesin, produksi, AGV/AMR, dan energi dari sistem pabrik yang terpisah ke dalam satu dashboard live. Platform ini menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan."
     },
     "description": {
-      "en": "Design and integration lead for MAC, the plant's central IIoT monitoring platform. MAC is the end result: one central dashboard. The sub-projects for forging, heat treatment, energy and material handling are not separate solutions; they feed its common data pipeline.",
-      "de": "Konzeption und Integrationsleitung von MAC, der zentralen IIoT-Überwachungsplattform des Werks. MAC ist das Endergebnis: ein zentrales Dashboard. Die Teilprojekte für Schmiede, Wärmebehandlung, Energie und Materialfluss sind keine eigenständigen Lösungen, sondern speisen seine gemeinsame Datenpipeline.",
-      "id": "Merancang dan memimpin integrasi MAC, platform monitoring IIoT terpusat milik pabrik. MAC adalah hasil akhirnya: satu central dashboard. Sub-project forging, heat treatment, energi, dan material handling bukan solusi terpisah, melainkan memasok data pipeline bersamanya."
+      "en": "Design and integration lead for MAC, the plant's central IIoT monitoring platform. MAC is the end result: one central dashboard. The sub-projects for forging, heat treatment, energy, the AMR (PRJ-06), the industrial wireless network (PRJ-07) and the AGVs (PRJ-08) are not separate solutions; they are part of MAC and feed its common data pipeline.",
+      "de": "Konzeption und Integrationsleitung von MAC, der zentralen IIoT-Überwachungsplattform des Werks. MAC ist das Endergebnis: ein zentrales Dashboard. Die Teilprojekte für Schmiede, Wärmebehandlung, Energie, den AMR (PRJ-06), das industrielle WLAN (PRJ-07) und die AGVs (PRJ-08) sind keine eigenständigen Lösungen, sondern Teil von MAC und speisen seine gemeinsame Datenpipeline.",
+      "id": "Merancang dan memimpin integrasi MAC, platform monitoring IIoT terpusat milik pabrik. MAC adalah hasil akhirnya: satu central dashboard. Sub-project forging, heat treatment, energi, AMR (PRJ-06), jaringan industrial wireless (PRJ-07), dan AGV (PRJ-08) bukan solusi terpisah, melainkan bagian dari MAC yang memasok data pipeline bersamanya."
     },
     "responsibilities": {
       "en": [
@@ -86,19 +86,19 @@
         "en": [
           "Read-only principle: the monitoring layer only reads values from PLCs, recorders and meters; it writes no values or commands to the production machines. Consequence: MAC shows and evaluates data, but does not control the process.",
           "Standard protocols (OPC UA, Modbus RTU/TCP) instead of machine-specific links, because the plant mixes PLC brands. Consequence: the parameters of each machine type must first be mapped to a common structure.",
-          "Roll-out in sub-projects along the roadmap (including forging, heat treatment, energy), so the platform grows machine group by machine group. Consequence: coverage grows step by step; areas without a completed sub-project are not yet visible.",
+          "Roll-out in sub-projects along the roadmap (forging, heat treatment, energy, AMR, industrial wireless, AGV), so the platform grows machine group by machine group. Consequence: coverage grows step by step; areas without a completed sub-project are not yet visible.",
           "One central database (MSSQL) for live dashboards and Power BI, so the real-time view and historical analysis use the same data. Consequence: the database and the Data Gateway are core components every dashboard depends on."
         ],
         "de": [
           "Read-only-Prinzip: Die Überwachungsebene liest Werte aus SPS, Schreibern und Zählern nur aus; sie schreibt keine Werte oder Befehle in die Produktionsanlagen. Konsequenz: MAC zeigt und wertet Daten aus, steuert den Prozess aber nicht.",
           "Standardprotokolle (OPC UA, Modbus RTU/TCP) statt maschinenspezifischer Einzellösungen, weil im Werk SPS unterschiedlicher Hersteller laufen. Konsequenz: Die Parameter jedes Maschinentyps müssen zunächst auf eine gemeinsame Struktur abgebildet werden.",
-          "Umsetzung in Teilprojekten entlang der Roadmap (u. a. Schmiede, Wärmebehandlung, Energie), damit die Plattform Maschinengruppe für Maschinengruppe wächst. Konsequenz: Die Abdeckung wächst schrittweise; Bereiche ohne abgeschlossenes Teilprojekt sind noch nicht sichtbar.",
+          "Umsetzung in Teilprojekten entlang der Roadmap (Schmiede, Wärmebehandlung, Energie, AMR, industrielles WLAN, AGV), damit die Plattform Maschinengruppe für Maschinengruppe wächst. Konsequenz: Die Abdeckung wächst schrittweise; Bereiche ohne abgeschlossenes Teilprojekt sind noch nicht sichtbar.",
           "Eine zentrale Datenbank (MSSQL) für Live-Dashboards und Power BI, damit Echtzeitsicht und historische Auswertung auf denselben Daten beruhen. Konsequenz: Datenbank und Data Gateway sind Kernkomponenten, von denen alle Dashboards abhängen."
         ],
         "id": [
           "Prinsip read-only: lapisan monitoring hanya membaca nilai dari PLC, recorder, dan meter; tidak ada nilai atau perintah yang ditulis ke mesin produksi. Konsekuensinya: MAC menampilkan dan mengevaluasi data, tetapi tidak mengendalikan proses.",
           "Protokol standar (OPC UA, Modbus RTU/TCP), bukan koneksi khusus per mesin, karena pabrik memakai PLC dari berbagai merek. Konsekuensinya: parameter setiap tipe mesin harus dipetakan dulu ke struktur bersama.",
-          "Implementasi bertahap lewat sub-project sesuai roadmap (antara lain forging, heat treatment, energi), supaya platform tumbuh per kelompok mesin. Konsekuensinya: cakupan bertambah bertahap; area tanpa sub-project yang selesai belum terlihat.",
+          "Implementasi bertahap lewat sub-project sesuai roadmap (forging, heat treatment, energi, AMR, industrial wireless, AGV), supaya platform tumbuh per kelompok mesin. Konsekuensinya: cakupan bertambah bertahap; area tanpa sub-project yang selesai belum terlihat.",
           "Satu database terpusat (MSSQL) untuk dashboard live dan Power BI, supaya tampilan real-time dan analisis historis memakai data yang sama. Konsekuensinya: database dan Data Gateway menjadi komponen inti yang menjadi tumpuan semua dashboard."
         ]
       },
@@ -565,9 +565,9 @@
       "id": "Mendukung penerapan AMR yang mengantar sampel QC antara lini produksi dan Quality Room: kalibrasi, mapping, navigasi."
     },
     "description": {
-      "en": "Deployment support for an Autonomous Mobile Robot that transports QC samples between production lines and the Quality Room, including site calibration, mapping and navigation configuration.",
-      "de": "Unterstützung bei der Einführung eines autonomen mobilen Roboters (AMR) für den Transport von QS-Proben zwischen Produktionslinien und Qualitätsraum, inklusive Standortkalibrierung, Kartierung und Navigationskonfiguration.",
-      "id": "Mendukung penerapan Autonomous Mobile Robot (AMR) untuk mengantar sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi area, mapping, dan konfigurasi navigasi."
+      "en": "Deployment support for an Autonomous Mobile Robot that transports QC samples between production lines and the Quality Room, including site calibration, mapping and navigation configuration. Sub-project of MAC (PRJ-01).",
+      "de": "Unterstützung bei der Einführung eines autonomen mobilen Roboters (AMR) für den Transport von QS-Proben zwischen Produktionslinien und Qualitätsraum, inklusive Standortkalibrierung, Kartierung und Navigationskonfiguration. Teilprojekt von MAC (PRJ-01).",
+      "id": "Mendukung penerapan Autonomous Mobile Robot (AMR) untuk mengantar sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi area, mapping, dan konfigurasi navigasi. Sub-project MAC (PRJ-01)."
     },
     "responsibilities": {
       "en": [
@@ -639,9 +639,9 @@
       "id": "Jaringan industrial wireless plant-wide dengan 25 access point dan Moxa Turbo Roaming untuk mesin, AGV, dan AMR."
     },
     "description": {
-      "en": "Design and roll-out of the plant's industrial wireless network for machine, AGV and AMR communication, with 25 Moxa access points and Turbo Roaming for moving vehicles.",
-      "de": "Planung und Aufbau des industriellen WLAN im Werk für die Kommunikation von Maschinen, AGVs und AMRs, mit 25 Moxa-Access-Points und Turbo Roaming für fahrende Fahrzeuge.",
-      "id": "Merancang dan membangun jaringan industrial wireless pabrik untuk komunikasi mesin, AGV, dan AMR, dengan 25 access point Moxa dan Turbo Roaming untuk kendaraan yang bergerak."
+      "en": "Design and roll-out of the plant's industrial wireless network for machine, AGV and AMR communication, with 25 Moxa access points and Turbo Roaming for moving vehicles. Sub-project of MAC (PRJ-01).",
+      "de": "Planung und Aufbau des industriellen WLAN im Werk für die Kommunikation von Maschinen, AGVs und AMRs, mit 25 Moxa-Access-Points und Turbo Roaming für fahrende Fahrzeuge. Teilprojekt von MAC (PRJ-01).",
+      "id": "Merancang dan membangun jaringan industrial wireless pabrik untuk komunikasi mesin, AGV, dan AMR, dengan 25 access point Moxa dan Turbo Roaming untuk kendaraan yang bergerak. Sub-project MAC (PRJ-01)."
     },
     "responsibilities": {
       "en": [
@@ -713,9 +713,9 @@
       "id": "Kontrol, navigasi, dan dispatch AGV yang dipicu sinyal lini, dengan Keyence KV-8000, LiDAR, dan positioning berbasis vision."
     },
     "description": {
-      "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals.",
-      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für AGVs im Werk, die direkt durch Signale der Produktionslinien angefordert werden.",
-      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik yang dipanggil langsung oleh sinyal dari lini produksi."
+      "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals. Sub-project of MAC (PRJ-01).",
+      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für AGVs im Werk, die direkt durch Signale der Produktionslinien angefordert werden. Teilprojekt von MAC (PRJ-01).",
+      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik yang dipanggil langsung oleh sinyal dari lini produksi. Sub-project MAC (PRJ-01)."
     },
     "responsibilities": {
       "en": [

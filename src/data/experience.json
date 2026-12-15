@@ -1,8 +1,12 @@
 [
   {
-    "id": "musashi-iot",
+    "id": "iot-lead-integrator",
     "period": "01/2025 — Present",
-    "company": "PT. Musashi Auto Parts Indonesia",
+    "company": {
+      "en": "Multinational automotive parts manufacturer",
+      "de": "Multinationaler Automobilzulieferer",
+      "id": "Pabrik komponen otomotif multinasional"
+    },
     "location": "Bekasi, Indonesia",
     "current": true,
     "role": {
@@ -43,9 +47,13 @@
     }
   },
   {
-    "id": "iulb-it",
+    "id": "it-engineer",
     "period": "06/2024 — 12/2024",
-    "company": "Universitas Logistik dan Bisnis Internasional (ULBI)",
+    "company": {
+      "en": "University (logistics and business)",
+      "de": "Hochschule (Logistik und Wirtschaft)",
+      "id": "Universitas bidang logistik dan bisnis"
+    },
     "location": "Bandung, Indonesia",
     "current": false,
     "role": {
@@ -74,9 +82,13 @@
     }
   },
   {
-    "id": "samudra-iot",
+    "id": "iot-automation-engineer",
     "period": "11/2023 — 05/2024",
-    "company": "PT. Samudra Teknologi Pertiwi",
+    "company": {
+      "en": "Automation and IoT solutions company",
+      "de": "Unternehmen für Automatisierungs- und IoT-Lösungen",
+      "id": "Perusahaan solusi otomasi dan IoT"
+    },
     "location": "Bandung, Indonesia",
     "current": false,
     "role": {
@@ -111,9 +123,13 @@
     }
   },
   {
-    "id": "continental-operator",
+    "id": "autoclave-operator",
     "period": "12/2022 — 11/2023",
-    "company": "Continental Kft.",
+    "company": {
+      "en": "European automotive supplier",
+      "de": "Europäischer Automobilzulieferer",
+      "id": "Pemasok otomotif Eropa"
+    },
     "location": "Mako, Hungary",
     "current": false,
     "role": {
@@ -145,9 +161,13 @@
     }
   },
   {
-    "id": "mekar-maintenance",
+    "id": "maintenance-intern",
     "period": "02/2021 — 09/2021",
-    "company": "PT. Mekar Armada Jaya",
+    "company": {
+      "en": "Industrial manufacturing company",
+      "de": "Industrielles Fertigungsunternehmen",
+      "id": "Perusahaan manufaktur industri"
+    },
     "location": "Bekasi, Indonesia",
     "current": false,
     "role": {
