@@ -27,11 +27,11 @@ function introVideo(d, root) {
   if (!id) return "";
   const thumb = d.profile.introVideo.thumbnail;
   const img = thumb
-    ? `<img src="${e(root + thumb)}-640.webp" srcset="${e(root + thumb)}-640.webp 640w, ${e(root + thumb)}-1280.webp 1280w" sizes="(min-width: 768px) 300px, calc(100vw - 48px)" width="640" height="360" alt="" class="video-thumb-img" loading="lazy" decoding="async" />
+    ? `<img src="${e(root + thumb)}-640.webp" srcset="${e(root + thumb)}-640.webp 640w, ${e(root + thumb)}-1280.webp 1280w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 30vw, calc(100vw - 48px)" width="640" height="360" alt="" class="video-thumb-img" loading="lazy" decoding="async" />
                 <span class="video-thumb-play" aria-hidden="true"></span>`
     : "";
   return `
-            <div class="mt-8">
+            <div>
               ${i18n(d, "about.video.heading", "p", 'class="meta-label mb-3"')}
               <a class="video-thumb" href="https://www.youtube.com/watch?v=${e(id)}" target="_blank" rel="noopener">
                 ${img}
@@ -51,7 +51,7 @@ function recognition(d) {
     ? ` <a href="${e(rec.url)}" target="_blank" rel="noopener" class="link-arrow" data-i18n="education.recognitionLink">${e(t(d, "education.recognitionLink"))}</a>`
     : "";
   return `
-            <div class="mt-8">
+            <div class="mt-8 reveal">
               ${i18n(d, "education.recognitionLabel", "p", 'class="meta-label mb-3"')}
               <p class="text-sm leading-relaxed"><span class="js-recognition-text">${e(rec.text)}</span>${link}</p>
             </div>`;
@@ -149,13 +149,15 @@ export function homePage(d, ctx) {
         ${i18n(d, "about.label", "span", 'class="section-label"')}
         ${i18n(d, "about.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-8 reveal"')}
         <div class="grid md:grid-cols-3 gap-10">
-          <p class="md:col-span-2 text-base leading-relaxed reveal js-about-text">${e(p.about)}</p>
-          <div class="reveal">
-            ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
-            <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
-            ${introVideo(d, r)}
+          <div class="md:col-span-2">
+            <p class="text-base leading-relaxed reveal js-about-text">${e(p.about)}</p>
+            <div class="mt-8 reveal">
+              ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
+              <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
+            </div>
             ${recognition(d)}
           </div>
+          ${introVideo(d, r) ? `<div class="reveal about-video">${introVideo(d, r)}</div>` : ""}
         </div>
       </section>
 
