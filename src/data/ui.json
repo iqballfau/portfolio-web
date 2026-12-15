@@ -49,13 +49,21 @@
       "role": "Role",
       "company": "Company",
       "period": "Period",
-      "description": "Description",
+      "description": "Overview",
       "responsibilities": "Responsibilities & technical tasks",
       "technologies": "Technologies",
       "notFound": "Project not found.",
       "notFoundTitle": "Project not found",
       "pagination": "Project navigation",
-      "noscript": "Please enable JavaScript to view this project, or open the project list."
+      "noscript": "Please enable JavaScript to view this project, or open the project list.",
+      "cs": {
+        "label": "Case study",
+        "context": "Context & challenge",
+        "architecture": "Architecture & approach",
+        "flow": "Data flow",
+        "decisions": "Technical decisions & trade-offs",
+        "outcome": "Outcome"
+      }
     },
     "education": {
       "label": "REC.05 — EDUCATION",
@@ -179,13 +187,21 @@
       "role": "Rolle",
       "company": "Unternehmen",
       "period": "Zeitraum",
-      "description": "Beschreibung",
+      "description": "Überblick",
       "responsibilities": "Verantwortlichkeiten & technische Aufgaben",
       "technologies": "Technologien",
       "notFound": "Projekt nicht gefunden.",
       "notFoundTitle": "Projekt nicht gefunden",
       "pagination": "Projektnavigation",
-      "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste."
+      "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste.",
+      "cs": {
+        "label": "Fallstudie",
+        "context": "Ausgangslage & Herausforderung",
+        "architecture": "Architektur & Vorgehen",
+        "flow": "Datenfluss",
+        "decisions": "Technische Entscheidungen & Abwägungen",
+        "outcome": "Ergebnis"
+      }
     },
     "education": {
       "label": "REC.05 — AUSBILDUNG",
@@ -309,13 +325,21 @@
       "role": "Peran",
       "company": "Perusahaan",
       "period": "Periode",
-      "description": "Deskripsi",
+      "description": "Ringkasan",
       "responsibilities": "Tanggung jawab & tugas teknis",
       "technologies": "Teknologi",
       "notFound": "Project tidak ditemukan.",
       "notFoundTitle": "Project tidak ditemukan",
       "pagination": "Navigasi project",
-      "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project."
+      "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project.",
+      "cs": {
+        "label": "Studi kasus",
+        "context": "Konteks & tantangan",
+        "architecture": "Arsitektur & pendekatan",
+        "flow": "Alur data",
+        "decisions": "Keputusan teknis & trade-off",
+        "outcome": "Hasil"
+      }
     },
     "education": {
       "label": "REC.05 — EDUKASI",

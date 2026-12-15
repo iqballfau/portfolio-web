@@ -152,6 +152,41 @@ export function renderProjectNotFound(d, root) {
     <p class="mt-6"><a href="${e(root)}projects.html" class="link-arrow">${e(t(d, "projects.backToProjects"))}</a></p>`;
 }
 
+/* One titled block of a project page; "" when there is no content. */
+function detailSection(title, inner) {
+  if (!inner) return "";
+  return `
+    <div class="detail-section reveal">
+      <h2 class="section-sublabel">${e(title)}</h2>
+      ${inner}
+    </div>`;
+}
+const para = (v) => (v ? `<p>${e(v)}</p>` : "");
+const list = (items, tag = "ul") =>
+  Array.isArray(items) && items.length
+    ? `<${tag} class="timeline-bullets">${items.map((b) => `<li>${e(b)}</li>`).join("")}</${tag}>`
+    : "";
+
+/* Featured projects: context, architecture (+ data flow), decisions,
+   outcome. Every part is optional, so a partial entry still renders. */
+function renderCaseStudy(d, cs) {
+  return [
+    detailSection(t(d, "projects.cs.context"), para(cs.context)),
+    detailSection(t(d, "projects.cs.architecture"), para(cs.architecture)),
+    detailSection(t(d, "projects.cs.flow"), list(cs.flow, "ol")),
+    detailSection(t(d, "projects.cs.decisions"), list(cs.decisions)),
+    detailSection(t(d, "projects.cs.outcome"), para(cs.outcome)),
+  ].join("");
+}
+
+/* Other projects: the task list (and, when present, a short outcome). */
+function renderTaskList(d, project) {
+  return [
+    detailSection(t(d, "projects.responsibilities"), list(project.responsibilities)),
+    detailSection(t(d, "projects.cs.outcome"), para(project.outcome)),
+  ].join("");
+}
+
 export function renderProjectDetail(d, id, root) {
   const index = d.projects.findIndex((p) => p.id === id);
   const project = d.projects[index];
@@ -174,12 +209,7 @@ export function renderProjectDetail(d, id, root) {
       <p>${e(project.description)}</p>
     </div>
 
-    <div class="detail-section reveal">
-      <h2 class="section-sublabel">${e(t(d, "projects.responsibilities"))}</h2>
-      <ul class="timeline-bullets">
-        ${project.responsibilities.map((b) => `<li>${e(b)}</li>`).join("")}
-      </ul>
-    </div>
+    ${project.caseStudy ? renderCaseStudy(d, project.caseStudy) : renderTaskList(d, project)}
 
     <div class="detail-section reveal">
       <h2 class="section-sublabel">${e(t(d, "projects.technologies"))}</h2>
