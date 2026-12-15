@@ -26,18 +26,20 @@ Used to audit consistency. Not deployed (`/docs` is blocked).
 
 | Number | Where | Source |
 |---|---|---|
-| 13 forging machines, more than 33 parameters each, 13 external sensors | PRJ-02, experience | owner decision 2026-12-15 ("lebih dari 33"); Upwork says "33 each" (KONFLIK) |
+| 13 forging machines, 33 parameters each, 13 external sensors | PRJ-02, experience | CV (cv-master v1.0.0) = Upwork |
 | 9 heat treatment machines, 28 parameters each | PRJ-05, About, experience | projects.json (baseline) |
 | 130 energy measurement points | PRJ-04, About, experience | projects.json (baseline) |
 | 25 access points | PRJ-07, skills, experience | projects.json (baseline) |
-| about 2 hours/day manual meter reading saved | PRJ-04, experience | experience.json (baseline) |
-| about 20 % less daily PPC workload | PRJ-08, experience | experience.json (baseline) |
-| about 10 % less daily QC workload | PRJ-06, experience | experience.json (baseline) |
+| 2 hours/day manual meter reading saved | PRJ-04, experience | CV |
+| daily PPC workload 8 → 6.4 hours | PRJ-08, experience | CV |
+| time per QC round 20 → 10 minutes | PRJ-06, experience | CV |
+| document retrieval 10 → 5 minutes | PRJ-10, experience | CV |
+| 22 machines (13 + 9), team of two | About, experience, PRJ-01 | CV |
 | about 1 hour/day manual work saved | PRJ-12, experience | experience.json (baseline) |
 | 10 compressors, 280 kg lock | PRJ-12, PRJ-09, experience | baseline |
 
-Spelling per language: "more than 33" / "mehr als 33" / "lebih dari 33"; "about 2 hours per day" / "rund 2 Stunden pro Tag" / "sekitar 2 jam per hari";
-"about 20%" / "etwa 20 %" / "sekitar 20%".
+Spelling per language: "33"; "8 to 6.4 hours" / "8 auf 6,4 Stunden" / "8 menjadi 6,4 jam"; "about 2 hours per day" / "rund 2 Stunden pro Tag" / "sekitar 2 jam per hari";
+Source of truth for facts and numbers: CV in `cv-master` (`cv/cv-a-public.json`, v1.0.0).
 
 ## Terms
 
@@ -72,7 +74,7 @@ Musashi, Samudra Teknologi, Mekar Armada, Continental, ULBI / Universitas Logist
 - Employers (experience section and CV, real names): PT. Musashi Auto Parts Indonesia,
   Universitas Logistik dan Bisnis Internasional (ULBI), PT. Samudra Teknologi Pertiwi,
   Continental Kft., PT. Mekar Armada Jaya. Project pages: anonymous labels (Company row).
-  Education: Bandung Manufacturing Polytechnic (case study at an injection molding company).
+  Education: Politeknik Manufaktur Bandung, 08/2018 — 09/2022 (case study at an injection molding company).
 - Credentials (CV page): S.Tr.T diploma (link prepared, not rendered: NIK in scan), ZAB
   evaluation (linked), BNSP 2022 and 2020, KRAI 2019 (linked).
 - Platform: MAC (no expansion on the site, the name contains the company name).
@@ -83,12 +85,9 @@ Musashi, Samudra Teknologi, Mekar Armada, Continental, ULBI / Universitas Logist
 
 ## Placeholders owned by the site owner
 
-- `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` placeholders, `cvPdfPlaceholder: true`
-  (reprinted from `cv.html` on 2026-12-15; the CV on Google Drive is not used yet, see
-  `CONTENT_TODO.md`).
 - `docs/upwork-reference.md`: catalog sample video/PDF `MENUNGGU`; two `KONFLIK` rows.
 - Project images `assets/images/pictpro/PRJ-*.webp`: embedded text not yet aligned.
 
-Set (no longer a placeholder): `profile.json` → `introVideo.url` = `https://youtu.be/AKFCfyCZTvQ`,
+Set (no longer a placeholder): CV PDFs (`cvPdfPlaceholder: false`, printed from `cv.html`, content = CV v1.0.0); `profile.json` → `introVideo.url` = `https://youtu.be/AKFCfyCZTvQ`,
 thumbnail `assets/images/video/intro-thumb-{640,1280}.webp`; `education.json` →
 `recognition.linkPublic: true` (ZAB document link shown).
