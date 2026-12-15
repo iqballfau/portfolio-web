@@ -162,8 +162,8 @@ resized to 640 and 1280 px wide WebP).
 `src/data/education.json` → `recognition`: `text` (DE/EN/ID) is shown in the About section
 and on the CV page. The document link (`url`) is rendered, and shipped in the page data,
 only when `linkPublic` is `true`. Set it only after the file is shared as "anyone with the
-link" (it contains personal data such as the date of birth; see `CONTENT_TODO.md`).
-`npm run verify` warns while the link is not public.
+link" (it contains personal data such as the date of birth). `npm run verify` checks that
+the link is rendered exactly when `linkPublic` is `true` and warns while it is not.
 
 ### Upwork profile link
 

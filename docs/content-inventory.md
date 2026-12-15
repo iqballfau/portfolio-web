@@ -64,14 +64,15 @@ MSSQL, Power BI, Raspberry Pi 4, NodeMCU, Haiwell AC16S0R, NEMA 23, FANUC ROBOSH
 
 Not on the site (checked by `npm run check:upwork-terms`): Node-RED, anomaly detection,
 predictive maintenance, AI claims, "high availability", prices. Ignition SCADA removed (not used
-in MAC). Hidden on project pages: Musashi, Samudra Teknologi, Biggy Cemerlang, Mekar Armada.
+in MAC). Hidden site-wide: Musashi, Samudra Teknologi, Biggy Cemerlang, Mekar Armada, Continental,
+ULBI / Universitas Logistik.
 
 ## Entities
 
-- Employers (experience and CV only; anonymised on project pages): PT. Musashi Auto Parts
-  Indonesia, Universitas Logistik dan Bisnis Internasional (ULBI, as on Upwork), PT. Samudra Teknologi Pertiwi, Continental Kft.,
-  PT. Mekar Armada Jaya. Education: Bandung Manufacturing Polytechnic (case study PT. Biggy
-  Cemerlang).
+- Employers: anonymised everywhere on the site (experience, CV, project pages), labels as in
+  the Company term row; ULBI → "University (logistics and business)", Continental →
+  "European automotive supplier". Education: Bandung Manufacturing Polytechnic (case study
+  at an injection molding company).
 - Platform: MAC (no expansion on the site, the name contains the company name).
 - Machine maker named: Hatebur (PRJ-03), Atlas Copco (PRJ-12), FANUC (PRJ-11).
 - Degree recognition: ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn,
@@ -81,10 +82,11 @@ in MAC). Hidden on project pages: Musashi, Samudra Teknologi, Biggy Cemerlang, M
 ## Placeholders owned by the site owner
 
 - `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` placeholders, `cvPdfPlaceholder: true`
-  (the CV on Google Drive is not used yet, see `CONTENT_TODO.md`).
-- `src/data/education.json` → `recognition.linkPublic: false` (link not rendered).
+  (reprinted from `cv.html` on 2026-12-15; the CV on Google Drive is not used yet, see
+  `CONTENT_TODO.md`).
 - `docs/upwork-reference.md`: catalog sample video/PDF `MENUNGGU`; two `KONFLIK` rows.
 - Project images `assets/images/pictpro/PRJ-*.webp`: embedded text not yet aligned.
 
 Set (no longer a placeholder): `profile.json` → `introVideo.url` = `https://youtu.be/AKFCfyCZTvQ`,
-thumbnail `assets/images/video/intro-thumb-{640,1280}.webp`.
+thumbnail `assets/images/video/intro-thumb-{640,1280}.webp`; `education.json` →
+`recognition.linkPublic: true` (ZAB document link shown).
