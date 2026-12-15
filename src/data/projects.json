@@ -3,7 +3,7 @@
     "id": "mac-centralized-platform",
     "code": "PRJ-01",
     "period": "04/2026 — Present",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -15,9 +15,9 @@
       "id": "Platform Monitoring & Digitalisasi IoT Terpusat (MAC – Musashi Active Connection)"
     },
     "summary": {
-      "en": "Central IIoT platform that brings machine, production, AGV/AMR and energy data from separate plant systems into one live dashboard. The plant uses it as its reference for weekly production evaluation.",
-      "de": "Zentrale IIoT-Plattform, die Maschinen-, Produktions-, AGV/AMR- und Energiedaten aus getrennten Werkssystemen in einem Live-Dashboard zusammenführt. Das Werk nutzt sie als Referenz für die wöchentliche Produktionsauswertung.",
-      "id": "Platform IIoT terpusat yang menyatukan data mesin, produksi, AGV/AMR, dan energi dari sistem pabrik yang terpisah ke dalam satu dashboard live. Pabrik memakainya sebagai acuan evaluasi produksi mingguan."
+      "en": "Central IIoT platform that brings machine, production, AGV/AMR and energy data from separate plant systems into one live dashboard. It is the plant's standard reference platform for weekly production evaluation.",
+      "de": "Zentrale IIoT-Plattform, die Maschinen-, Produktions-, AGV/AMR- und Energiedaten aus getrennten Werkssystemen in einem Live-Dashboard zusammenführt. Sie ist die Standard-Referenzplattform des Werks für die wöchentliche Produktionsauswertung.",
+      "id": "Platform IIoT terpusat yang menyatukan data mesin, produksi, AGV/AMR, dan energi dari sistem pabrik yang terpisah ke dalam satu dashboard live. Platform ini menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan."
     },
     "description": {
       "en": "Design and integration lead for MAC, the plant's central IIoT monitoring platform. Sub-projects for forging, heat treatment, energy and material handling feed one data pipeline and one set of dashboards.",
@@ -116,7 +116,7 @@
     "id": "press-forging-monitoring",
     "code": "PRJ-02",
     "period": "01/2026 — 04/2026",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -220,7 +220,7 @@
     "id": "hatebur-opcua-monitoring",
     "code": "PRJ-03",
     "period": "11/2025 — 01/2026",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -292,7 +292,7 @@
     "id": "energy-monitoring-digitalization",
     "code": "PRJ-04",
     "period": "08/2025 — 11/2025",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -397,7 +397,7 @@
     "id": "heat-treatment-monitoring",
     "code": "PRJ-05",
     "period": "06/2025 — 09/2025",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -472,15 +472,21 @@
       "decisions": {
         "en": [
           "Industrial wireless (Moxa AWK-3252A) for transmission, chosen for reliable operation in a high-interference production environment. Consequence: the pipeline depends on the plant's wireless infrastructure.",
-          "One storage path: the Data Gateway writes all values to MSSQL, so MAC (live) and Power BI (trends, history) use the same data. Consequence: MSSQL is the single source for both views."
+          "One storage path: the Data Gateway writes all values to MSSQL, so MAC (live) and Power BI (trends, history) use the same data. Consequence: MSSQL is the single source for both views.",
+          "Keyence KV-8000 as a dedicated polling station (design rationale): polling is kept separate from the machines' control logic, so the process PLCs take on neither extra communication tasks nor program changes, and all machine values are collected at one point. Consequence: an additional PLC in the data path that has to be programmed and maintained.",
+          "USR-EG628-GL/USR-W660 as gateways (design rationale): the connection between machines or recorders and the plant network sits in one defined module per connection point, which can be diagnosed and replaced on its own. Consequence: more devices in the data path, each with its own configuration."
         ],
         "de": [
           "Industrielles WLAN (Moxa AWK-3252A) für die Übertragung, gewählt für einen zuverlässigen Betrieb in einer Umgebung mit starken Funkstörungen. Konsequenz: Die Pipeline hängt von der WLAN-Infrastruktur des Werks ab.",
-          "Ein gemeinsamer Speicherpfad: Das Data Gateway schreibt alle Werte in MSSQL, sodass MAC (live) und Power BI (Trends, Historie) dieselben Daten nutzen. Konsequenz: MSSQL ist die einzige Quelle für beide Sichten."
+          "Ein gemeinsamer Speicherpfad: Das Data Gateway schreibt alle Werte in MSSQL, sodass MAC (live) und Power BI (Trends, Historie) dieselben Daten nutzen. Konsequenz: MSSQL ist die einzige Quelle für beide Sichten.",
+          "Keyence KV-8000 als eigene Abfragestation (Designbegründung): Das Polling ist von der Steuerungslogik der Anlagen getrennt, sodass die Prozess-SPS weder zusätzliche Kommunikationsaufgaben noch Programmänderungen übernehmen und alle Maschinenwerte an einer Stelle gesammelt werden. Konsequenz: eine zusätzliche SPS im Datenpfad, die programmiert und gewartet werden muss.",
+          "USR-EG628-GL/USR-W660 als Gateways (Designbegründung): Die Verbindung zwischen Anlagen bzw. Schreibern und Werksnetz liegt in einem definierten Modul je Anbindungspunkt, das sich einzeln diagnostizieren und tauschen lässt. Konsequenz: mehr Geräte im Datenpfad, jedes mit eigener Konfiguration."
         ],
         "id": [
           "Industrial wireless (Moxa AWK-3252A) untuk transmisi, dipilih agar andal di lingkungan produksi dengan interferensi tinggi. Konsekuensinya: pipeline bergantung pada infrastruktur wireless pabrik.",
-          "Satu jalur penyimpanan: Data Gateway menulis semua nilai ke MSSQL, sehingga MAC (live) dan Power BI (tren, histori) memakai data yang sama. Konsekuensinya: MSSQL menjadi satu-satunya sumber untuk kedua tampilan."
+          "Satu jalur penyimpanan: Data Gateway menulis semua nilai ke MSSQL, sehingga MAC (live) dan Power BI (tren, histori) memakai data yang sama. Konsekuensinya: MSSQL menjadi satu-satunya sumber untuk kedua tampilan.",
+          "Keyence KV-8000 sebagai polling station tersendiri (alasan desain): tugas polling dipisahkan dari logika kontrol mesin, sehingga PLC proses tidak dibebani tugas komunikasi tambahan maupun perubahan program, dan semua nilai mesin terkumpul di satu titik. Konsekuensinya: ada satu PLC tambahan di jalur data yang perlu diprogram dan dirawat.",
+          "USR-EG628-GL/USR-W660 sebagai gateway (alasan desain): koneksi antara mesin atau recorder dan jaringan pabrik berada di satu modul yang jelas di setiap titik koneksi, yang bisa didiagnosis dan diganti tersendiri. Konsekuensinya: perangkat di jalur data bertambah, masing-masing dengan konfigurasinya sendiri."
         ]
       },
       "outcome": {
@@ -504,7 +510,7 @@
     "id": "amr-system",
     "code": "PRJ-06",
     "period": "03/2025 — 06/2025",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -574,7 +580,7 @@
     "id": "wireless-network-infrastructure",
     "code": "PRJ-07",
     "period": "01/2025 — 04/2025",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -644,7 +650,7 @@
     "id": "agv-control-navigation",
     "code": "PRJ-08",
     "period": "01/2025 — 04/2025",
-    "company": "PT Musashi Auto Parts Indonesia",
+    "company": "PT. Musashi Auto Parts Indonesia",
     "role": {
       "en": "IoT Engineer (Lead Integrator)",
       "de": "IoT-Ingenieur (Lead Integrator)",
@@ -718,7 +724,7 @@
     "id": "smart-building-access-control",
     "code": "PRJ-09",
     "period": "02/2024 — 05/2024",
-    "company": "PT Samudra Teknologi Pertiwi",
+    "company": "PT. Samudra Teknologi Pertiwi",
     "role": {
       "en": "IoT & Automation Engineer",
       "de": "IoT- & Automatisierungsingenieur",
@@ -790,7 +796,7 @@
     "id": "automated-mobile-filing-cabinet",
     "code": "PRJ-10",
     "period": "11/2023 — 02/2024",
-    "company": "PT Samudra Teknologi Pertiwi",
+    "company": "PT. Samudra Teknologi Pertiwi",
     "role": {
       "en": "IoT & Automation Engineer",
       "de": "IoT- & Automatisierungsingenieur",
@@ -863,7 +869,7 @@
     "id": "digital-twin-injection-molding",
     "code": "PRJ-11",
     "period": "01/2022 — 08/2022",
-    "company": "PT Biggy Cemerlang (Academic Final Project)",
+    "company": "PT. Biggy Cemerlang (Academic Final Project)",
     "role": {
       "en": "Automation Engineering Student (Lead Software Developer)",
       "de": "Student der Automatisierungstechnik (Lead Software Developer)",
@@ -936,7 +942,7 @@
     "id": "centralized-drainage-system",
     "code": "PRJ-12",
     "period": "06/2021 — 09/2021",
-    "company": "PT Mekar Armada Jaya",
+    "company": "PT. Mekar Armada Jaya",
     "role": {
       "en": "Internship",
       "de": "Praktikum",
@@ -1005,7 +1011,7 @@
     "id": "spot-welding-temperature-monitoring",
     "code": "PRJ-13",
     "period": "02/2021 — 06/2021",
-    "company": "PT Mekar Armada Jaya",
+    "company": "PT. Mekar Armada Jaya",
     "role": {
       "en": "Internship",
       "de": "Praktikum",
