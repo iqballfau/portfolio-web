@@ -733,6 +733,10 @@
     font-size: 13px;
     margin-top: 8px;
   }
+  .cv-entry-note a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 
   /* Detail hero image — no fixed/cropped height. The frame just wraps the
      image at full width; height follows the image's own intrinsic ratio,
