@@ -31,6 +31,7 @@ function person(d, SITE, images) {
     image: abs(SITE, "/" + images.profile.fallback.src),
     sameAs: [p.githubUrl, p.linkedinUrl, p.upworkUrl].filter(Boolean),
     address: { "@type": "PostalAddress", addressLocality: p.location.split(",")[0].trim(), addressCountry: "ID" },
+    ...(current ? { worksFor: { "@type": "Organization", name: current.company } } : {}),
     alumniOf: { "@type": "CollegeOrUniversity", name: d.education.school },
     knowsAbout: p.primaryStack,
     knowsLanguage: d.languages.map((l) => l.name),
