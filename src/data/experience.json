@@ -24,19 +24,19 @@
     "bullets": {
       "en": [
         "Architect and lead the integration of MAC, the plant's central IIoT platform for machine, production, AGV/AMR and energy data; it is the plant's standard reference platform for weekly production evaluation.",
-        "Connected 13 forging machines (up to 33 parameters each) and 9 heat treatment machines (28 each) with heterogeneous PLCs via OPC UA, Modbus, gateways and external sensors, including a Siemens S7-1200 as OPC UA server.",
+        "Connected 13 forging machines (more than 33 parameters each) and 9 heat treatment machines (28 each) with heterogeneous PLCs via OPC UA, Modbus, gateways and external sensors, including a Siemens S7-1200 as OPC UA server.",
         "Built a 130-point energy monitoring system (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) for cost-per-part analysis and CO2 reporting, replacing about 2 hours of manual meter reading per day.",
         "Designed the plant-wide industrial wireless network (25 access points, Moxa Turbo Roaming) and the AGV control system (Keyence KV-8000, LiDAR, vision positioning); line-triggered dispatch cut daily PPC workload by about 20%, and the AMR roll-out for QC samples cut QC workload by about 10%."
       ],
       "de": [
         "Konzipiere und leite die Integration von MAC, der zentralen IIoT-Plattform des Werks für Maschinen-, Produktions-, AGV/AMR- und Energiedaten; sie ist die Standard-Referenzplattform des Werks für die wöchentliche Produktionsauswertung.",
-        "Band 13 Schmiedemaschinen (bis zu 33 Parameter je Maschine) und 9 Wärmebehandlungsanlagen (je 28) mit heterogenen SPS über OPC UA, Modbus, Gateways und externe Sensoren an, darunter eine Siemens S7-1200 als OPC-UA-Server.",
+        "Band 13 Schmiedemaschinen (mehr als 33 Parameter je Maschine) und 9 Wärmebehandlungsanlagen (je 28) mit heterogenen SPS über OPC UA, Modbus, Gateways und externe Sensoren an, darunter eine Siemens S7-1200 als OPC-UA-Server.",
         "Baute eine Energieüberwachung mit 130 Messpunkten (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) für Kosten-pro-Teil-Analysen und CO2-Berichte auf; sie ersetzt rund 2 Stunden manuelles Zählerablesen pro Tag.",
         "Plante das werksweite industrielle WLAN (25 Access Points, Moxa Turbo Roaming) und die AGV-Steuerung (Keyence KV-8000, LiDAR, kamerabasierte Positionierung); die linienausgelöste Anforderung senkte die tägliche PPC-Arbeitslast um etwa 20 %, die AMR-Einführung für QS-Proben die QS-Arbeitslast um etwa 10 %."
       ],
       "id": [
         "Merancang dan memimpin integrasi MAC, platform IIoT terpusat pabrik untuk data mesin, produksi, AGV/AMR, dan energi; MAC menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan.",
-        "Menghubungkan 13 mesin forging (hingga 33 parameter per mesin) dan 9 mesin heat treatment (28 per mesin) dengan PLC yang beragam lewat OPC UA, Modbus, gateway, dan sensor eksternal, termasuk Siemens S7-1200 sebagai OPC UA server.",
+        "Menghubungkan 13 mesin forging (lebih dari 33 parameter per mesin) dan 9 mesin heat treatment (28 per mesin) dengan PLC yang beragam lewat OPC UA, Modbus, gateway, dan sensor eksternal, termasuk Siemens S7-1200 sebagai OPC UA server.",
         "Membangun monitoring energi 130 titik ukur (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) untuk analisis biaya per part dan pelaporan CO2, menggantikan sekitar 2 jam pencatatan meter manual per hari.",
         "Merancang jaringan industrial wireless plant-wide (25 access point, Moxa Turbo Roaming) dan sistem kontrol AGV (Keyence KV-8000, LiDAR, positioning berbasis vision); dispatch yang dipicu sinyal lini mengurangi beban kerja harian PPC sekitar 20%, dan penerapan AMR untuk sampel QC mengurangi beban kerja QC sekitar 10%."
       ]
@@ -45,7 +45,7 @@
   {
     "id": "iulb-it",
     "period": "06/2024 — 12/2024",
-    "company": "International University of Logistics and Business",
+    "company": "Universitas Logistik dan Bisnis Internasional (ULBI)",
     "location": "Bandung, Indonesia",
     "current": false,
     "role": {
