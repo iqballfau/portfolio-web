@@ -22,6 +22,10 @@ Status: 2026-12-15.
 | Freelance services | PLC-to-dashboard integration; machine data acquisition and monitoring; alerts and workflows; integration planning. |
 | Collaboration model | Remote. The partner prepares the PLC side and the database interface; I take over from the gateway onwards: gateway → database → dashboard → alerts. |
 
+Credentials (site follows the documents, 2026-12-15): KRAI honorable mention 2019 (same
+as Upwork); BNSP "Electrical Maintenance Junior Engineer" issued 17.10.2022 (Upwork:
+12/2021, fix on Upwork); BNSP Complex Industrial Electrical Maintenance 2020 (same as Upwork).
+
 Differences between the Upwork overview and the site (decide on the Upwork side, not here):
 Upwork lists Node-RED (forbidden on the site), MQTT and Python edge gateways (no project
 source on the site yet), and "22+ machines (33 parameters each)" (see Official numbers).

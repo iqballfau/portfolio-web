@@ -15,30 +15,29 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
    - Selain itu: hanya bahasa Inggris (situs punya slot DE/EN/ID). Status Drive: publik (viewer) sejak 2026-12-15, tetapi isi file belum berubah (ukuran sama), jadi tetap tidak dipasang dan tidak ditautkan.
    - Langkah: perbaiki poin di atas di dokumen sumber, ekspor PDF, simpan sebagai `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` (boleh file EN yang sama untuk ketiganya bila belum ada terjemahan), set `cvPdfPlaceholder: false` di `scripts/site.config.mjs`, lalu `npm run build && npm run verify`. Jangan jalankan `npm run pdf` (akan menimpa file).
    - Tayang sekarang: PDF placeholder dicetak ulang dari `cv.html` (2026-12-15, `npm run pdf -- --overwrite`) agar selaras: "lebih dari 33", nama pemberi kerja anonim, tanpa Ignition, tanpa tanggal lahir atau istilah terlarang (dicek dengan `pdftotext`). Verify: peringatan, bukan error.
-2. **Teks di dalam gambar proyek** · MENUNGGU SAYA · 2026-12-15 (lebih mendesak)
+2. **Tautan ijazah (S.Tr.T)** · MENUNGGU SAYA · 2026-12-15
+   - File Drive `04_IqbalFauzan_AppliedBachelorDiploma.pdf` sudah publik (viewer), tetapi hasil pindainya memuat **NIK**, NIM, serta tempat dan tanggal lahir. Karena itu tautannya disiapkan di `education.json` → `diploma` dengan `linkPublic: false` (tidak dirender, URL tidak dikirim ke browser; verify memberi peringatan).
+   - Pilihan: **a)** unggah salinan dengan NIK/NIM/tanggal lahir disamarkan, ganti `diploma.url`, set `linkPublic: true`; **b)** tetap tautkan file sekarang (set `linkPublic: true`) dengan risiko NIK terbuka; **c)** tanpa tautan ijazah (penyetaraan ZAB sudah tertaut).
+   - Tidak ada data pribadi dari dokumen yang disalin ke situs; verify kini menolak angka 16 digit di halaman dan data.
+3. **Teks di dalam gambar proyek** · MENUNGGU SAYA · 2026-12-15 (lebih mendesak)
    - Lokasi: `assets/images/pictpro/PRJ-*.webp` (gambar tidak diubah oleh agen).
    - Gambar tampil di halaman proyek **dan** kini juga di kartu pratinjau sosial (`assets/images/og/*.jpg`; sebelumnya kartu itu tampil tanpa gaya karena bug CSP, sudah diperbaiki). Pratinjau PRJ-02 terlihat memuat "…Auto Parts Indonesia" dan "Node-RED", yang bertentangan dengan anonimisasi dan daftar istilah terlarang.
    - Langkah: ganti original di `src/images/originals/assets/images/pictpro/PRJ-xx.png`, lalu `npm run images && npm run og && npm run build && npm run verify`.
-3. **Gambar proyek yang belum ada** · MENUNGGU SAYA · 2026-12-15
+4. **Gambar proyek yang belum ada** · MENUNGGU SAYA · 2026-12-15
    - PRJ-05 Heat treatment (studi kasus): diagram PLC Mitsubishi/recorder → gateway USR → KV-8000 (Modbus TCP) → Moxa WLAN → Data Gateway → MSSQL → MAC/Power BI.
    - PRJ-07 Wireless, PRJ-08 AGV, PRJ-10 Lemari arsip, PRJ-12 Drainase kompresor, PRJ-13 Spot welding.
    - Tayang sekarang: tanpa gambar (figure tidak dirender; verify lolos).
-4. **Perbaikan di sisi profil Upwork** · MENUNGGU SAYA · 2026-12-15 (dicatat di `docs/upwork-reference.md`)
+5. **Perbaikan di sisi profil Upwork** · MENUNGGU SAYA · 2026-12-15 (dicatat di `docs/upwork-reference.md`)
    - Overview Upwork menyebut **Node-RED** (terlarang di situs), **MQTT** dan **Python edge gateways** (belum ada sumber proyek di situs).
    - "33 parameters each" vs keputusan "lebih dari 33" (KONFLIK).
    - "22+ machines (33 parameters each)": heat treatment punya 28 parameter per mesin (KONFLIK).
    - Nama kampus: Upwork "Politeknik Manufaktur Negeri Bandung (PMS-ITB)", dokumen ZAB "Politeknik Manufaktur Bandung", situs "Bandung Manufacturing Polytechnic". Pilih satu: **a) ZAB / b) Upwork / c) tetap**.
-   - Sertifikat dan prestasi KRAI berbeda redaksinya antara Upwork dan situs (situs mengikuti CV).
-5. **Video sample dan PDF katalog A/B/C** · MENUNGGU SAYA · 2026-12-15
+   - Sertifikat BNSP "Electrical Maintenance Junior Engineer": Upwork mencatat 12/2021, dokumen 17.10.2022 (situs: 2022). Kedua sertifikat BNSP berlaku 3 tahun sejak terbit (dokumen); di Upwork tercatat "expired".
+   - KRAI: situs kini sesuai dokumen dan Upwork (Juara Harapan, 2019). CV PDF di Drive masih menulis "Runner-Up … 2020".
+6. **Video sample dan PDF katalog A/B/C** · MENUNGGU SAYA · 2026-12-15
    - Lokasi: `docs/upwork-reference.md` → Catalog. Dibutuhkan hanya bila katalog ditampilkan di situs (lihat Ditunda).
 
 ## B. Menunggu konfirmasi konten
-
-### Label anonim baru (pemberi kerja)
-
-1. **ULBI dan Continental** · MENUNGGU SAYA · 2026-12-15
-   - Diterapkan karena keputusan "sembunyikan nama pemberi kerja di Pengalaman": ULBI → "University (logistics and business) / Hochschule (Logistik und Wirtschaft) / Universitas bidang logistik dan bisnis"; Continental → "European automotive supplier / Europäischer Automobilzulieferer / Pemasok otomotif Eropa" (dasar: CV "European automotive manufacturing environment").
-   - Pertanyaan: kedua label tepat? **Ya / koreksi: …**
 
 ### PRJ-02 Press forging
 
@@ -102,5 +101,9 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 15. **Tautan dokumen ZAB aktif** · SELESAI · 2026-12-15. File publik (viewer, dicek lewat izin Drive); `education.json` → `recognition.linkPublic: true`; tautan "Bewertung ansehen (PDF)" tampil di About dan halaman CV (DE/EN/ID); teks penyetaraan dipertahankan.
 16. **Prinsip read-only** · SELESAI · 2026-12-15. Butir yang tayang disetujui; tidak ada butir tambahan.
 17. **Label anonim Samudra, Biggy, Mekar** · SELESAI · 2026-12-15. Disetujui.
-18. **Nama pemberi kerja disembunyikan di Pengalaman** · SELESAI · 2026-12-15. `experience.json` → `company` anonim per bahasa (juga ID internal yang memuat nama); pendidikan: "studi kasus di perusahaan injection molding"; `worksFor` dihapus dari data terstruktur; semua nama kini dijaga di seluruh situs oleh "Hidden names" di `docs/upwork-reference.md`; PDF placeholder dicetak ulang.
+18. **Nama pemberi kerja di Pengalaman** · DIGANTI · 2026-12-15. Keputusan terbaru: nama asli dikembalikan (lihat 21). Riwayat sebelumnya: `experience.json` → `company` anonim per bahasa (juga ID internal yang memuat nama); pendidikan: "studi kasus di perusahaan injection molding"; `worksFor` dihapus dari data terstruktur; semua nama kini dijaga di seluruh situs oleh "Hidden names" di `docs/upwork-reference.md`; PDF placeholder dicetak ulang.
 19. **PRJ-06/07/08 bagian dari MAC** · SELESAI · 2026-12-15. PRJ-01 (deskripsi dan keputusan roll-out) menyebut AMR, WLAN, AGV; deskripsi PRJ-06/07/08 + "Teilprojekt von MAC (PRJ-01)" / "Sub-project of MAC" / "Sub-project MAC".
+20. **Layout About** · SELESAI · 2026-12-15. Kolom kiri: teks, Primary stack, Degree recognition; kolom kanan: hanya video. Dicek di desktop (1280 px) dan mobile (iPhone 13).
+21. **Nama perusahaan asli di Experience** · SELESAI · 2026-12-15. `experience.json`: PT. Musashi Auto Parts Indonesia, Universitas Logistik dan Bisnis Internasional (ULBI), PT. Samudra Teknologi Pertiwi, Continental Kft., PT. Mekar Armada Jaya; `worksFor` kembali di data terstruktur; nama tetap disembunyikan di halaman proyek (`check:upwork-terms`, "Hidden names (project pages)"); Biggy Cemerlang dan "Musashi Active Connection" tetap disembunyikan di seluruh situs.
+22. **Tautan sertifikat** · SELESAI · 2026-12-15. BNSP Junior Electrical (2022), BNSP Industrial Electrical (2020), KRAI (2019): semua publik (viewer, dicek lewat izin Drive), tampil di halaman CV dengan "Dokument ansehen / View document / Lihat dokumen".
+23. **Data sertifikat dan gelar dikoreksi sesuai dokumen** · SELESAI · 2026-12-15. KRAI: "Juara Harapan" 2019 (sebelumnya "Runner-Up" 2020); BNSP 2022: "Electrical Maintenance Junior Engineer"; penerbit LSP dicantumkan; gelar: "Sarjana Terapan Teknik (S.Tr.T), D4 Teknologi Rekayasa Otomasi" (EN/DE sesuai terjemahan ZAB).

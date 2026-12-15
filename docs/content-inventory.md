@@ -64,15 +64,17 @@ MSSQL, Power BI, Raspberry Pi 4, NodeMCU, Haiwell AC16S0R, NEMA 23, FANUC ROBOSH
 
 Not on the site (checked by `npm run check:upwork-terms`): Node-RED, anomaly detection,
 predictive maintenance, AI claims, "high availability", prices. Ignition SCADA removed (not used
-in MAC). Hidden site-wide: Musashi, Samudra Teknologi, Biggy Cemerlang, Mekar Armada, Continental,
-ULBI / Universitas Logistik.
+in MAC). Hidden site-wide: Biggy Cemerlang, "Musashi Active Connection". Hidden on project pages:
+Musashi, Samudra Teknologi, Mekar Armada, Continental, ULBI / Universitas Logistik.
 
 ## Entities
 
-- Employers: anonymised everywhere on the site (experience, CV, project pages), labels as in
-  the Company term row; ULBI → "University (logistics and business)", Continental →
-  "European automotive supplier". Education: Bandung Manufacturing Polytechnic (case study
-  at an injection molding company).
+- Employers (experience section and CV, real names): PT. Musashi Auto Parts Indonesia,
+  Universitas Logistik dan Bisnis Internasional (ULBI), PT. Samudra Teknologi Pertiwi,
+  Continental Kft., PT. Mekar Armada Jaya. Project pages: anonymous labels (Company row).
+  Education: Bandung Manufacturing Polytechnic (case study at an injection molding company).
+- Credentials (CV page): S.Tr.T diploma (link prepared, not rendered: NIK in scan), ZAB
+  evaluation (linked), BNSP 2022 and 2020, KRAI 2019 (linked).
 - Platform: MAC (no expansion on the site, the name contains the company name).
 - Machine maker named: Hatebur (PRJ-03), Atlas Copco (PRJ-12), FANUC (PRJ-11).
 - Degree recognition: ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn,

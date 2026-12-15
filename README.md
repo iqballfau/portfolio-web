@@ -165,6 +165,13 @@ only when `linkPublic` is `true`. Set it only after the file is shared as "anyon
 link" (it contains personal data such as the date of birth). `npm run verify` checks that
 the link is rendered exactly when `linkPublic` is `true` and warns while it is not.
 
+### Diploma and certificate links
+
+`src/data/certifications.json` → `url` per entry: rendered on the CV page as "View
+document". `src/data/education.json` → `diploma` (`url`, `linkPublic`): rendered only when
+`linkPublic` is `true`, like the recognition link. Never copy personal data from the
+documents into the site; `npm run verify` rejects 16-digit numbers (NIK) in pages and data.
+
 ### Upwork profile link
 
 `src/data/profile.json` → `upworkUrl`: shown as a button in the contact section and listed
