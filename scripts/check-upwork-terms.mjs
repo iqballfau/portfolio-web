@@ -3,9 +3,12 @@
    Checks the site content against docs/upwork-reference.md:
    - forbidden terms must not appear (error),
    - required terms must appear (error),
-   - hidden names must not appear (error),
+   - hidden names must not appear (error): "Hidden names" on the whole
+     site, "Hidden names (project pages)" in projects.json and the
+     project pages only (the employer names in the CV stay public),
    - official numbers with an Upwork value must appear (error),
-   - fields still marked MENUNGGU are listed (warning).
+   - fields still marked MENUNGGU, and documented conflicts (KONFLIK),
+     are listed (warning); "—" = not stated on Upwork (no check).
    Scans src/data/*.json (except legal.json) and the text of the built
    pages (except the legal pages). Local only: no network, no secrets.
    ========================================================= */
@@ -16,6 +19,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const REF = join(ROOT, "docs/upwork-reference.md");
 const PENDING = "MENUNGGU";
+const CONFLICT = /^KONFLIK\b/;
+const NOT_STATED = "—";
+const isProjectDoc = (file) => file === "src/data/projects.json" || /^projects?\.html$|^projects\//.test(file);
 
 const errors = [];
 const warnings = [];
@@ -97,17 +103,31 @@ for (const item of listItems(ref["required terms"])) {
   const { label, re } = matcher(item);
   if (!re.test(all)) errors.push(`required term "${label}" not found in the site content`);
 }
-for (const name of listItems(ref["hidden names"])) {
-  if (name === PENDING) {
-    warnings.push("hidden names: none listed yet (MENUNGGU)");
-    continue;
+for (const [section, scope] of [
+  ["hidden names", () => true],
+  ["hidden names (project pages)", isProjectDoc],
+]) {
+  for (const name of listItems(ref[section])) {
+    if (name === NOT_STATED) continue;
+    if (name === PENDING) {
+      warnings.push(`${section}: none listed yet (MENUNGGU)`);
+      continue;
+    }
+    const { re } = matcher(name);
+    for (const d of docs.filter((d) => scope(d.file))) {
+      re.lastIndex = 0;
+      if (re.test(d.text)) errors.push(`hidden name "${name}" in ${d.file}`);
+    }
   }
-  const { re } = matcher(name);
-  for (const d of docs) if (re.test(d.text)) errors.push(`hidden name "${name}" in ${d.file}`);
 }
 for (const [key, site, upwork] of tableRows(ref["official numbers"])) {
+  if (upwork === NOT_STATED) continue;
   if (!upwork || upwork === PENDING) {
     warnings.push(`official number "${key}": Upwork value MENUNGGU (site: ${site})`);
+    continue;
+  }
+  if (CONFLICT.test(upwork)) {
+    warnings.push(`official number "${key}": ${upwork} (site: ${site}; see CONTENT_TODO.md)`);
     continue;
   }
   if (!all.includes(upwork)) errors.push(`official number "${key}": Upwork value "${upwork}" not found on the site`);

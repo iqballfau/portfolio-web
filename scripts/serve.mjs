@@ -83,10 +83,11 @@ function resolve(urlPath) {
   return null;
 }
 
-/* opts.redirects=false: internal use by scripts/og.mjs, which renders
-   temporary cards from node_modules/.cache (blocked for visitors). */
+/* opts.redirects=false / opts.headers=false: internal use by scripts/og.mjs,
+   which renders temporary cards from node_modules/.cache (blocked for
+   visitors) with inline styles that the site's CSP would block. */
 export function startServer(port = PORT, opts = {}) {
-  const rules = parseHeaders();
+  const rules = opts.headers === false ? [] : parseHeaders();
   const redirects = opts.redirects === false ? [] : parseRedirects();
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");

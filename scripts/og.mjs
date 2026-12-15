@@ -136,7 +136,7 @@ mkdirSync(ogDir, { recursive: true });
 mkdirSync(iconDir, { recursive: true });
 for (const f of readdirSync(ogDir)) rmSync(join(ogDir, f));
 
-const server = await startServer(PORT, { redirects: false });
+const server = await startServer(PORT, { redirects: false, headers: false });
 const browser = await chromium.launch();
 async function shot(name, html, w, h, out, type) {
   writeFileSync(join(TMP, `${name}.html`), html);
