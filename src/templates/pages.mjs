@@ -125,8 +125,8 @@ export function homePage(d, ctx) {
                 >${e(t(d, "hero.ctaProjects"))}</a>
               </div>
 
-              <div class="inline-flex items-center gap-2.5 px-4 py-2 bg-[#E2F0E9] rounded-full w-max shadow-sm relative z-20">
-                <span class="w-3 h-3 rounded-full bg-[#1E8F6F]" aria-hidden="true"></span>
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 bg-[#E2F0E9] rounded-full max-w-full shadow-sm relative z-20">
+                <span class="w-3 h-3 shrink-0 rounded-full bg-[#1E8F6F]" aria-hidden="true"></span>
                 ${i18n(d, "hero.status", "span", 'class="text-xs md:text-sm font-medium text-ink"')}
               </div>
             </div>

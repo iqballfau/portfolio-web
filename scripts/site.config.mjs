@@ -35,7 +35,10 @@ export const SITE = {
      files. verify then reports them as a warning, not an error. Set to
      false once the final PDFs are in place: `npm run pdf` then refuses to
      overwrite them unless called with --overwrite. */
-  cvPdfPlaceholder: true,
+  /* 2026-12-15: false. The PDFs are printed from cv.html (`npm run pdf --
+     --overwrite`), whose content follows the owner's CV (cv-master v1.0.0,
+     without phone, email or other personal data). */
+  cvPdfPlaceholder: false,
 
   features: {
     seo: true,

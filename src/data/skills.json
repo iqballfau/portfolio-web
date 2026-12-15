@@ -1,155 +1,155 @@
 [
   {
     "label": {
-      "en": "Field level: PLCs, meters, sensors",
-      "de": "Feldebene: SPS, Zähler, Sensorik",
-      "id": "Field level: PLC, meter, sensor"
+      "en": "Industrial communication",
+      "de": "Industrielle Kommunikation",
+      "id": "Komunikasi industri"
     },
     "context": {
-      "en": "PLC programming and machine connection on forging, heat treatment and AGV systems; meters and external sensors where controllers lack data.",
-      "de": "SPS-Programmierung und Maschinenanbindung an Schmiede-, Wärmebehandlungs- und AGV-Systemen; Zähler und externe Sensoren, wo Steuerungen keine Daten liefern.",
-      "id": "Pemrograman PLC dan koneksi mesin pada sistem forging, heat treatment, dan AGV; meter dan sensor eksternal bila controller tidak menyediakan data."
-    },
-    "items": [
-      "Siemens S7-1200 (TIA Portal)",
-      "Mitsubishi FX5U",
-      "Keyence KV-8000",
-      "Haiwell PLC",
-      "Power meters (PM5500, Mitsubishi ME96SSHB)",
-      "Industrial sensors",
-      "Machine vision (Keyence IV-3/IV-Navigator)",
-      "LiDAR (Hokuyo)"
-    ]
-  },
-  {
-    "label": {
-      "en": "Communication & networks",
-      "de": "Kommunikation & Netzwerke",
-      "id": "Komunikasi & jaringan"
-    },
-    "context": {
-      "en": "Standardised machine-to-IT interfaces and a plant-wide wireless network with 25 access points.",
-      "de": "Standardisierte Schnittstellen zwischen Maschine und IT sowie ein werksweites WLAN mit 25 Access Points.",
-      "id": "Interface mesin-ke-IT yang terstandar dan jaringan wireless plant-wide dengan 25 access point."
+      "en": "Standardised machine-to-IT interfaces across PLC brands.",
+      "de": "Standardisierte Schnittstellen zwischen Maschine und IT über SPS-Hersteller hinweg.",
+      "id": "Interface mesin-ke-IT yang terstandar lintas merek PLC."
     },
     "items": [
       "OPC UA",
+      "MQTT",
       "Modbus RTU/TCP",
       "Industrial Ethernet",
-      "TCP/IP",
-      "Industrial wireless (Moxa AWK series, Turbo Roaming)"
+      {
+        "en": "SCADA/HMI data integration",
+        "de": "SCADA/HMI-Datenintegration",
+        "id": "Integrasi data SCADA/HMI"
+      }
     ]
   },
   {
     "label": {
-      "en": "Edge & Data Gateway",
-      "de": "Edge & Data Gateway",
-      "id": "Edge & Data Gateway"
+      "en": "Software & data",
+      "de": "Software & Daten",
+      "id": "Software & data"
     },
     "context": {
-      "en": "Collecting machine data at the edge and routing it from the field level into the database.",
-      "de": "Erfassung von Maschinendaten am Edge und Weiterleitung von der Feldebene in die Datenbank.",
-      "id": "Mengumpulkan data mesin di edge dan mengalirkannya dari field level ke database."
+      "en": "From data acquisition at the machine to the database and the dashboard.",
+      "de": "Von der Datenerfassung an der Maschine bis zur Datenbank und zum Dashboard.",
+      "id": "Dari akuisisi data di mesin hingga database dan dashboard."
     },
     "items": [
-      "Data Gateway",
-      "IoT gateways (USR)",
-      "Central polling (Keyence KV-8000)",
-      "Raspberry Pi 4",
-      "NodeMCU",
-      "Linux"
-    ]
-  },
-  {
-    "label": {
-      "en": "Data & backend",
-      "de": "Daten & Backend",
-      "id": "Data & backend"
-    },
-    "context": {
-      "en": "Storage of machine and energy data, and backends for web and mobile applications.",
-      "de": "Speicherung von Maschinen- und Energiedaten sowie Backends für Web- und Mobilanwendungen.",
-      "id": "Penyimpanan data mesin dan energi, serta backend untuk aplikasi web dan mobile."
-    },
-    "items": [
+      {
+        "en": "Data acquisition",
+        "de": "Datenerfassung",
+        "id": "Akuisisi data"
+      },
+      "Power BI",
       "MSSQL",
       "MySQL",
       "MongoDB",
-      "Firebase",
-      "REST API",
       "Python",
-      "JavaScript",
-      "PHP"
+      "JavaScript"
     ]
   },
   {
     "label": {
-      "en": "SCADA & visualisation",
-      "de": "SCADA & Visualisierung",
-      "id": "SCADA & visualisasi"
+      "en": "Networks",
+      "de": "Netzwerke",
+      "id": "Jaringan"
     },
     "context": {
-      "en": "Live dashboards and reports for machine status, production parameters and energy consumption.",
-      "de": "Live-Dashboards und Berichte für Maschinenstatus, Produktionsparameter und Energieverbrauch.",
-      "id": "Dashboard live dan laporan untuk status mesin, parameter produksi, dan konsumsi energi."
+      "en": "Industrial wireless for machines and mobile robots, plus office networks.",
+      "de": "Industrie-WLAN für Maschinen und mobile Roboter sowie Büronetzwerke.",
+      "id": "Industrial wireless untuk mesin dan robot bergerak, serta jaringan kantor."
     },
     "items": [
-      "Power BI",
-      "SCADA/HMI data integration",
+      {
+        "en": "Moxa AWK industrial wireless",
+        "de": "Moxa AWK Industrie-WLAN",
+        "id": "Moxa AWK industrial wireless"
+      },
+      "Turbo Roaming",
+      "TCP/IP",
+      "LAN/WAN"
+    ]
+  },
+  {
+    "label": {
+      "en": "PLC & automation",
+      "de": "SPS & Automatisierung",
+      "id": "PLC & otomasi"
+    },
+    "context": {
+      "en": "Programming, commissioning support and troubleshooting on the shop floor.",
+      "de": "Programmierung, Inbetriebnahmeunterstützung und Fehlersuche in der Fertigung.",
+      "id": "Pemrograman, dukungan commissioning, dan troubleshooting di lantai produksi."
+    },
+    "items": [
+      "Siemens TIA Portal V18 (S7-1200)",
+      "Mitsubishi FX5U",
+      "Keyence KV-8000",
+      "Haiwell",
+      {
+        "en": "PLC programming (FBD, SCL)",
+        "de": "SPS-Programmierung (FUP, SCL)",
+        "id": "Pemrograman PLC (FBD, SCL)"
+      },
+      {
+        "en": "Troubleshooting",
+        "de": "Fehlersuche",
+        "id": "Troubleshooting"
+      },
+      {
+        "en": "Electrical installation",
+        "de": "Elektroinstallation",
+        "id": "Instalasi listrik"
+      },
+      {
+        "en": "AGV/AMR systems",
+        "de": "AGV/AMR-Systeme",
+        "id": "Sistem AGV/AMR"
+      },
+      {
+        "en": "Machine vision",
+        "de": "Machine Vision",
+        "id": "Machine vision"
+      }
+    ]
+  },
+  {
+    "label": {
+      "en": "Tools",
+      "de": "Werkzeuge",
+      "id": "Tools"
+    },
+    "context": {
+      "en": "Edge hardware, sensors and engineering tools.",
+      "de": "Edge-Hardware, Sensorik und Engineering-Werkzeuge.",
+      "id": "Perangkat edge, sensor, dan tools engineering."
+    },
+    "items": [
+      "Raspberry Pi 4",
+      "NodeMCU",
+      "Hokuyo LiDAR",
+      "Keyence IV-Navigator",
+      "Linux",
+      "SolidWorks"
+    ]
+  },
+  {
+    "label": {
+      "en": "Additional software",
+      "de": "Weitere Software",
+      "id": "Software lainnya"
+    },
+    "context": {
+      "en": "Web, mobile and 3D applications from earlier projects.",
+      "de": "Web-, Mobil- und 3D-Anwendungen aus früheren Projekten.",
+      "id": "Aplikasi web, mobile, dan 3D dari proyek sebelumnya."
+    },
+    "items": [
+      "Flutter/Dart",
+      "PHP",
+      "Firebase",
       "ReactJS",
-      "WebGL"
-    ]
-  },
-  {
-    "label": {
-      "en": "Mobile robotics",
-      "de": "Mobile Robotik",
-      "id": "Mobile robotics"
-    },
-    "context": {
-      "en": "Control, navigation and wireless integration of AGVs and AMRs for material and sample transport.",
-      "de": "Steuerung, Navigation und WLAN-Anbindung von AGVs und AMRs für Material- und Probentransport.",
-      "id": "Kontrol, navigasi, dan integrasi wireless AGV dan AMR untuk transport material dan sampel."
-    },
-    "items": [
-      "AGV control",
-      "AMR mapping & navigation",
-      "LiDAR (Hokuyo)",
-      "Machine vision (Keyence IV-3)"
-    ]
-  },
-  {
-    "label": {
-      "en": "Operations & safety",
-      "de": "Betrieb & Sicherheit",
-      "id": "Operasi & keselamatan"
-    },
-    "context": {
-      "en": "Maintenance and electrical installation in production; certified by BNSP.",
-      "de": "Instandhaltung und Elektroinstallation in der Produktion; BNSP-zertifiziert.",
-      "id": "Maintenance dan instalasi listrik di produksi; bersertifikat BNSP."
-    },
-    "items": [
-      "Preventive maintenance",
-      "Electrical installation & maintenance",
-      "HSE protocols"
-    ]
-  },
-  {
-    "label": {
-      "en": "Further tools",
-      "de": "Weitere Werkzeuge",
-      "id": "Tools lainnya"
-    },
-    "context": {
-      "en": "Used in individual projects: digital twin and access control app.",
-      "de": "In einzelnen Projekten eingesetzt: Digital Twin und Zutrittskontroll-App.",
-      "id": "Dipakai di proyek tertentu: digital twin dan aplikasi kontrol akses."
-    },
-    "items": [
-      "SolidWorks (CAD)",
-      "Unity 3D",
-      "Flutter/Dart"
+      "WebGL",
+      "Unity 3D"
     ]
   }
 ]

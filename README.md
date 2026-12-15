@@ -138,12 +138,12 @@ original somewhere safe.
 
 ### Update the CV PDFs
 
-The PDFs in `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` are currently placeholders
-(`cvPdfPlaceholder: true` in `scripts/site.config.mjs`; verify shows a warning, not an error).
-To ship the final CVs: replace the three files under the same names, set
-`cvPdfPlaceholder: false`, run `npm run build && npm run verify`, and check the
-"Download CV" button in DE/EN/ID. From then on `npm run pdf` refuses to overwrite them
-(use `npm run pdf -- --overwrite` to print them from `cv.html` again).
+The PDFs in `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` are printed from `cv.html`
+(`cvPdfPlaceholder: false` in `scripts/site.config.mjs`). The site content follows the owner's
+CV (private repository `cv-master`, `cv/cv-a-public.json`). After changing the CV content in
+`src/data/`, run `npm run build && npm run pdf -- --overwrite && npm run verify` and check the
+"Download CV" button in DE/EN/ID. Do not ship the PDFs from `cv-master` themselves: they use
+terms and names that the site keeps off (see `docs/upwork-reference.md`).
 
 ### Set the introduction video
 

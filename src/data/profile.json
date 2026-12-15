@@ -10,18 +10,23 @@
   "upworkUrl": "https://www.upwork.com/freelancers/~01a6890c4b106bbdfa",
   "website": "iqbalfauzan.my.id",
   "about": {
-    "en": "I connect production equipment to usable data. PLCs (Siemens S7, Mitsubishi FX5U, Keyence), power meters and sensors are linked via OPC UA, Modbus RTU/TCP and industrial wireless to a central database, live dashboards and reports. Where a controller does not expose a required value, I add an external sensor. In a multinational auto-parts plant, this covers 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
-    "de": "Ich mache Produktionsanlagen datenseitig nutzbar. SPS (Siemens S7, Mitsubishi FX5U, Keyence), Energiezähler und Sensoren binde ich über OPC UA, Modbus RTU/TCP und industrielles WLAN an eine zentrale Datenbank, Live-Dashboards und Berichte an. Stellt eine Steuerung einen benötigten Wert nicht bereit, ergänze ich einen externen Sensor. In einem multinationalen Automobilzulieferwerk umfasst das 13 Schmiedemaschinen, 9 Wärmebehandlungsanlagen und 130 Energiemesspunkte.",
-    "id": "Saya membuat data dari peralatan produksi bisa dipakai. PLC (Siemens S7, Mitsubishi FX5U, Keyence), power meter, dan sensor saya hubungkan lewat OPC UA, Modbus RTU/TCP, dan industrial wireless ke database terpusat, dashboard live, dan laporan. Kalau controller tidak menyediakan nilai yang dibutuhkan, saya menambahkan sensor eksternal. Di sebuah pabrik komponen otomotif multinasional, cakupannya 13 mesin forging, 9 mesin heat treatment, dan 130 titik ukur energi."
+    "en": "OT/IT integration engineer connecting shop-floor machines to IT systems in automotive manufacturing. I connected 22 production machines from several PLC brands to central monitoring via OPC UA and Modbus TCP, including a Siemens S7-1200 as OPC UA server. I also deployed a 130-point energy monitoring system and a plant-wide industrial wireless network with 25 access points. I work across PLC, OPC UA, Modbus, MQTT, MSSQL and Power BI.",
+    "de": "OT/IT-Integrationsingenieur in der Automobilfertigung: Ich verbinde Maschinen der Fertigung mit IT-Systemen. 22 Produktionsmaschinen unterschiedlicher SPS-Hersteller habe ich über OPC UA und Modbus TCP an ein zentrales Monitoring angebunden, darunter eine Siemens S7-1200 als OPC-UA-Server. Außerdem habe ich ein Energiemonitoring mit 130 Messpunkten und ein werksweites Industrie-WLAN mit 25 Access Points aufgebaut. Meine Schwerpunkte: SPS, OPC UA, Modbus, MQTT, MSSQL und Power BI.",
+    "id": "OT/IT integration engineer di industri manufaktur otomotif: saya menghubungkan mesin di lantai produksi dengan sistem IT. Saya telah menghubungkan 22 mesin produksi dari beberapa merek PLC ke monitoring terpusat melalui OPC UA dan Modbus TCP, termasuk Siemens S7-1200 sebagai OPC UA server. Saya juga membangun sistem monitoring energi dengan 130 titik ukur dan jaringan industrial wireless di seluruh pabrik dengan 25 access point. Keahlian saya mencakup PLC, OPC UA, Modbus, MQTT, MSSQL, dan Power BI."
+  },
+  "status": {
+    "en": "Requires a work visa for Germany · Available from 09/2027 · Open to relocation across Germany",
+    "de": "Benötigt ein Arbeitsvisum für Deutschland · Verfügbar ab 09/2027 · Umzugsbereit innerhalb Deutschlands",
+    "id": "Memerlukan visa kerja untuk Jerman · Tersedia mulai 09/2027 · Bersedia pindah ke seluruh Jerman"
   },
   "primaryStack": [
     "OPC UA",
     "Modbus RTU/TCP",
-    "Siemens S7-1200 (TIA Portal)",
+    "MQTT",
+    "Siemens S7-1200 (TIA Portal V18)",
     "Mitsubishi FX5U",
     "Keyence KV-8000",
-    "Data Gateway",
-    "Moxa Industrial Wireless",
+    "Moxa AWK Industrial Wireless",
     "MSSQL",
     "Power BI"
   ],

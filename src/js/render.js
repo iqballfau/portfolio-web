@@ -256,6 +256,7 @@ export function renderCV(d) {
     <section class="cv-block">
       <h2 class="section-sublabel">${e(t(d, "about.heading"))}</h2>
       <p>${e(d.profile.about)}</p>
+      ${d.profile.status ? `<p class="cv-entry-note"><strong>${e(t(d, "about.statusLabel"))}:</strong> ${e(d.profile.status)}</p>` : ""}
     </section>
 
     <section class="cv-block">
@@ -292,7 +293,7 @@ export function renderCV(d) {
     <section class="cv-block">
       <h2 class="section-sublabel">${e(t(d, "certifications.heading"))}</h2>
       <ul class="cv-list">
-        ${d.certifications.map((c) => `<li><span class="mono-tag">${e(c.year)}</span> ${e(c.title)} — ${e(c.org)}${c.url ? ` · <a href="${e(c.url)}" target="_blank" rel="noopener">${e(t(d, "certifications.link"))}</a>` : ""}</li>`).join("")}
+        ${d.certifications.map((c) => `<li><span class="mono-tag">${e(c.year)}</span> ${e(c.title)}${c.org ? ` — ${e(c.org)}` : ""}${c.url ? ` · <a href="${e(c.url)}" target="_blank" rel="noopener">${e(t(d, "certifications.link"))}</a>` : ""}</li>`).join("")}
       </ul>
     </section>
 

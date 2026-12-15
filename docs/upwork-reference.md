@@ -9,6 +9,13 @@ the owner's own Upwork profile on 2026-12-15 and summarised here, not copied int
 
 Status: 2026-12-15.
 
+CV sync (2026-12-15): the site content (headline, About, experience, skills, education,
+certificates, languages, project metrics) follows the owner's CV in the private repository
+`cv-master` (`cv/CV_Iqbal_Fauzan_OT-IT.docx` = `cv/cv-a-public.json`, v1.0.0, commit
+3111362). Where the CV and this file differ, the CV wins for facts and numbers; the site
+rules below (forbidden terms, hidden names) still apply. Kept off the site although in the
+CV: Node-RED, "predictive maintenance", "PT Biggy Cemerlang", the expansion of "MAC".
+
 ## Profile
 
 | Field | Value |
@@ -27,8 +34,11 @@ as Upwork); BNSP "Electrical Maintenance Junior Engineer" issued 17.10.2022 (Upw
 12/2021, fix on Upwork); BNSP Complex Industrial Electrical Maintenance 2020 (same as Upwork).
 
 Differences between the Upwork overview and the site (decide on the Upwork side, not here):
-Upwork lists Node-RED (forbidden on the site), MQTT and Python edge gateways (no project
-source on the site yet), and "22+ machines (33 parameters each)" (see Official numbers).
+Upwork lists Node-RED (forbidden on the site), Python edge gateways (no project source on
+the site yet) and "22+ machines (33 parameters each)" (see Official numbers). MQTT now has a
+source (CV: technologies at the current employer and at the IoT/automation role 11/2023–05/2024)
+and is shown on the site. Upwork title "Industrial IoT Engineer …" vs. site/CV headline
+"OT/IT Integration Engineer": align on Upwork if wanted.
 
 ## Catalog
 
@@ -109,11 +119,11 @@ it to appear in the site content and to equal `Site value`. `KONFLIK` = document
 | Key | Site value | Upwork value | Upwork wording |
 |---|---|---|---|
 | Forging machines (PRJ-02) | 13 | 13 | "13 forging machines" |
-| Parameters per forging machine (PRJ-02) | more than 33 | KONFLIK: Upwork "33 parameters each", owner decision 2026-12-15 "more than 33" | "33 parameters each" |
+| Parameters per forging machine (PRJ-02) | 33 | 33 | "33 parameters each" (also CV v1.0.0) |
 | External sensors (PRJ-02) | 13 | — | |
 | Heat treatment machines (PRJ-05) | 9 | — | |
 | Parameters per heat treatment machine (PRJ-05) | 28 | — | |
-| Machines on one dashboard | 13 forging + 9 heat treatment | KONFLIK: Upwork "22+ machines (33 parameters each)", heat treatment has 28 each | "22+ machines (33 parameters each)" |
+| Machines on one dashboard | 13 forging + 9 heat treatment | KONFLIK: Upwork "22+ machines (33 parameters each)", heat treatment has 28 each (CV: "22 production machines", 13 × 33 + 9 × 28) | "22+ machines (33 parameters each)" |
 | Energy measurement points (PRJ-04) | 130 | 130 | "130-point plant-wide energy monitoring" |
 | Wireless access points (PRJ-07) | 25 | 25 | "25-AP industrial wireless network" |
 | Manual meter reading saved (PRJ-04) | about 2 hours per day | about 2 hours per day | "~2 hrs/day" |
