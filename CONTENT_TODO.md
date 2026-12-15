@@ -1,118 +1,130 @@
-# CONTENT_TODO: pertanyaan konfirmasi konten
+# CONTENT_TODO: pertanyaan konfirmasi dan pekerjaan pemilik
 
 Tidak ikut deploy (`*.md` dikecualikan, `/CONTENT_TODO.md` dialihkan ke `/404`).
-Setiap item berisi lokasi, teks asli, masalahnya, pertanyaan tertutup, dan versi aman yang
-sekarang tayang. Jawab pertanyaannya, lalu sumber (`src/data/*.json`) diperbarui.
+Status: **SELESAI**, **MENUNGGU SAYA** (menunggu pemilik), **DITUNDA**. Tanggal = perubahan status terakhir.
+Setiap item berisi lokasi, masalah, pertanyaan tertutup, dan versi aman yang sekarang tayang.
 
-## Umum
+## Menunggu pemilik: aset dan data
 
-1. **Ignition SCADA**
-   - Lokasi: `src/data/profile.json` → `primaryStack`; `src/data/skills.json` → kelompok "SCADA & visualisation".
-   - Teks asli: tidak ada di repo; hanya positioning Upwork yang menyebut Ignition.
-   - Masalah: tidak ada proyek di repo yang membuktikan pemakaian Ignition; dashboard MAC tidak tercatat sebagai Ignition.
-   - Pertanyaan: Apakah dashboard MAC (PRJ-01/02/03/05) dibangun dengan Ignition? **Ya / Tidak**. Jika tidak: tetap tampilkan Ignition di stack? **Ya / Tidak**
-   - Tayang sekarang: Ignition hanya di stack/skills, tidak disebut di proyek mana pun.
-2. **Prinsip read-only / non-intrusive**
-   - Lokasi: `profile.about`, studi kasus.
-   - Masalah: tidak ada sumber bahwa koneksi mesin selalu hanya membaca (PRJ-03 bahkan mengonfigurasi S7-1200 sebagai OPC UA server).
-   - Pertanyaan: Apakah "akses baca tanpa mengubah program mesin produksi" adalah prinsip proyek Anda? **Ya / Tidak / hanya di proyek: …**
-   - Tayang sekarang: tidak ada janji read-only.
-3. **Nama perusahaan vs. anonimitas Upwork**
-   - Lokasi: `projects.json` → `company` (PRJ-01…08 "PT Musashi Auto Parts Indonesia"), judul PRJ-01 "MAC – Musashi Active Connection".
-   - Masalah: Upwork menyebut proyek yang sama secara anonim ("a multinational auto-parts plant"). Di situs, nama pemberi kerja sudah publik, jadi dibiarkan; teks baru (About, studi kasus) tidak menyebut namanya.
-   - Pertanyaan: Anonimkan halaman proyek (field perusahaan → "Pabrik komponen otomotif multinasional", MAC tanpa kepanjangan)? **Ya / Tidak**
-   - Tayang sekarang: nama perusahaan hanya di baris "Perusahaan" dan judul PRJ-01.
-4. **"PT" vs "PT."**
-   - Lokasi: `projects.json` (`PT Musashi…`) vs `experience.json` (`PT. Musashi…`).
-   - Pertanyaan: Seragamkan ke **"PT"** atau **"PT."**?
-   - Tayang sekarang: tidak diubah (dua ejaan).
-5. **Kata "Present" di periode**
-   - Lokasi: `period` di `experience.json`/`projects.json`; DE tampil "heute".
-   - Pertanyaan: DE lebih baik **"heute"** atau **"bis heute"**?
-   - Tayang sekarang: "heute".
+1. **URL video perkenalan YouTube** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `src/data/profile.json` → `introVideo.url` (sekarang `YOUTUBE_URL_PLACEHOLDER`).
+   - Langkah: isi URL watch/`youtu.be`/embed, lalu `npm run build && npm run verify`. Link "Auf YouTube ansehen" muncul di bagian About (teks: `ui.json` → `about.video`).
+   - Tayang sekarang: tidak ada blok video (placeholder tidak dirender; verify mengeceknya).
+2. **PDF CV final (DE/EN/ID)** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `assets/documents/Iqbal-Fauzan_CV_DE.pdf`, `…_EN.pdf`, `…_ID.pdf`; flag `cvPdfPlaceholder` di `scripts/site.config.mjs`.
+   - Langkah: ganti ketiga file dengan nama yang sama, set `cvPdfPlaceholder: false`, jalankan `npm run build && npm run verify` (verify menolak file yang hilang dan memeriksa pola tanggal lahir di PDF), lalu klik "Lebenslauf herunterladen" di DE/EN/ID. Setelah itu jangan jalankan `npm run pdf` (dilindungi, kecuali `-- --overwrite`).
+   - Tayang sekarang: PDF placeholder hasil cetak `cv.html` (verify: peringatan, bukan error).
+3. **Teks di dalam gambar proyek** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `assets/images/pictpro/PRJ-*.webp` (infografis dengan teks tertanam; tidak diperiksa oleh agen sesuai arahan).
+   - Langkah: setelah teks situs final, periksa apakah gambar memuat Node-RED, nama perusahaan, angka atau istilah yang berbeda dari situs; ganti original di `src/images/originals/assets/images/pictpro/PRJ-xx.png`, lalu `npm run images && npm run build`.
+4. **Gambar proyek yang belum ada** · MENUNGGU SAYA · 2026-12-15 (menunggu teks final)
+   - PRJ-05 Heat treatment (studi kasus): diagram alur Mitsubishi PLC/recorder → USR gateway → KV-8000 → Moxa WLAN → Data Gateway → MSSQL → MAC/Power BI.
+   - PRJ-07 Wireless: denah/topologi access point (tanpa detail jaringan internal).
+   - PRJ-08 AGV: foto AGV atau diagram kontrol (KV-8000, LiDAR, IV-3, Line Call).
+   - PRJ-10 Lemari arsip: foto mekanisme atau antarmuka web.
+   - PRJ-12 Drainase kompresor: foto panel NodeMCU/solenoid valve.
+   - PRJ-13 Spot welding: foto sensor/alarm.
+   - Tayang sekarang: tanpa gambar (figure tidak dirender; verify lolos).
+5. **Acuan Upwork** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `docs/upwork-reference.md` → Title, Overview, video/PDF katalog A/B/C, nama tersembunyi, kolom "Upwork value" di Official numbers.
+   - Langkah: isi dari profil Upwork, jalankan `npm run check:upwork-terms`. Bila angka situs ≠ Upwork, checker gagal; catat konfliknya di sini, jangan memilih sendiri.
 
-## PRJ-01 MAC
+## Menunggu pemilik: konfirmasi konten
 
-1. **"Platform acuan standar untuk evaluasi produksi mingguan"**
-   - Lokasi: studi kasus → Hasil; `experience.json` (musashi-iot, poin 1). Sumber: teks lama experience.
-   - Pertanyaan: Masih benar dan boleh tampil publik? **Ya / Tidak**
-   - Tayang sekarang: tampil.
-2. **Sub-project MAC**
-   - Masalah: sumber menyebut forging, heat treatment, energi, material handling; tidak jelas apakah PRJ-06 (AMR), PRJ-07 (wireless), PRJ-08 (AGV) termasuk MAC.
-   - Pertanyaan: PRJ-06 termasuk MAC? **Ya / Tidak**. PRJ-07? **Ya / Tidak**. PRJ-08? **Ya / Tidak**
+### Umum
+
+1. **Prinsip read-only / non-intrusive** · MENUNGGU SAYA · 2026-12-15
+   - Masalah: tidak ada sumber bahwa koneksi mesin selalu hanya membaca (PRJ-03 mengonfigurasi S7-1200 sebagai OPC UA server).
+   - Pertanyaan: "akses baca tanpa mengubah program mesin produksi" adalah prinsip proyek Anda? **Ya / Tidak / hanya di proyek: …**
+   - Tayang sekarang: tidak ada janji read-only (rasional PRJ-05 hanya menyebut pemisahan polling).
+2. **Anonimkan nama perusahaan di halaman proyek** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `projects.json` → `company` (PRJ-01…08 "PT. Musashi Auto Parts Indonesia"), judul PRJ-01 "MAC – Musashi Active Connection".
+   - Pertanyaan: ganti dengan "Pabrik komponen otomotif multinasional" dan MAC tanpa kepanjangan? **Ya / Tidak**
+   - Tayang sekarang: nama perusahaan di baris "Unternehmen" dan judul PRJ-01; teks About/studi kasus anonim.
+3. **DE "heute" vs "bis heute"** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: **"heute"** atau **"bis heute"**? Tayang sekarang: "heute".
+
+### PRJ-01 MAC
+
+1. **Sub-project MAC** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: PRJ-06 (AMR) termasuk MAC? **Ya / Tidak**. PRJ-07 (wireless)? **Ya / Tidak**. PRJ-08 (AGV)? **Ya / Tidak**
    - Tayang sekarang: "antara lain forging, heat treatment, energi".
 
-## PRJ-02 Press forging
+### PRJ-02 Press forging
 
-1. **33 parameter**
-   - Lokasi: ringkasan, studi kasus, `experience.json`.
-   - Teks asli: ringkasan "33 parameters per machine", daftar tugas "up to 33".
-   - Masalah: bertentangan ("tepat 33" vs "hingga 33").
-   - Pertanyaan: Semua 13 mesin punya 33 parameter (**a**) atau hingga 33 tergantung mesin (**b**)?
-   - Tayang sekarang: "hingga 33" (benar untuk a maupun b).
-2. **Alasan set parameter seragam**
-   - Masalah: alasan "supaya sebanding di dashboard" diturunkan dari "standardized data acquisition", tidak tertulis eksplisit.
-   - Pertanyaan: Alasan ini benar? **Ya / Tidak**
-   - Tayang sekarang: alasan tersebut tampil di "Keputusan teknis".
+1. **33 parameter** · MENUNGGU SAYA · 2026-12-15
+   - Masalah: sumber lama "33 per machine" vs "up to 33"; angka Upwork belum ada di `docs/upwork-reference.md`.
+   - Pertanyaan: semua 13 mesin tepat 33 parameter (**a**) atau hingga 33 (**b**)? Angka di Upwork: **…**
+   - Tayang sekarang: "hingga 33".
+2. **Alasan set parameter seragam** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: alasan "supaya sebanding di dashboard" benar? **Ya / Tidak**
+3. **Data Gateway di PRJ-02** · MENUNGGU SAYA · 2026-12-15
+   - Masalah: sumber hanya menyebut "MAC data pipeline"; tidak tercatat apakah data forging lewat Data Gateway.
+   - Pertanyaan: data forging melewati Data Gateway → MSSQL? **Ya / Tidak**
+   - Tayang sekarang: "data pipeline MAC" tanpa menyebut Data Gateway.
 
-## PRJ-03 Hatebur OPC UA
+### PRJ-03 Hatebur OPC UA
 
-1. **Kondisi awal**
-   - Masalah: "belum punya interface terstandar" dan "komunikasi mengalami gangguan" disimpulkan dari "standardizing…" dan "troubleshot communication issues".
-   - Pertanyaan: Keduanya menggambarkan kondisi sebelum proyek dengan benar? **Ya / Tidak**
-   - Tayang sekarang: tampil sebagai "Masalah".
+1. **Kondisi awal** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: "belum ada interface terstandar" dan "ada gangguan komunikasi" benar? **Ya / Tidak**
 
-## PRJ-04 Monitoring energi
+### PRJ-04 Monitoring energi
 
-1. **Deteksi anomali**
-   - Teks asli: "anomaly detection" (daftar tugas, semua bahasa).
-   - Masalah: aturan Upwork: tanpa klaim mirip AI; alert hanya "rule-based".
-   - Pertanyaan: Apakah itu batas threshold rule-based di dashboard? **Ya / Tidak**. Jika ya, tambahkan "batas threshold rule-based untuk konsumsi tidak wajar"? **Ya / Tidak**
-   - Tayang sekarang: dihapus.
-2. **~2 jam pencatatan meter manual per hari**
-   - Sumber: `experience.json` lama (disebut bersama proyek wireless).
-   - Pertanyaan: Penghematan ini hanya dari monitoring energi? **Ya / Tidak**. Diukur (**a**) atau perkiraan (**b**)?
-   - Tayang sekarang: "sekitar 2 jam per hari" di hasil PRJ-04 dan experience.
-3. **RS-485**
-   - Masalah: disimpulkan dari "Modbus RTU" (bus serial), tidak tertulis di sumber.
-   - Pertanyaan: Meter Modbus RTU memakai RS-485? **Ya / Tidak**. Konversi ke TCP lewat perangkat apa? **…**
-   - Tayang sekarang: "Modbus RTU (serial, RS-485)" di alur data.
-4. **Kondisi awal "dicatat manual"**
-   - Masalah: disimpulkan dari "eliminating ~2 hours/day of manual meter-reading".
-   - Pertanyaan: Benar bahwa sebelumnya meter dicatat manual? **Ya / Tidak**
+1. **Rule-based threshold** · MENUNGGU SAYA · 2026-12-15
+   - Teks asli "anomaly detection" sudah dihapus (terlarang).
+   - Pertanyaan: dashboard memakai batas threshold rule-based untuk konsumsi tidak wajar? **Ya / Tidak**. Jika ya, tambahkan kalimatnya? **Ya / Tidak**
+2. **~2 jam pencatatan meter per hari** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: hanya dari monitoring energi? **Ya / Tidak**. Diukur (**a**) atau perkiraan (**b**)? Angka di Upwork: **…**
+   - Tayang sekarang: "sekitar 2 jam per hari".
+3. **RS-485** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: meter Modbus RTU memakai RS-485? **Ya / Tidak**. Konversi ke TCP lewat perangkat apa? **…**
+   - Tayang sekarang: "Modbus RTU (serial, RS-485)".
+4. **Data Gateway di PRJ-04** · MENUNGGU SAYA · 2026-12-15
+   - Masalah: sumber menyebut "Power BI data pipeline", bukan Data Gateway.
+   - Pertanyaan: data meter melewati Data Gateway? **Ya / Tidak**
+   - Tayang sekarang: tanpa Data Gateway.
+5. **Kondisi awal "dicatat manual"** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: benar? **Ya / Tidak**
 
-## PRJ-05 Heat treatment
+### PRJ-05 Heat treatment
 
-1. **Alasan Keyence KV-8000 sebagai polling station terpusat**
-   - Masalah: sumber hanya menyebut fungsinya, bukan alasannya.
-   - Pertanyaan: Alasannya (**a**) membaca berbagai model Mitsubishi dan recorder secara seragam, (**b**) membatasi beban/akses langsung ke jaringan pabrik, (**c**) lain: …
-   - Tayang sekarang: hanya fungsi, tanpa alasan.
-2. **Alasan gateway USR di mesin**
-   - Pertanyaan: Alasannya (**a**) koneksi wireless mesin, (**b**) konversi protokol, (**c**) lain: …
-   - Tayang sekarang: hanya fungsi.
+1. **Tinjau rasional desain KV-8000 dan USR** · MENUNGGU SAYA · 2026-12-15
+   - Lokasi: `projects.json` → PRJ-05 → `caseStudy.decisions` poin 3 dan 4 (DE/EN/ID), bertanda "Designbegründung / design rationale / alasan desain".
+   - Isi: KV-8000 memisahkan polling dari logika kontrol (PLC proses tanpa tugas komunikasi tambahan atau perubahan program; semua nilai terkumpul di satu titik). USR = satu modul per titik koneksi yang bisa didiagnosis dan diganti tersendiri. Bukan hasil ukur.
+   - Pertanyaan: rasional KV-8000 benar? **Ya / Tidak / koreksi: …**. Rasional USR benar? **Ya / Tidak / koreksi: …**. Ada konversi protokol serial di USR? **Ya / Tidak**
 
-## PRJ-06 AMR dan PRJ-08 AGV
+### PRJ-06 AMR dan PRJ-08 AGV
 
-1. **Kondisi awal**
-   - Masalah: "sampel QC dibawa staf" dan "dispatch diatur manual oleh PPC" disimpulkan dari pengurangan beban kerja.
-   - Pertanyaan: PRJ-06 benar? **Ya / Tidak**. PRJ-08 benar? **Ya / Tidak**
-2. **~10% (QC) dan ~20% (PPC)**
-   - Sumber: `experience.json` lama.
-   - Pertanyaan: Angka diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
-   - Tayang sekarang: "sekitar 10%" / "sekitar 20%".
+1. **Kondisi awal** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: PRJ-06 "sampel QC dibawa staf" benar? **Ya / Tidak**. PRJ-08 "dispatch diatur manual oleh PPC" benar? **Ya / Tidak**
+2. **~10% (QC) dan ~20% (PPC)** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
 
-## PRJ-12 Drainase kompresor
+### PRJ-12 Drainase kompresor
 
-1. **~1 jam kerja manual per hari**
-   - Sumber: `experience.json` lama.
-   - Pertanyaan: Diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
+1. **~1 jam kerja manual per hari** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
 
-## Experience
+### Experience
 
-1. **Klaim yang dilunakkan** (tanpa angka di sumber)
-   - Samudra: "reducing entry-point queuing", "reducing document retrieval time" → dihapus; Continental: "reducing manufacturing errors and waste" → "menjaga pemakaian material efisien untuk menghindari…"; Mekar: "reducing risk of … unplanned downtime" → dihapus; "predictive/preventive maintenance" → "preventive maintenance".
-   - Pertanyaan: Ada angka terukur untuk salah satunya? **Ya (sebutkan) / Tidak**
-2. **IULB: "ensuring high availability and secure data flow"**
-   - Masalah: klaim tanpa bukti.
-   - Pertanyaan: Kembalikan? **Ya / Tidak**
-   - Tayang sekarang: dihapus.
+1. **Klaim yang dilunakkan** · MENUNGGU SAYA · 2026-12-15
+   - Dihapus/dilunakkan: "reducing entry-point queuing", "reducing document retrieval time", "reducing manufacturing errors and waste", "reducing risk of … unplanned downtime", "predictive/preventive maintenance" → "preventive maintenance".
+   - Pertanyaan: ada angka terukur untuk salah satunya? **Ya (sebutkan) / Tidak**
+2. **IULB "high availability and secure data flow"** · MENUNGGU SAYA · 2026-12-15
+   - Pertanyaan: kembalikan? **Ya / Tidak**. Tayang sekarang: dihapus.
+
+## Ditunda
+
+1. **Katalog layanan A/B/C di situs** · DITUNDA · 2026-12-15
+   - Situs belum punya bagian layanan; video sample dan PDF katalog belum ada di repo. Nama katalog sudah dicatat di `docs/upwork-reference.md`.
+2. **Embed video (bukan link)** · DITUNDA · 2026-12-15
+   - Embed `youtube-nocookie.com` butuh `frame-src` di CSP (`_headers`) dan paragraf baru di Datenschutzerklärung (teks sekarang tidak menyebut layanan embed pihak ketiga). Sekarang dipakai link biasa ke YouTube tanpa request pihak ketiga; bagian 6 "Externe Links" di Datenschutzerklärung sudah mencakup link seperti ini.
+
+## Selesai
+
+1. **Ignition SCADA** · SELESAI · 2026-12-15. Keputusan: tidak dipakai di MAC. Dihapus dari `profile.json` → `primaryStack` dan `skills.json` (kelompok SCADA & visualisation); tidak ada sumber lain.
+2. **Ejaan "PT."** · SELESAI · 2026-12-15. `projects.json` → `company`: "PT " → "PT. " (13 entri); experience dan education sudah "PT.".
+3. **PRJ-01 "platform acuan evaluasi produksi mingguan"** · SELESAI · 2026-12-15. Dikonfirmasi YA; istilah identik di ringkasan, studi kasus, dan experience (DE "Standard-Referenzplattform …", EN "standard reference platform …", ID "platform acuan standar … evaluasi produksi mingguan").
+4. **PRJ-05 alasan KV-8000 / USR** · SELESAI (ditulis) · 2026-12-15. Ditambahkan sebagai rasional desain; tinjauan pemilik tetap di atas.
+5. **Anomaly detection, Node-RED, predictive maintenance** · SELESAI · 2026-12-15. Tidak ada lagi di konten; dijaga oleh `npm run check:upwork-terms` (juga di CI).
+6. **Gambar proyek yang hilang tidak merusak build** · SELESAI · 2026-12-15. Tanpa gambar, figure tidak dirender; verify lolos.
