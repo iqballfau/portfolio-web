@@ -1,77 +1,118 @@
-# CONTENT_TODO — open questions about site content
+# CONTENT_TODO: pertanyaan konfirmasi konten
 
-Not deployed (`*.md` is excluded, `/CONTENT_TODO.md` redirects to `/404`).
-Each item: location, original text, problem, closed question, and the safe version now
-live on the site. Answer the question; the agent or you then update the source file.
+Tidak ikut deploy (`*.md` dikecualikan, `/CONTENT_TODO.md` dialihkan ke `/404`).
+Setiap item berisi lokasi, teks asli, masalahnya, pertanyaan tertutup, dan versi aman yang
+sekarang tayang. Jawab pertanyaannya, lalu sumber (`src/data/*.json`) diperbarui.
 
-## Allgemein / General
+## Umum
 
 1. **Ignition SCADA**
-   - Ort: `src/data/profile.json` → `primaryStack`; `src/data/skills.json` (Gruppe SCADA & Visualisierung).
-   - Original: Ignition kam im Repo nirgends vor; nur das Upwork-Profil nennt es.
-   - Problem: Kein Projekt im Repo belegt Ignition. Die MAC-Dashboards sind nicht als Ignition dokumentiert.
-   - Frage: Wurden MAC-Dashboards (PRJ-01/02/03/05) mit Ignition gebaut? **Ja / Nein**. Falls nein: Ignition im Stack lassen? **Ja / Nein**.
-   - Live jetzt: Ignition SCADA nur im Stack/Skills, in keinem Projekt genannt.
-2. **Lesender Zugriff (read-only / non-intrusive)**
-   - Ort: `profile.about`, Fallstudien.
-   - Problem: Keine Quelle sagt, dass die Maschinenanbindung grundsätzlich nur lesend erfolgt (PRJ-03 konfiguriert sogar eine S7-1200 als OPC-UA-Server).
-   - Frage: Ist "lesender Zugriff ohne Eingriff in die Maschinenprogramme" ein Grundsatz Ihrer Projekte? **Ja / Nein / nur bei: …**
-   - Live jetzt: kein Read-only-Versprechen.
-3. **Firmenname in Projekten vs. Upwork-Anonymität**
-   - Ort: `projects.json` → `company` (PRJ-01…08 "PT Musashi Auto Parts Indonesia"), Titel PRJ-01 "MAC – Musashi Active Connection".
-   - Problem: Upwork beschreibt dieselben Projekte anonym ("a multinational auto-parts plant"). Auf der Website war der Arbeitgeber bereits öffentlich und blieb deshalb stehen; neue Fließtexte nennen ihn nicht.
-   - Frage: Projektseiten anonymisieren (Firmenfeld → "Multinationales Automobilzulieferwerk", MAC ohne Langform)? **Ja / Nein**
-   - Live jetzt: Firmenname nur im Feld "Unternehmen" und im Titel von PRJ-01; Beranda/Fallstudien-Text anonym.
-4. **"PT" vs. "PT."**
-   - Ort: `projects.json` (`PT Musashi…`) vs. `experience.json` (`PT. Musashi…`).
-   - Frage: Einheitlich **"PT"** oder **"PT."**?
-   - Live jetzt: unverändert (beide Schreibweisen).
+   - Lokasi: `src/data/profile.json` → `primaryStack`; `src/data/skills.json` → kelompok "SCADA & visualisation".
+   - Teks asli: tidak ada di repo; hanya positioning Upwork yang menyebut Ignition.
+   - Masalah: tidak ada proyek di repo yang membuktikan pemakaian Ignition; dashboard MAC tidak tercatat sebagai Ignition.
+   - Pertanyaan: Apakah dashboard MAC (PRJ-01/02/03/05) dibangun dengan Ignition? **Ya / Tidak**. Jika tidak: tetap tampilkan Ignition di stack? **Ya / Tidak**
+   - Tayang sekarang: Ignition hanya di stack/skills, tidak disebut di proyek mana pun.
+2. **Prinsip read-only / non-intrusive**
+   - Lokasi: `profile.about`, studi kasus.
+   - Masalah: tidak ada sumber bahwa koneksi mesin selalu hanya membaca (PRJ-03 bahkan mengonfigurasi S7-1200 sebagai OPC UA server).
+   - Pertanyaan: Apakah "akses baca tanpa mengubah program mesin produksi" adalah prinsip proyek Anda? **Ya / Tidak / hanya di proyek: …**
+   - Tayang sekarang: tidak ada janji read-only.
+3. **Nama perusahaan vs. anonimitas Upwork**
+   - Lokasi: `projects.json` → `company` (PRJ-01…08 "PT Musashi Auto Parts Indonesia"), judul PRJ-01 "MAC – Musashi Active Connection".
+   - Masalah: Upwork menyebut proyek yang sama secara anonim ("a multinational auto-parts plant"). Di situs, nama pemberi kerja sudah publik, jadi dibiarkan; teks baru (About, studi kasus) tidak menyebut namanya.
+   - Pertanyaan: Anonimkan halaman proyek (field perusahaan → "Pabrik komponen otomotif multinasional", MAC tanpa kepanjangan)? **Ya / Tidak**
+   - Tayang sekarang: nama perusahaan hanya di baris "Perusahaan" dan judul PRJ-01.
+4. **"PT" vs "PT."**
+   - Lokasi: `projects.json` (`PT Musashi…`) vs `experience.json` (`PT. Musashi…`).
+   - Pertanyaan: Seragamkan ke **"PT"** atau **"PT."**?
+   - Tayang sekarang: tidak diubah (dua ejaan).
+5. **Kata "Present" di periode**
+   - Lokasi: `period` di `experience.json`/`projects.json`; DE tampil "heute".
+   - Pertanyaan: DE lebih baik **"heute"** atau **"bis heute"**?
+   - Tayang sekarang: "heute".
 
 ## PRJ-01 MAC
 
-1. **"Standard-Referenzplattform für die wöchentliche Produktionsauswertung"**
-   - Ort: Fallstudie → Ergebnis; Quelle `experience.json` (musashi-iot, Punkt 1).
-   - Frage: Ist das weiterhin zutreffend und darf es öffentlich stehen? **Ja / Nein**
-   - Live jetzt: Aussage steht (aus der Quelle übernommen).
-2. **Welche Teilprojekte gehören zu MAC?**
-   - Problem: Quelle nennt Schmiede, Wärmebehandlung, Energie, Materialfluss; ob das WLAN-Projekt (PRJ-07) und AGV/AMR (PRJ-06/08) als MAC-Teilprojekte zählen, ist nicht dokumentiert.
-   - Frage: Gehören PRJ-06, PRJ-07, PRJ-08 zu MAC? **Ja / Nein** je Projekt.
-   - Live jetzt: "u. a. Schmiede, Wärmebehandlung, Energie".
+1. **"Platform acuan standar untuk evaluasi produksi mingguan"**
+   - Lokasi: studi kasus → Hasil; `experience.json` (musashi-iot, poin 1). Sumber: teks lama experience.
+   - Pertanyaan: Masih benar dan boleh tampil publik? **Ya / Tidak**
+   - Tayang sekarang: tampil.
+2. **Sub-project MAC**
+   - Masalah: sumber menyebut forging, heat treatment, energi, material handling; tidak jelas apakah PRJ-06 (AMR), PRJ-07 (wireless), PRJ-08 (AGV) termasuk MAC.
+   - Pertanyaan: PRJ-06 termasuk MAC? **Ya / Tidak**. PRJ-07? **Ya / Tidak**. PRJ-08? **Ya / Tidak**
+   - Tayang sekarang: "antara lain forging, heat treatment, energi".
 
-## PRJ-02 Schmiedepressen
+## PRJ-02 Press forging
 
-1. **33 Parameter**
-   - Ort: Kurzbeschreibung, Fallstudie; `experience.json`.
-   - Original: Zusammenfassung "33 parameters per machine", Aufgabenliste "up to 33".
-   - Problem: Widerspruch "genau 33" vs. "bis zu 33".
-   - Frage: Haben **alle** 13 Maschinen 33 Parameter (**a**) oder je nach Maschine bis zu 33 (**b**)?
-   - Live jetzt: "bis zu 33" (stimmt in beiden Fällen).
-2. **Begründung Standard-Parametersatz**
-   - Problem: Ziel "vergleichbar in den Dashboards" ist aus "standardized data acquisition" abgeleitet, nicht wörtlich belegt.
-   - Frage: Trifft diese Begründung zu? **Ja / Nein**
+1. **33 parameter**
+   - Lokasi: ringkasan, studi kasus, `experience.json`.
+   - Teks asli: ringkasan "33 parameters per machine", daftar tugas "up to 33".
+   - Masalah: bertentangan ("tepat 33" vs "hingga 33").
+   - Pertanyaan: Semua 13 mesin punya 33 parameter (**a**) atau hingga 33 tergantung mesin (**b**)?
+   - Tayang sekarang: "hingga 33" (benar untuk a maupun b).
+2. **Alasan set parameter seragam**
+   - Masalah: alasan "supaya sebanding di dashboard" diturunkan dari "standardized data acquisition", tidak tertulis eksplisit.
+   - Pertanyaan: Alasan ini benar? **Ya / Tidak**
+   - Tayang sekarang: alasan tersebut tampil di "Keputusan teknis".
 
-## PRJ-04 Energieüberwachung
+## PRJ-03 Hatebur OPC UA
 
-1. **Anomalieerkennung**
-   - Original: "anomaly detection" (Aufgabenliste, alle Sprachen).
-   - Problem: Upwork-Regel: keine KI-ähnlichen Aussagen, Alarme nur "rule-based".
-   - Frage: War das eine regelbasierte Grenzwertprüfung im Dashboard? **Ja / Nein**. Falls ja, darf "regelbasierte Grenzwerte für auffälligen Verbrauch" ergänzt werden? **Ja / Nein**
-   - Live jetzt: entfernt.
-2. **~2 Stunden manuelles Ablesen pro Tag**
-   - Quelle: `experience.json` (gemeinsam mit dem WLAN-Projekt genannt).
-   - Frage: Gilt die Einsparung allein für die Energieüberwachung? **Ja / Nein**. Gemessen (**a**) oder geschätzt (**b**)?
-   - Live jetzt: "rund 2 Stunden pro Tag" im Ergebnis von PRJ-04.
+1. **Kondisi awal**
+   - Masalah: "belum punya interface terstandar" dan "komunikasi mengalami gangguan" disimpulkan dari "standardizing…" dan "troubleshot communication issues".
+   - Pertanyaan: Keduanya menggambarkan kondisi sebelum proyek dengan benar? **Ya / Tidak**
+   - Tayang sekarang: tampil sebagai "Masalah".
+
+## PRJ-04 Monitoring energi
+
+1. **Deteksi anomali**
+   - Teks asli: "anomaly detection" (daftar tugas, semua bahasa).
+   - Masalah: aturan Upwork: tanpa klaim mirip AI; alert hanya "rule-based".
+   - Pertanyaan: Apakah itu batas threshold rule-based di dashboard? **Ya / Tidak**. Jika ya, tambahkan "batas threshold rule-based untuk konsumsi tidak wajar"? **Ya / Tidak**
+   - Tayang sekarang: dihapus.
+2. **~2 jam pencatatan meter manual per hari**
+   - Sumber: `experience.json` lama (disebut bersama proyek wireless).
+   - Pertanyaan: Penghematan ini hanya dari monitoring energi? **Ya / Tidak**. Diukur (**a**) atau perkiraan (**b**)?
+   - Tayang sekarang: "sekitar 2 jam per hari" di hasil PRJ-04 dan experience.
 3. **RS-485**
-   - Problem: Aus "Modbus RTU" abgeleitet (serieller Bus), nicht wörtlich in der Quelle.
-   - Frage: Laufen die Modbus-RTU-Zähler über RS-485? **Ja / Nein**. Über welchen Umsetzer auf TCP (Gerätename)? **…**
-   - Live jetzt: "Modbus RTU (seriell, RS-485)" im Datenfluss.
+   - Masalah: disimpulkan dari "Modbus RTU" (bus serial), tidak tertulis di sumber.
+   - Pertanyaan: Meter Modbus RTU memakai RS-485? **Ya / Tidak**. Konversi ke TCP lewat perangkat apa? **…**
+   - Tayang sekarang: "Modbus RTU (serial, RS-485)" di alur data.
+4. **Kondisi awal "dicatat manual"**
+   - Masalah: disimpulkan dari "eliminating ~2 hours/day of manual meter-reading".
+   - Pertanyaan: Benar bahwa sebelumnya meter dicatat manual? **Ya / Tidak**
 
-## PRJ-05 Wärmebehandlung
+## PRJ-05 Heat treatment
 
-1. **Warum eine Keyence KV-8000 als zentrale Abfragestation?**
-   - Problem: Die Quelle nennt die Funktion, nicht den Grund.
-   - Frage: Grund (**a**) die Mitsubishi-Modelle bzw. Schreiber direkt einheitlich abfragen, (**b**) Netzlast/Entkopplung vom Werksnetz, (**c**) anderer: …
-   - Live jetzt: nur die Funktion, keine Begründung.
-2. **Warum USR-Gateways an den Maschinen?**
-   - Frage: Grund (**a**) WLAN-Anbindung der Maschinen, (**b**) Protokollumsetzung, (**c**) anderer: …
-   - Live jetzt: nur die Funktion.
+1. **Alasan Keyence KV-8000 sebagai polling station terpusat**
+   - Masalah: sumber hanya menyebut fungsinya, bukan alasannya.
+   - Pertanyaan: Alasannya (**a**) membaca berbagai model Mitsubishi dan recorder secara seragam, (**b**) membatasi beban/akses langsung ke jaringan pabrik, (**c**) lain: …
+   - Tayang sekarang: hanya fungsi, tanpa alasan.
+2. **Alasan gateway USR di mesin**
+   - Pertanyaan: Alasannya (**a**) koneksi wireless mesin, (**b**) konversi protokol, (**c**) lain: …
+   - Tayang sekarang: hanya fungsi.
+
+## PRJ-06 AMR dan PRJ-08 AGV
+
+1. **Kondisi awal**
+   - Masalah: "sampel QC dibawa staf" dan "dispatch diatur manual oleh PPC" disimpulkan dari pengurangan beban kerja.
+   - Pertanyaan: PRJ-06 benar? **Ya / Tidak**. PRJ-08 benar? **Ya / Tidak**
+2. **~10% (QC) dan ~20% (PPC)**
+   - Sumber: `experience.json` lama.
+   - Pertanyaan: Angka diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
+   - Tayang sekarang: "sekitar 10%" / "sekitar 20%".
+
+## PRJ-12 Drainase kompresor
+
+1. **~1 jam kerja manual per hari**
+   - Sumber: `experience.json` lama.
+   - Pertanyaan: Diukur (**a**) atau perkiraan (**b**)? Tetap ditampilkan? **Ya / Tidak**
+
+## Experience
+
+1. **Klaim yang dilunakkan** (tanpa angka di sumber)
+   - Samudra: "reducing entry-point queuing", "reducing document retrieval time" → dihapus; Continental: "reducing manufacturing errors and waste" → "menjaga pemakaian material efisien untuk menghindari…"; Mekar: "reducing risk of … unplanned downtime" → dihapus; "predictive/preventive maintenance" → "preventive maintenance".
+   - Pertanyaan: Ada angka terukur untuk salah satunya? **Ya (sebutkan) / Tidak**
+2. **IULB: "ensuring high availability and secure data flow"**
+   - Masalah: klaim tanpa bukti.
+   - Pertanyaan: Kembalikan? **Ya / Tidak**
+   - Tayang sekarang: dihapus.

@@ -21,8 +21,8 @@
       "Used as a training tool for understanding injection molding machine operation without requiring physical machine access."
     ],
     "de": [
-      "Abschlussprojekt: Entwarf und baute einen webbasierten Digital Twin (SolidWorks/Unity-3D-Kinematik, exportiert nach WebGL, ReactJS-Dashboard) für eine FANUC-ROBOSHOT-Spritzgussmaschine – Fallstudie: PT. Biggy Cemerlang – mit Live-Telemetrie-Streaming via REST API nach MongoDB.",
-      "Diente als Trainingswerkzeug zum Verständnis des Betriebs von Spritzgussmaschinen ohne physischen Maschinenzugang."
+      "Abschlussprojekt: Entwarf und baute einen webbasierten Digital Twin (SolidWorks/Unity-3D-Kinematik, exportiert nach WebGL, ReactJS-Dashboard) für eine FANUC-ROBOSHOT-Spritzgießmaschine – Fallstudie: PT. Biggy Cemerlang – mit Live-Telemetrie-Streaming via REST API nach MongoDB.",
+      "Diente als Trainingswerkzeug zum Verständnis des Betriebs von Spritzgießmaschinen ohne physischen Maschinenzugang."
     ],
     "id": [
       "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — Studi Kasus: PT. Biggy Cemerlang — streaming telemetri live via REST API ke MongoDB.",
