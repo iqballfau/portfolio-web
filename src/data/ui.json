@@ -14,9 +14,9 @@
       "language": "Language"
     },
     "hero": {
-      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
-      "tagline": "Shop-floor data from PLCs, meters and sensors, turned into live dashboards and reports.",
-      "status": "Open to new opportunities",
+      "eyebrow": "OT/IT INTEGRATION ENGINEER",
+      "tagline": "Machine connectivity, OPC UA, PLC and production data: I connect shop-floor machines to IT systems.",
+      "status": "Available from 09/2027 · open to relocation across Germany",
       "ctaProjects": "View case studies",
       "ctaCV": "Download CV",
       "greeting": "hi, i’m"
@@ -29,7 +29,8 @@
         "heading": "Introduction video",
         "cta": "Watch on YouTube",
         "note": "Opens youtube.com in a new tab."
-      }
+      },
+      "statusLabel": "Availability"
     },
     "skills": {
       "label": "REC.04 — SKILLS",
@@ -120,8 +121,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
-        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: connects PLCs, power meters and sensors via OPC UA and Modbus RTU/TCP to live dashboards and reports."
+        "title": "Iqbal Fauzan — OT/IT Integration Engineer",
+        "description": "Iqbal Fauzan, OT/IT integration engineer: connects shop-floor machines from several PLC brands to IT systems via OPC UA, Modbus and MQTT, for central monitoring, energy data and dashboards."
       },
       "projects": {
         "title": "Projects — Iqbal Fauzan",
@@ -132,7 +133,7 @@
       },
       "cv": {
         "title": "CV — Iqbal Fauzan",
-        "description": "Curriculum vitae of Iqbal Fauzan, IoT & Automation Engineer: experience, education, certifications, skills, and languages."
+        "description": "CV of Iqbal Fauzan, OT/IT integration engineer: experience, education, certifications, skills and languages."
       },
       "notFound": {
         "title": "Page not found — Iqbal Fauzan",
@@ -167,9 +168,9 @@
       "language": "Sprache"
     },
     "hero": {
-      "eyebrow": "INDUSTRIAL IOT & AUTOMATISIERUNG",
-      "tagline": "Daten aus SPS, Zählern und Sensoren der Feldebene – als Live-Dashboards und Berichte.",
-      "status": "Offen für neue Möglichkeiten",
+      "eyebrow": "OT/IT-INTEGRATIONSINGENIEUR",
+      "tagline": "Maschinenanbindung, OPC UA, SPS und Produktionsdaten: Ich verbinde Maschinen der Fertigung mit IT-Systemen.",
+      "status": "Verfügbar ab 09/2027 · umzugsbereit innerhalb Deutschlands",
       "ctaProjects": "Fallstudien ansehen",
       "ctaCV": "Lebenslauf herunterladen",
       "greeting": "hallo, ich bin"
@@ -182,7 +183,8 @@
         "heading": "Vorstellungsvideo",
         "cta": "Auf YouTube ansehen",
         "note": "Öffnet youtube.com in einem neuen Tab."
-      }
+      },
+      "statusLabel": "Verfügbarkeit"
     },
     "skills": {
       "label": "REC.04 — FÄHIGKEITEN",
@@ -273,8 +275,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — Industrial IoT & Automatisierung",
-        "description": "Iqbal Fauzan, Ingenieur für Industrial IoT und Automatisierung: bindet SPS, Energiezähler und Sensoren über OPC UA und Modbus RTU/TCP an Live-Dashboards und Berichte an."
+        "title": "Iqbal Fauzan — OT/IT-Integrationsingenieur",
+        "description": "Iqbal Fauzan, OT/IT-Integrationsingenieur: bindet Maschinen unterschiedlicher SPS-Hersteller über OPC UA, Modbus und MQTT an IT-Systeme an – für zentrales Monitoring, Energiedaten und Dashboards."
       },
       "projects": {
         "title": "Projekte — Iqbal Fauzan",
@@ -285,7 +287,7 @@
       },
       "cv": {
         "title": "Lebenslauf — Iqbal Fauzan",
-        "description": "Lebenslauf von Iqbal Fauzan, IoT- & Automatisierungsingenieur: Berufserfahrung, Ausbildung, Zertifizierungen, Fähigkeiten und Sprachen."
+        "description": "Lebenslauf von Iqbal Fauzan, OT/IT-Integrationsingenieur: Berufserfahrung, Ausbildung, Zertifikate, Kenntnisse und Sprachen."
       },
       "notFound": {
         "title": "Seite nicht gefunden — Iqbal Fauzan",
@@ -320,9 +322,9 @@
       "language": "Bahasa"
     },
     "hero": {
-      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
-      "tagline": "Data PLC, power meter, dan sensor dari lantai produksi, diolah menjadi dashboard live dan laporan.",
-      "status": "Terbuka untuk peluang baru",
+      "eyebrow": "OT/IT INTEGRATION ENGINEER",
+      "tagline": "Konektivitas mesin, OPC UA, PLC, dan data produksi: saya menghubungkan mesin di lantai produksi dengan sistem IT.",
+      "status": "Tersedia mulai 09/2027 · bersedia pindah ke seluruh Jerman",
       "ctaProjects": "Lihat studi kasus",
       "ctaCV": "Unduh CV",
       "greeting": "hai, saya"
@@ -335,7 +337,8 @@
         "heading": "Video perkenalan",
         "cta": "Tonton di YouTube",
         "note": "Membuka youtube.com di tab baru."
-      }
+      },
+      "statusLabel": "Ketersediaan"
     },
     "skills": {
       "label": "REC.04 — KEAHLIAN",
@@ -426,8 +429,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
-        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: menghubungkan PLC, power meter, dan sensor lewat OPC UA dan Modbus RTU/TCP ke dashboard live dan laporan."
+        "title": "Iqbal Fauzan — OT/IT Integration Engineer",
+        "description": "Iqbal Fauzan, OT/IT integration engineer: menghubungkan mesin dari beberapa merek PLC ke sistem IT melalui OPC UA, Modbus, dan MQTT untuk monitoring terpusat, data energi, dan dashboard."
       },
       "projects": {
         "title": "Project — Iqbal Fauzan",
@@ -438,7 +441,7 @@
       },
       "cv": {
         "title": "CV — Iqbal Fauzan",
-        "description": "Curriculum vitae Iqbal Fauzan, IoT & Automation Engineer: pengalaman, pendidikan, sertifikasi, keahlian, dan bahasa."
+        "description": "CV Iqbal Fauzan, OT/IT integration engineer: pengalaman, pendidikan, sertifikasi, keahlian, dan bahasa."
       },
       "notFound": {
         "title": "Halaman tidak ditemukan — Iqbal Fauzan",

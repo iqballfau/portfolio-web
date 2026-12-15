@@ -3,48 +3,48 @@
     "name": {
       "en": "Indonesian",
       "de": "Indonesisch",
-      "id": "Indonesian"
+      "id": "Bahasa Indonesia"
     },
     "level": {
       "en": "Native",
       "de": "Muttersprache",
-      "id": "Native"
+      "id": "Bahasa ibu"
     }
   },
   {
     "name": {
       "en": "English",
       "de": "Englisch",
-      "id": "English"
+      "id": "Bahasa Inggris"
     },
     "level": {
-      "en": "Intermediate (B1)",
-      "de": "Mittelstufe (B1)",
-      "id": "Intermediate (B1)"
+      "en": "B1",
+      "de": "B1",
+      "id": "B1"
     }
   },
   {
     "name": {
       "en": "German",
       "de": "Deutsch",
-      "id": "German"
+      "id": "Bahasa Jerman"
     },
     "level": {
-      "en": "A2 (Reading comprehension closer to B1)",
-      "de": "A2 (Leseverständnis nahe B1)",
-      "id": "A2 (Kemampuan membaca mendekati B1)"
+      "en": "A2",
+      "de": "A2",
+      "id": "A2"
     }
   },
   {
     "name": {
-      "en": "Hungarian (Magyar)",
-      "de": "Ungarisch (Magyar)",
-      "id": "Hungarian (Magyar)"
+      "en": "Hungarian",
+      "de": "Ungarisch",
+      "id": "Bahasa Hungaria"
     },
     "level": {
-      "en": "Elementary (A1)",
-      "de": "Anfänger (A1)",
-      "id": "Pemula (A1)"
+      "en": "A1",
+      "de": "A1",
+      "id": "A1"
     }
   }
 ]

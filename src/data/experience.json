@@ -3,73 +3,80 @@
     "id": "iot-lead-integrator",
     "period": "01/2025 — Present",
     "company": "PT. Musashi Auto Parts Indonesia",
-    "location": "Bekasi, Indonesia",
+    "location": {
+      "en": "Bekasi, Indonesia",
+      "de": "Bekasi, Indonesien",
+      "id": "Bekasi, Indonesia"
+    },
     "current": true,
     "role": {
-      "en": "IoT Engineer (Lead Integrator)",
-      "de": "IoT-Ingenieur (Lead Integrator)",
-      "id": "IoT Engineer (Lead Integrator)"
+      "en": "IoT Engineer",
+      "de": "IoT-Ingenieur",
+      "id": "IoT Engineer"
     },
     "stack": [
       "OPC UA",
-      "Data Gateway",
       "Modbus RTU/TCP",
+      "MQTT",
       "Siemens TIA Portal (S7-1200)",
-      "Moxa AWK Series",
-      "Keyence PLCs & Devices",
-      "Mitsubishi PLCs",
+      "Mitsubishi & Keyence PLCs",
+      "Moxa AWK",
       "Power BI",
       "MSSQL"
     ],
     "bullets": {
       "en": [
-        "Architect and lead the integration of MAC, the plant's central IIoT platform for machine, production, AGV/AMR and energy data; it is the plant's standard reference platform for weekly production evaluation.",
-        "Connected 13 forging machines (more than 33 parameters each) and 9 heat treatment machines (28 each) with heterogeneous PLCs via OPC UA, Modbus, gateways and external sensors, including a Siemens S7-1200 as OPC UA server.",
-        "Built a 130-point energy monitoring system (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) for cost-per-part analysis and CO2 reporting, replacing about 2 hours of manual meter reading per day.",
-        "Designed the plant-wide industrial wireless network (25 access points, Moxa Turbo Roaming) and the AGV control system (Keyence KV-8000, LiDAR, vision positioning); line-triggered dispatch cut daily PPC workload by about 20%, and the AMR roll-out for QC samples cut QC workload by about 10%."
+        "Implemented MAC, a central IIoT platform that unites production, machine, AGV/AMR and energy data in one real-time dashboard for weekly production evaluation (team of two).",
+        "Connected 13 forging machines (33 parameters each) and 9 heat treatment machines (28 each) from several PLC brands to central monitoring via OPC UA and Modbus TCP, including a Siemens S7-1200 as OPC UA server that provides real-time cycle time, piece count, fault status and OEE for the Hatebur forging machines.",
+        "Deployed a 130-point energy monitoring system (PM5500 and ME96SSHB meters) that replaced manual meter reading (2 h/day) and supplies the data for CO2 emissions reporting.",
+        "Deployed a plant-wide wireless network of 25 Moxa access points with Turbo Roaming and supported the rollout of an AMR for QC sample transport, cutting the time per QC round from 20 to 10 minutes.",
+        "Built an AGV control and navigation system (Keyence KV-8000 PLC, Hokuyo LiDAR, Keyence IV-3 vision) for line-triggered material dispatch, reducing the daily PPC workload from 8 to 6.4 hours."
       ],
       "de": [
-        "Konzipiere und leite die Integration von MAC, der zentralen IIoT-Plattform des Werks für Maschinen-, Produktions-, AGV/AMR- und Energiedaten; sie ist die Standard-Referenzplattform des Werks für die wöchentliche Produktionsauswertung.",
-        "Band 13 Schmiedemaschinen (mehr als 33 Parameter je Maschine) und 9 Wärmebehandlungsanlagen (je 28) mit heterogenen SPS über OPC UA, Modbus, Gateways und externe Sensoren an, darunter eine Siemens S7-1200 als OPC-UA-Server.",
-        "Baute eine Energieüberwachung mit 130 Messpunkten (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) für Kosten-pro-Teil-Analysen und CO2-Berichte auf; sie ersetzt rund 2 Stunden manuelles Zählerablesen pro Tag.",
-        "Plante das werksweite industrielle WLAN (25 Access Points, Moxa Turbo Roaming) und die AGV-Steuerung (Keyence KV-8000, LiDAR, kamerabasierte Positionierung); die linienausgelöste Anforderung senkte die tägliche PPC-Arbeitslast um etwa 20 %, die AMR-Einführung für QS-Proben die QS-Arbeitslast um etwa 10 %."
+        "Setzte MAC um: eine zentrale IIoT-Plattform, die Produktions-, Maschinen-, AGV/AMR- und Energiedaten in einem Echtzeit-Dashboard für die wöchentliche Produktionsauswertung bündelt (Zweierteam).",
+        "Band 13 Schmiedemaschinen (je 33 Parameter) und 9 Wärmebehandlungsanlagen (je 28) unterschiedlicher SPS-Hersteller über OPC UA und Modbus TCP an das zentrale Monitoring an – darunter eine Siemens S7-1200 als OPC-UA-Server, der Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereitstellt.",
+        "Baute ein Energiemonitoring mit 130 Messpunkten (Zähler PM5500 und ME96SSHB) auf; es ersetzt das manuelle Ablesen der Zähler (2 h/Tag) und liefert die Daten für die CO2-Emissionsberichterstattung.",
+        "Errichtete ein werksweites WLAN mit 25 Moxa-Access-Points und Turbo Roaming und unterstützte die Einführung eines AMR für den Transport von QS-Proben: Die Zeit pro QS-Runde sank von 20 auf 10 Minuten.",
+        "Entwickelte ein AGV-Steuerungs- und Navigationssystem (Keyence-KV-8000-SPS, Hokuyo-LiDAR, Keyence-IV-3-Vision) für die linienausgelöste Materialbereitstellung; der tägliche Aufwand in der Produktionsplanung (PPC) sank von 8 auf 6,4 Stunden."
       ],
       "id": [
-        "Merancang dan memimpin integrasi MAC, platform IIoT terpusat pabrik untuk data mesin, produksi, AGV/AMR, dan energi; MAC menjadi platform acuan standar pabrik untuk evaluasi produksi mingguan.",
-        "Menghubungkan 13 mesin forging (lebih dari 33 parameter per mesin) dan 9 mesin heat treatment (28 per mesin) dengan PLC yang beragam lewat OPC UA, Modbus, gateway, dan sensor eksternal, termasuk Siemens S7-1200 sebagai OPC UA server.",
-        "Membangun monitoring energi 130 titik ukur (PM5500/ME96SSHB, Modbus RTU/TCP, Power BI) untuk analisis biaya per part dan pelaporan CO2, menggantikan sekitar 2 jam pencatatan meter manual per hari.",
-        "Merancang jaringan industrial wireless plant-wide (25 access point, Moxa Turbo Roaming) dan sistem kontrol AGV (Keyence KV-8000, LiDAR, positioning berbasis vision); dispatch yang dipicu sinyal lini mengurangi beban kerja harian PPC sekitar 20%, dan penerapan AMR untuk sampel QC mengurangi beban kerja QC sekitar 10%."
+        "Mengimplementasikan MAC, platform IIoT terpusat yang menyatukan data produksi, mesin, AGV/AMR, dan energi dalam satu dashboard real-time untuk evaluasi produksi mingguan (tim dua orang).",
+        "Menghubungkan 13 mesin forging (masing-masing 33 parameter) dan 9 mesin heat treatment (masing-masing 28) dari beberapa merek PLC ke monitoring terpusat melalui OPC UA dan Modbus TCP, termasuk Siemens S7-1200 sebagai OPC UA server yang menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time.",
+        "Membangun sistem monitoring energi dengan 130 titik ukur (meter PM5500 dan ME96SSHB) yang menggantikan pencatatan meter manual (2 jam/hari) dan menyediakan data untuk pelaporan emisi CO2.",
+        "Membangun jaringan wireless di seluruh pabrik dengan 25 access point Moxa dan Turbo Roaming, serta mendukung penerapan AMR untuk transport sampel QC yang memangkas waktu per putaran QC dari 20 menjadi 10 menit.",
+        "Membangun sistem kontrol dan navigasi AGV (PLC Keyence KV-8000, LiDAR Hokuyo, vision Keyence IV-3) untuk pengiriman material yang dipicu sinyal lini, sehingga beban kerja harian PPC turun dari 8 menjadi 6,4 jam."
       ]
     }
   },
   {
     "id": "it-engineer",
     "period": "06/2024 — 12/2024",
-    "company": "Universitas Logistik dan Bisnis Internasional (ULBI)",
-    "location": "Bandung, Indonesia",
+    "company": {
+      "en": "International University of Logistics and Business (ULBI)",
+      "de": "International University of Logistics and Business (ULBI)",
+      "id": "Universitas Logistik dan Bisnis Internasional (ULBI)"
+    },
+    "location": {
+      "en": "Bandung, Indonesia",
+      "de": "Bandung, Indonesien",
+      "id": "Bandung, Indonesia"
+    },
     "current": false,
     "role": {
       "en": "Information Technology Engineer",
       "de": "IT-Ingenieur",
       "id": "Information Technology Engineer"
     },
-    "stack": [
-      "IT Infrastructure",
-      "LAN/WAN Configuration",
-      "Server Maintenance"
-    ],
+    "stack": [],
     "bullets": {
       "en": [
-        "Operated the institution's IT infrastructure (LAN/WAN, servers, databases) and provided technical support.",
-        "Contributed to digitising administrative workflows, connecting physical processes with IT systems."
+        "Operated the university's IT infrastructure (LAN/WAN, servers, databases) and provided technical support."
       ],
       "de": [
-        "Betreute die IT-Infrastruktur der Hochschule (LAN/WAN, Server, Datenbanken) und leistete technischen Support.",
-        "Wirkte an der Digitalisierung von Verwaltungsabläufen mit und verband physische Prozesse mit IT-Systemen."
+        "Betreute die IT-Infrastruktur der Hochschule (LAN/WAN, Server, Datenbanken) und leistete technischen Support."
       ],
       "id": [
-        "Mengelola infrastruktur IT institusi (LAN/WAN, server, database) dan memberikan dukungan teknis.",
-        "Ikut mendigitalkan alur kerja administrasi, menghubungkan proses fisik dengan sistem IT."
+        "Mengelola infrastruktur IT universitas (LAN/WAN, server, database) dan memberikan dukungan teknis."
       ]
     }
   },
@@ -77,7 +84,11 @@
     "id": "iot-automation-engineer",
     "period": "11/2023 — 05/2024",
     "company": "PT. Samudra Teknologi Pertiwi",
-    "location": "Bandung, Indonesia",
+    "location": {
+      "en": "Bandung, Indonesia",
+      "de": "Bandung, Indonesien",
+      "id": "Bandung, Indonesia"
+    },
     "current": false,
     "role": {
       "en": "IoT & Automation Engineer",
@@ -85,8 +96,9 @@
       "id": "IoT & Automation Engineer"
     },
     "stack": [
-      "Raspberry Pi 4",
       "Haiwell PLC",
+      "Raspberry Pi 4",
+      "MQTT",
       "UHF RFID",
       "Flutter/Dart",
       "Firebase",
@@ -94,19 +106,22 @@
     ],
     "bullets": {
       "en": [
-        "Developed a UHF RFID attendance and access control system (Raspberry Pi 4, 280 kg electromagnetic lock, Flutter/Dart app, Firebase) with automated work-hour reconciliation.",
-        "Built a PLC-driven mobile filing cabinet (Haiwell PLC, NEMA 23 stepper motors, PHP/MySQL web interface) for document storage in limited space, with remote tracking.",
-        "Programmed and troubleshot PLC automation, linked Raspberry Pi 4 embedded systems with PLC logic and applications, and carried out electrical installations for client projects."
+        "Integrated Raspberry Pi 4 embedded systems with PLC logic and cross-platform applications via MQTT.",
+        "Developed an attendance and access control system (UHF RFID reader, 280 kg electromagnetic lock, Flutter app, Firebase backend) that automated the reconciliation of working hours.",
+        "Built an automated mobile filing cabinet (Haiwell PLC, stepper-driven shelving, PHP/MySQL web interface), cutting document retrieval time from 10 to 5 minutes.",
+        "Programmed and troubleshot PLC automation systems and completed end-to-end electrical installations for two client projects."
       ],
       "de": [
-        "Entwickelte ein UHF-RFID-System für Zeiterfassung und Zutrittskontrolle (Raspberry Pi 4, elektromagnetisches Schloss 280 kg, Flutter/Dart-App, Firebase) mit automatischem Arbeitszeitabgleich.",
-        "Baute eine SPS-gesteuerte Rollregalanlage (Haiwell-SPS, NEMA-23-Schrittmotoren, PHP/MySQL-Weboberfläche) für die Dokumentenablage auf begrenztem Raum, mit Nachverfolgung aus der Ferne.",
-        "Programmierte SPS-Automatisierungen und behob Fehler, verband Embedded-Systeme (Raspberry Pi 4) mit SPS-Logik und Anwendungen und führte Elektroinstallationen für Kundenprojekte aus."
+        "Integrierte Embedded-Systeme auf Raspberry-Pi-4-Basis per MQTT mit SPS-Logik und plattformübergreifenden Anwendungen.",
+        "Entwickelte ein Zeiterfassungs- und Zutrittskontrollsystem (UHF-RFID-Leser, elektromagnetisches Schloss mit 280 kg Haltekraft, Flutter-App, Firebase-Backend), das den Abgleich der Arbeitszeiten automatisiert.",
+        "Baute einen automatisierten mobilen Aktenschrank (Haiwell-SPS, Regalantrieb über Schrittmotoren, PHP/MySQL-Weboberfläche); die Suchzeit pro Dokument sank von 10 auf 5 Minuten.",
+        "Programmierte SPS-Automatisierungen, übernahm die Fehlersuche und realisierte die komplette Elektroinstallation für zwei Kundenprojekte."
       ],
       "id": [
-        "Mengembangkan sistem absensi dan kontrol akses UHF RFID (Raspberry Pi 4, kunci elektromagnetik 280 kg, aplikasi Flutter/Dart, Firebase) dengan rekap jam kerja otomatis.",
-        "Membangun lemari arsip bergerak berbasis PLC (PLC Haiwell, motor stepper NEMA 23, antarmuka web PHP/MySQL) untuk penyimpanan dokumen di ruang terbatas, dengan pelacakan jarak jauh.",
-        "Memprogram dan men-troubleshoot otomasi PLC, menghubungkan embedded system Raspberry Pi 4 dengan logika PLC dan aplikasi, serta mengerjakan instalasi listrik untuk proyek klien."
+        "Mengintegrasikan embedded system berbasis Raspberry Pi 4 dengan logika PLC dan aplikasi lintas platform melalui MQTT.",
+        "Mengembangkan sistem absensi dan kontrol akses (pembaca UHF RFID, kunci elektromagnetik 280 kg, aplikasi Flutter, backend Firebase) yang mengotomatiskan rekonsiliasi jam kerja.",
+        "Membangun lemari arsip bergerak otomatis (PLC Haiwell, rak berpenggerak motor stepper, antarmuka web PHP/MySQL) yang memangkas waktu pencarian dokumen dari 10 menjadi 5 menit.",
+        "Memprogram dan menangani gangguan sistem otomasi PLC serta menyelesaikan instalasi listrik end-to-end untuk dua proyek klien."
       ]
     }
   },
@@ -114,33 +129,27 @@
     "id": "autoclave-operator",
     "period": "12/2022 — 11/2023",
     "company": "Continental Kft.",
-    "location": "Mako, Hungary",
+    "location": {
+      "en": "Makó, Hungary",
+      "de": "Makó, Ungarn",
+      "id": "Makó, Hungaria"
+    },
     "current": false,
     "role": {
       "en": "Autoclave Machine Operator",
-      "de": "Autoklaven-Maschinenbediener",
-      "id": "Autoclave Machine Operator"
+      "de": "Maschinenbediener Autoklav",
+      "id": "Operator Mesin Autoklaf"
     },
-    "stack": [
-      "European Manufacturing Standards",
-      "Quality Control",
-      "HSE Protocols"
-    ],
+    "stack": [],
     "bullets": {
       "en": [
-        "Operated autoclave production machines in automotive manufacturing, monitoring machine conditions and production parameters against strict quality requirements.",
-        "Worked on efficient material usage to avoid manufacturing errors and waste.",
-        "Followed HSE protocols in the production area."
+        "Worked on efficient material usage to avoid waste and production errors, following site HSE protocols."
       ],
       "de": [
-        "Bediente Autoklaven-Produktionsanlagen in der Automobilfertigung und überwachte Maschinenzustand und Produktionsparameter nach strengen Qualitätsvorgaben.",
-        "Achtete auf effizienten Materialeinsatz, um Fertigungsfehler und Ausschuss zu vermeiden.",
-        "Hielt die HSE-Vorgaben im Produktionsbereich ein."
+        "Achtete auf einen effizienten Materialeinsatz, um Ausschuss und Produktionsfehler zu vermeiden, unter Einhaltung der HSE-Vorgaben des Standorts."
       ],
       "id": [
-        "Mengoperasikan mesin produksi autoclave di manufaktur otomotif, memantau kondisi mesin dan parameter produksi sesuai standar kualitas yang ketat.",
-        "Menjaga pemakaian material tetap efisien untuk menghindari kesalahan produksi dan limbah.",
-        "Menjalankan protokol HSE di area produksi."
+        "Menjaga penggunaan material yang efisien untuk menghindari limbah dan kesalahan produksi, sesuai protokol HSE di lokasi kerja."
       ]
     }
   },
@@ -148,33 +157,42 @@
     "id": "maintenance-intern",
     "period": "02/2021 — 09/2021",
     "company": "PT. Mekar Armada Jaya",
-    "location": "Bekasi, Indonesia",
+    "location": {
+      "en": "Bekasi, Indonesia",
+      "de": "Bekasi, Indonesien",
+      "id": "Bekasi, Indonesia"
+    },
     "current": false,
     "role": {
-      "en": "Maintenance Engineering Intern",
-      "de": "Praktikant Instandhaltungstechnik",
-      "id": "Maintenance Engineering Intern"
+      "en": "Maintenance Engineering Intern (during studies)",
+      "de": "Praktikant Instandhaltung (studienbegleitend)",
+      "id": "Magang Maintenance Engineering (selama kuliah)"
     },
     "stack": [
       "NodeMCU",
-      "Preventive Maintenance",
-      "Heavy Industrial Machinery"
+      {
+        "en": "Preventive maintenance",
+        "de": "Vorbeugende Instandhaltung",
+        "id": "Preventive maintenance"
+      },
+      {
+        "en": "Heavy industrial machinery",
+        "de": "Schwere Industriemaschinen",
+        "id": "Mesin industri berat"
+      }
     ],
     "bullets": {
       "en": [
-        "Built an early-warning temperature monitor for spot welding machines (NodeMCU, temperature sensors, rule-based threshold alarm).",
-        "Automated condensate drainage for 10 Atlas Copco compressors (NodeMCU, solenoid valves), replacing about 1 hour of manual work per day.",
-        "Performed preventive maintenance on heavy industrial equipment and started digitising the maintenance documentation."
+        "Built an early-warning temperature monitoring system for spot welding machines to reduce the risk of weld defects and unplanned downtime.",
+        "Automated condensate drainage on 10 Atlas Copco compressors with NodeMCU controllers, removing about 1 hour of manual work per day."
       ],
       "de": [
-        "Baute eine Temperatur-Frühwarnung für Punktschweißmaschinen (NodeMCU, Temperatursensoren, regelbasierter Grenzwertalarm).",
-        "Automatisierte die Kondensatableitung für 10 Atlas-Copco-Kompressoren (NodeMCU, Magnetventile); das ersetzt etwa 1 Stunde manuelle Arbeit pro Tag.",
-        "Führte vorbeugende Instandhaltung an schweren Industrieanlagen durch und begann mit der Digitalisierung der Instandhaltungsdokumentation."
+        "Baute ein Frühwarnsystem zur Temperaturüberwachung von Punktschweißmaschinen, um das Risiko von Schweißfehlern und ungeplanten Stillständen zu senken.",
+        "Automatisierte die Kondensatableitung an 10 Atlas-Copco-Kompressoren mit NodeMCU-Steuerungen; rund 1 Stunde manuelle Arbeit pro Tag entfällt."
       ],
       "id": [
-        "Membuat monitor suhu peringatan dini untuk mesin spot welding (NodeMCU, sensor suhu, alarm threshold rule-based).",
-        "Mengotomasi pembuangan kondensat untuk 10 kompresor Atlas Copco (NodeMCU, solenoid valve), menggantikan sekitar 1 jam kerja manual per hari.",
-        "Melakukan preventive maintenance pada peralatan industri berat dan memulai digitalisasi dokumentasi maintenance."
+        "Membangun sistem monitoring suhu early-warning untuk mesin spot welding guna mengurangi risiko cacat las dan downtime tak terencana.",
+        "Mengotomatiskan pembuangan kondensat pada 10 kompresor Atlas Copco dengan controller NodeMCU, menghilangkan sekitar 1 jam kerja manual per hari."
       ]
     }
   }
