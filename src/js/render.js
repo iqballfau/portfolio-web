@@ -284,6 +284,7 @@ export function renderCV(d) {
         </div>
         <p class="cv-entry-sub">${e(d.education.school)} — ${e(d.education.location)}</p>
         <ul>${d.education.bullets.map((b) => `<li>${e(b)}</li>`).join("")}</ul>
+        ${d.education.recognition ? `<p class="cv-entry-note"><strong>${e(t(d, "education.recognitionLabel"))}:</strong> ${e(d.education.recognition.text)}${d.education.recognition.linkPublic && d.education.recognition.url ? ` <a href="${e(d.education.recognition.url)}" target="_blank" rel="noopener">${e(t(d, "education.recognitionLink"))}</a>` : ""}</p>` : ""}
       </div>
     </section>
 

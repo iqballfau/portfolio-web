@@ -28,5 +28,14 @@
       "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — Studi Kasus: PT. Biggy Cemerlang — streaming telemetri live via REST API ke MongoDB.",
       "Digunakan sebagai alat pelatihan untuk memahami operasional mesin injection molding tanpa memerlukan akses fisik ke mesin."
     ]
+  },
+  "recognition": {
+    "text": {
+      "en": "Credential evaluation by the ZAB (Central Office for Foreign Education at the KMK), Bonn, 08.07.2026: the degree corresponds to a German qualification at Berufsfachschule (vocational school) level.",
+      "de": "Zeugnisbewertung der ZAB (Zentralstelle für ausländisches Bildungswesen der KMK), Bonn, 08.07.2026: Der Abschluss entspricht einem deutschen Abschluss auf Berufsfachschulebene.",
+      "id": "Penyetaraan ijazah oleh ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn, 08.07.2026: gelar ini setara dengan kualifikasi Jerman pada jenjang Berufsfachschule (sekolah kejuruan)."
+    },
+    "url": "https://drive.google.com/file/d/1AhmlHmS4cnrFoHdReA8QQc3OuMTXtjug/view?usp=drivesdk",
+    "linkPublic": false
   }
 }

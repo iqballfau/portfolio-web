@@ -679,6 +679,61 @@
     line-height: 1.3;
   }
 
+  /* ---------- Introduction video: self-hosted thumbnail linking to YouTube ---------- */
+  .video-thumb {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--paper-alt);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .video-thumb:hover,
+  .video-thumb:focus-visible {
+    border-color: var(--blueprint);
+    color: var(--blueprint);
+  }
+  .video-thumb-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .video-thumb-play {
+    position: absolute;
+    top: calc(50% - 36px);
+    left: 50%;
+    width: 56px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.72);
+  }
+  .video-thumb-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-35%, -50%);
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .video-thumb-cta {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border-top: 1px solid var(--hairline);
+  }
+  .cv-entry-note {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
   /* Detail hero image — no fixed/cropped height. The frame just wraps the
      image at full width; height follows the image's own intrinsic ratio,
      so portrait screenshots (e.g. mobile app) and landscape dashboards

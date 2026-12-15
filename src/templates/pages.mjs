@@ -18,16 +18,42 @@ import { i18n } from "./layout.mjs";
 import { contactText, contactHrefAttrs, obfuscate } from "./contact.mjs";
 
 /* Introduction video (profile.introVideo.url). Rendered only for a valid
-   YouTube URL, as a plain link to youtube.com: no embed, so no third-party
-   request, no CSP change and nothing new for the privacy policy. */
-function introVideo(d) {
+   YouTube URL, as a link to youtube.com with a self-hosted thumbnail
+   (profile.introVideo.thumbnail + "-640.webp"/"-1280.webp"): no embed and
+   no image from YouTube's servers, so no third-party request, no CSP
+   change and nothing new for the privacy policy. */
+function introVideo(d, root) {
   const id = youtubeId(d.profile.introVideo?.url);
   if (!id) return "";
+  const thumb = d.profile.introVideo.thumbnail;
+  const img = thumb
+    ? `<img src="${e(root + thumb)}-640.webp" srcset="${e(root + thumb)}-640.webp 640w, ${e(root + thumb)}-1280.webp 1280w" sizes="(min-width: 768px) 300px, calc(100vw - 48px)" width="640" height="360" alt="" class="video-thumb-img" loading="lazy" decoding="async" />
+                <span class="video-thumb-play" aria-hidden="true"></span>`
+    : "";
   return `
             <div class="mt-8">
               ${i18n(d, "about.video.heading", "p", 'class="meta-label mb-3"')}
-              <a class="btn btn-outline" href="https://www.youtube.com/watch?v=${e(id)}" target="_blank" rel="noopener" data-i18n="about.video.cta">${e(t(d, "about.video.cta"))}</a>
+              <a class="video-thumb" href="https://www.youtube.com/watch?v=${e(id)}" target="_blank" rel="noopener">
+                ${img}
+                <span class="video-thumb-cta" data-i18n="about.video.cta">${e(t(d, "about.video.cta"))}</span>
+              </a>
               ${i18n(d, "about.video.note", "p", 'class="text-xs text-inkmuted mt-2"')}
+            </div>`;
+}
+
+/* Degree recognition (education.recognition): the evaluation text, and
+   the link to the document only once linkPublic is true (the file must
+   be shared publicly first; see CONTENT_TODO.md). */
+function recognition(d) {
+  const rec = d.education.recognition;
+  if (!rec) return "";
+  const link = rec.linkPublic && rec.url
+    ? ` <a href="${e(rec.url)}" target="_blank" rel="noopener" class="link-arrow" data-i18n="education.recognitionLink">${e(t(d, "education.recognitionLink"))}</a>`
+    : "";
+  return `
+            <div class="mt-8">
+              ${i18n(d, "education.recognitionLabel", "p", 'class="meta-label mb-3"')}
+              <p class="text-sm leading-relaxed"><span class="js-recognition-text">${e(rec.text)}</span>${link}</p>
             </div>`;
 }
 
@@ -127,7 +153,8 @@ export function homePage(d, ctx) {
           <div class="reveal">
             ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
             <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
-            ${introVideo(d)}
+            ${introVideo(d, r)}
+            ${recognition(d)}
           </div>
         </div>
       </section>
@@ -165,6 +192,7 @@ export function homePage(d, ctx) {
           <a class="btn btn-primary" ${contactHrefAttrs("email", p.email, "#contact-email")} data-i18n="contact.emailCta">${e(t(d, "contact.emailCta"))}</a>
           <a class="btn btn-outline" href="${e(p.githubUrl)}" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-outline" href="${e(p.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="${e(p.upworkUrl)}" target="_blank" rel="noopener">Upwork</a>
         </div>
         <noscript><p id="contact-email" class="text-inkmuted mt-6">E-Mail: ${e(obfuscate("email", p.email))}</p></noscript>
       </section>

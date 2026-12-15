@@ -123,6 +123,7 @@ function currentProjectId() {
 function renderPage(d) {
   document.querySelectorAll(".js-about-text").forEach((el) => (el.textContent = d.profile.about));
   document.querySelectorAll(".js-primary-stack").forEach((el) => (el.innerHTML = renderPrimaryStack(d)));
+  document.querySelectorAll(".js-recognition-text").forEach((el) => (el.textContent = d.education.recognition?.text ?? ""));
   setHtml("skills-groups", document.getElementById("skills-groups") && renderSkills(d));
   setHtml("experience-timeline", document.getElementById("experience-timeline") && renderExperienceTimeline(d));
   setHtml("featured-projects", document.getElementById("featured-projects") && renderFeaturedProjects(d, ROOT));

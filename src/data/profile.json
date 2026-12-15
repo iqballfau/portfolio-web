@@ -7,6 +7,7 @@
   "githubUrl": "https://github.com/iqballfau",
   "linkedin": "linkedin.com/in/iqbaalfauzan",
   "linkedinUrl": "https://linkedin.com/in/iqbaalfauzan",
+  "upworkUrl": "https://www.upwork.com/freelancers/~01a6890c4b106bbdfa",
   "website": "iqbalfauzan.my.id",
   "about": {
     "en": "I connect production equipment to usable data. PLCs (Siemens S7, Mitsubishi FX5U, Keyence), power meters and sensors are linked via OPC UA, Modbus RTU/TCP and industrial wireless to a central database, live dashboards and reports. Where a controller does not expose a required value, I add an external sensor. In a multinational auto-parts plant, this covers 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
@@ -25,6 +26,7 @@
     "Power BI"
   ],
   "introVideo": {
-    "url": "YOUTUBE_URL_PLACEHOLDER"
+    "url": "https://youtu.be/AKFCfyCZTvQ",
+    "thumbnail": "assets/images/video/intro-thumb"
   }
 }
