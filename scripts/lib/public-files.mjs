@@ -30,6 +30,7 @@ export const BLOCKED_PATHS = [
   "/package.json",
   "/package-lock.json",
   "/README.md",
+  "/CONTENT_TODO.md",
 ];
 
 /* Every public file (repo-relative, forward slashes). */

@@ -138,11 +138,20 @@ original somewhere safe.
 
 ### Update the CV PDFs
 
-The PDFs are printed from `cv.html`, so they always match the site: edit
-`src/data/*.json`, then `npm run pdf` (prints DE/EN/ID to
-`assets/documents/Iqbal-Fauzan_CV_<LANG>.pdf` and rebuilds). Open the three PDFs before
-committing. To ship a hand-made PDF instead, replace the file under the same name and do
-not run `npm run pdf` afterwards (it would overwrite it).
+The PDFs in `assets/documents/Iqbal-Fauzan_CV_{DE,EN,ID}.pdf` are currently placeholders
+(`cvPdfPlaceholder: true` in `scripts/site.config.mjs`; verify shows a warning, not an error).
+To ship the final CVs: replace the three files under the same names, set
+`cvPdfPlaceholder: false`, run `npm run build && npm run verify`, and check the
+"Download CV" button in DE/EN/ID. From then on `npm run pdf` refuses to overwrite them
+(use `npm run pdf -- --overwrite` to print them from `cv.html` again).
+
+### Set the introduction video
+
+Put the YouTube URL in `src/data/profile.json` → `introVideo.url` (watch, `youtu.be` or
+embed URL). Until then it holds `YOUTUBE_URL_PLACEHOLDER` and nothing is rendered. A valid
+URL shows a "Watch on YouTube" link in the About section (texts in `ui.json` →
+`about.video`). It is a link, not an embed: no request to YouTube, no CSP or privacy-policy
+change.
 
 ### Add a language
 
@@ -156,11 +165,27 @@ not run `npm run pdf` afterwards (it would overwrite it).
 5. `npm run build && npm run pdf && npm run verify`. Browser detection picks the new
    language automatically when `navigator.language` starts with its code.
 
+## Upwork wording and release
+
+- `npm run check:upwork-terms`: scans `src/data/*.json` and the built pages (not the legal
+  pages) against `docs/upwork-reference.md`. Forbidden terms (Node-RED, anomaly detection,
+  predictive maintenance, AI claims, prices), missing required terms ("Data Gateway",
+  "rule-based") and mismatching official numbers fail; fields marked `MENUNGGU` are
+  warnings. Keep `docs/upwork-reference.md` in sync with the Upwork profile by hand
+  (no scraping, no API). Also runs in CI.
+- `npm run release:pr -- --dry-run`: checks branch, clean tree, `origin` and `gh`, runs
+  build (must not change files), verify and the Upwork check, and prints the PR body.
+- `npm run release:pr`: the same, then `git push -u origin content/case-studies` (never
+  `--force`, never to `main`) and opens a **draft** PR to `main`, or updates the open one
+  and prints its status and checks. It never merges. Needs `gh auth login`. Options:
+  `--branch <name>`, `--base <name>`, `--title "<text>"`.
+
 ## Continuous integration
 
-`.github/workflows/check.yml` runs on every push and pull request: `npm ci`, installs
-Chromium and `pdftotext`, runs `npm run build`, **fails if the build changed any committed
-file** (the output was not rebuilt or not committed), then runs `npm run verify`.
+`.github/workflows/check.yml` runs on every push and on pull requests to `main`: `npm ci`,
+installs Chromium and `pdftotext`, runs `npm run build`, **fails if the build changed any
+committed file** (the output was not rebuilt or not committed), then runs `npm run verify`
+and `npm run check:upwork-terms`.
 
 If it fails at "Committed output is up to date": run `npm run build` locally, commit the
 changed files, push. The build date comes from the last commit touching `src/` or

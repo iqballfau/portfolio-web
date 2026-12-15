@@ -13,7 +13,9 @@
     "pdf": "node scripts/pdf.mjs",
     "verify": "node scripts/verify.mjs",
     "serve": "node scripts/serve.mjs",
-    "new-project": "node scripts/new-project.mjs"
+    "new-project": "node scripts/new-project.mjs",
+    "check:upwork-terms": "node scripts/check-upwork-terms.mjs",
+    "release:pr": "node scripts/release-pr.mjs"
   },
   "engines": {
     "node": ">=20"

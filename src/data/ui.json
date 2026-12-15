@@ -14,20 +14,25 @@
       "language": "Language"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "Bridging OT & IT for Industry 4.0",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
+      "tagline": "Shop-floor data from PLCs, meters and sensors, turned into live dashboards and reports.",
       "status": "Open to new opportunities",
-      "ctaProjects": "View Projects",
+      "ctaProjects": "View case studies",
       "ctaCV": "Download CV",
       "greeting": "hi, i’m"
     },
     "about": {
       "label": "REC.01 — ABOUT",
       "heading": "About me",
-      "stackLabel": "Primary stack"
+      "stackLabel": "Primary stack",
+      "video": {
+        "heading": "Introduction video",
+        "cta": "Watch on YouTube",
+        "note": "Opens youtube.com in a new tab."
+      }
     },
     "skills": {
-      "label": "REC.02 — SKILLS",
+      "label": "REC.04 — SKILLS",
       "heading": "Technical skills"
     },
     "experience": {
@@ -38,10 +43,10 @@
       "present": "Present"
     },
     "projects": {
-      "label": "REC.04 — PROJECTS",
-      "heading": "Featured projects",
+      "label": "REC.02 — PROJECTS",
+      "heading": "Case studies",
       "headingAll": "All projects",
-      "subheadingAll": "Full documentation of industrial IoT & automation projects I've worked on.",
+      "subheadingAll": "Industrial IoT and automation projects: four case studies in detail, the others in short form.",
       "viewAll": "View all projects →",
       "viewDetail": "View detail →",
       "backToProjects": "← All projects",
@@ -49,13 +54,26 @@
       "role": "Role",
       "company": "Company",
       "period": "Period",
-      "description": "Description",
+      "description": "Overview",
       "responsibilities": "Responsibilities & technical tasks",
       "technologies": "Technologies",
       "notFound": "Project not found.",
       "notFoundTitle": "Project not found",
       "pagination": "Project navigation",
-      "noscript": "Please enable JavaScript to view this project, or open the project list."
+      "noscript": "Please enable JavaScript to view this project, or open the project list.",
+      "cs": {
+        "label": "Case study",
+        "context": "Context & challenge",
+        "architecture": "Architecture & approach",
+        "flow": "Data flow",
+        "decisions": "Technical decisions & trade-offs",
+        "outcome": "Outcome"
+      },
+      "otherHeading": "Further projects",
+      "brief": {
+        "problem": "Problem",
+        "solution": "Solution"
+      }
     },
     "education": {
       "label": "REC.05 — EDUCATION",
@@ -71,8 +89,8 @@
     },
     "contact": {
       "label": "REC.08 — CONTACT",
-      "heading": "Let's connect",
-      "body": "Open to discussing IoT, industrial automation, or other collaboration opportunities.",
+      "heading": "Get in touch",
+      "body": "For roles in Industrial IoT, automation or OT/IT integration, and for integration projects: send me an email.",
       "emailCta": "Send an email"
     },
     "cv": {
@@ -97,12 +115,12 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portfolio of Iqbal Fauzan, an IoT & Automation Engineer focused on OT/IT integration, industrial networking, and factory digitalization."
+        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
+        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: connects PLCs, power meters and sensors via OPC UA and Modbus RTU/TCP to live dashboards and reports."
       },
       "projects": {
         "title": "Projects — Iqbal Fauzan",
-        "description": "Complete list of IoT & industrial automation projects by Iqbal Fauzan."
+        "description": "Industrial IoT and automation projects by Iqbal Fauzan: four case studies (IIoT platform, forging, energy monitoring, heat treatment) and further projects."
       },
       "project": {
         "title": "Project detail — Iqbal Fauzan"
@@ -144,20 +162,25 @@
       "language": "Sprache"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "OT & IT für Industrie 4.0 verbinden",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATISIERUNG",
+      "tagline": "Daten aus SPS, Zählern und Sensoren der Feldebene – als Live-Dashboards und Berichte.",
       "status": "Offen für neue Möglichkeiten",
-      "ctaProjects": "Projekte ansehen",
+      "ctaProjects": "Fallstudien ansehen",
       "ctaCV": "Lebenslauf herunterladen",
       "greeting": "hallo, ich bin"
     },
     "about": {
       "label": "REC.01 — ÜBER MICH",
       "heading": "Über mich",
-      "stackLabel": "Kerntechnologien"
+      "stackLabel": "Kerntechnologien",
+      "video": {
+        "heading": "Vorstellungsvideo",
+        "cta": "Auf YouTube ansehen",
+        "note": "Öffnet youtube.com in einem neuen Tab."
+      }
     },
     "skills": {
-      "label": "REC.02 — FÄHIGKEITEN",
+      "label": "REC.04 — FÄHIGKEITEN",
       "heading": "Technische Fähigkeiten"
     },
     "experience": {
@@ -168,10 +191,10 @@
       "present": "heute"
     },
     "projects": {
-      "label": "REC.04 — PROJEKTE",
-      "heading": "Ausgewählte Projekte",
+      "label": "REC.02 — PROJEKTE",
+      "heading": "Fallstudien",
       "headingAll": "Alle Projekte",
-      "subheadingAll": "Vollständige Dokumentation der industriellen IoT- und Automatisierungsprojekte, an denen ich gearbeitet habe.",
+      "subheadingAll": "Projekte aus Industrial IoT und Automatisierung: vier Fallstudien im Detail, die übrigen in Kurzform.",
       "viewAll": "Alle Projekte ansehen →",
       "viewDetail": "Details ansehen →",
       "backToProjects": "← Alle Projekte",
@@ -179,13 +202,26 @@
       "role": "Rolle",
       "company": "Unternehmen",
       "period": "Zeitraum",
-      "description": "Beschreibung",
+      "description": "Überblick",
       "responsibilities": "Verantwortlichkeiten & technische Aufgaben",
       "technologies": "Technologien",
       "notFound": "Projekt nicht gefunden.",
       "notFoundTitle": "Projekt nicht gefunden",
       "pagination": "Projektnavigation",
-      "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste."
+      "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste.",
+      "cs": {
+        "label": "Fallstudie",
+        "context": "Ausgangslage & Herausforderung",
+        "architecture": "Architektur & Vorgehen",
+        "flow": "Datenfluss",
+        "decisions": "Technische Entscheidungen & Abwägungen",
+        "outcome": "Ergebnis"
+      },
+      "otherHeading": "Weitere Projekte",
+      "brief": {
+        "problem": "Ausgangslage",
+        "solution": "Lösung"
+      }
     },
     "education": {
       "label": "REC.05 — AUSBILDUNG",
@@ -201,8 +237,8 @@
     },
     "contact": {
       "label": "REC.08 — KONTAKT",
-      "heading": "Lass uns in Kontakt treten",
-      "body": "Offen für Gespräche über IoT, industrielle Automatisierung oder andere Kooperationsmöglichkeiten.",
+      "heading": "Kontakt aufnehmen",
+      "body": "Für Stellen in Industrial IoT, Automatisierung oder OT/IT-Integration sowie für Integrationsprojekte: Schreiben Sie mir eine E-Mail.",
       "emailCta": "E-Mail senden"
     },
     "cv": {
@@ -227,12 +263,12 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portfolio von Iqbal Fauzan, IoT- & Automatisierungsingenieur mit Schwerpunkt OT/IT-Integration, industrielle Netzwerke und Fabrikdigitalisierung."
+        "title": "Iqbal Fauzan — Industrial IoT & Automatisierung",
+        "description": "Iqbal Fauzan, Ingenieur für Industrial IoT und Automatisierung: bindet SPS, Energiezähler und Sensoren über OPC UA und Modbus RTU/TCP an Live-Dashboards und Berichte an."
       },
       "projects": {
         "title": "Projekte — Iqbal Fauzan",
-        "description": "Vollständige Liste der IoT- und Industrieautomatisierungsprojekte von Iqbal Fauzan."
+        "description": "Projekte von Iqbal Fauzan aus Industrial IoT und Automatisierung: vier Fallstudien (IIoT-Plattform, Schmiede, Energieüberwachung, Wärmebehandlung) und weitere Projekte."
       },
       "project": {
         "title": "Projektdetails — Iqbal Fauzan"
@@ -274,20 +310,25 @@
       "language": "Bahasa"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "Menjembatani OT & IT untuk Industry 4.0",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
+      "tagline": "Data PLC, power meter, dan sensor dari lantai produksi, diolah menjadi dashboard live dan laporan.",
       "status": "Terbuka untuk peluang baru",
-      "ctaProjects": "Lihat Project",
+      "ctaProjects": "Lihat studi kasus",
       "ctaCV": "Unduh CV",
       "greeting": "hai, saya"
     },
     "about": {
       "label": "REC.01 — TENTANG",
       "heading": "Tentang saya",
-      "stackLabel": "Stack utama"
+      "stackLabel": "Stack utama",
+      "video": {
+        "heading": "Video perkenalan",
+        "cta": "Tonton di YouTube",
+        "note": "Membuka youtube.com di tab baru."
+      }
     },
     "skills": {
-      "label": "REC.02 — KEAHLIAN",
+      "label": "REC.04 — KEAHLIAN",
       "heading": "Keahlian teknis"
     },
     "experience": {
@@ -298,10 +339,10 @@
       "present": "sekarang"
     },
     "projects": {
-      "label": "REC.04 — PROJECT",
-      "heading": "Project unggulan",
+      "label": "REC.02 — PROJECT",
+      "heading": "Studi kasus",
       "headingAll": "Semua project",
-      "subheadingAll": "Dokumentasi lengkap project industrial IoT & automation yang pernah saya kerjakan.",
+      "subheadingAll": "Project Industrial IoT dan automation: empat studi kasus secara rinci, sisanya dalam bentuk ringkas.",
       "viewAll": "Lihat semua project →",
       "viewDetail": "Lihat detail →",
       "backToProjects": "← Semua project",
@@ -309,13 +350,26 @@
       "role": "Peran",
       "company": "Perusahaan",
       "period": "Periode",
-      "description": "Deskripsi",
+      "description": "Ringkasan",
       "responsibilities": "Tanggung jawab & tugas teknis",
       "technologies": "Teknologi",
       "notFound": "Project tidak ditemukan.",
       "notFoundTitle": "Project tidak ditemukan",
       "pagination": "Navigasi project",
-      "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project."
+      "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project.",
+      "cs": {
+        "label": "Studi kasus",
+        "context": "Konteks & tantangan",
+        "architecture": "Arsitektur & pendekatan",
+        "flow": "Alur data",
+        "decisions": "Keputusan teknis & trade-off",
+        "outcome": "Hasil"
+      },
+      "otherHeading": "Project lainnya",
+      "brief": {
+        "problem": "Masalah",
+        "solution": "Solusi"
+      }
     },
     "education": {
       "label": "REC.05 — EDUKASI",
@@ -332,7 +386,7 @@
     "contact": {
       "label": "REC.08 — KONTAK",
       "heading": "Mari terhubung",
-      "body": "Terbuka untuk diskusi seputar IoT, industrial automation, atau peluang kolaborasi lainnya.",
+      "body": "Untuk posisi di bidang Industrial IoT, automation, atau integrasi OT/IT, maupun untuk proyek integrasi: kirimkan email ke saya.",
       "emailCta": "Kirim email"
     },
     "cv": {
@@ -357,12 +411,12 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portofolio Iqbal Fauzan, IoT & Automation Engineer dengan fokus integrasi OT/IT, jaringan industrial, dan digitalisasi pabrik."
+        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
+        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: menghubungkan PLC, power meter, dan sensor lewat OPC UA dan Modbus RTU/TCP ke dashboard live dan laporan."
       },
       "projects": {
         "title": "Project — Iqbal Fauzan",
-        "description": "Daftar lengkap project IoT & industrial automation oleh Iqbal Fauzan."
+        "description": "Project Industrial IoT dan automation oleh Iqbal Fauzan: empat studi kasus (platform IIoT, forging, monitoring energi, heat treatment) dan project lainnya."
       },
       "project": {
         "title": "Detail project — Iqbal Fauzan"

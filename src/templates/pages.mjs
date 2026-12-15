@@ -6,6 +6,7 @@ import {
   escapeHtml as e,
   t,
   renderPrimaryStack,
+  youtubeId,
   renderSkills,
   renderExperienceTimeline,
   renderFeaturedProjects,
@@ -15,6 +16,20 @@ import {
 } from "../js/render.js";
 import { i18n } from "./layout.mjs";
 import { contactText, contactHrefAttrs, obfuscate } from "./contact.mjs";
+
+/* Introduction video (profile.introVideo.url). Rendered only for a valid
+   YouTube URL, as a plain link to youtube.com: no embed, so no third-party
+   request, no CSP change and nothing new for the privacy policy. */
+function introVideo(d) {
+  const id = youtubeId(d.profile.introVideo?.url);
+  if (!id) return "";
+  return `
+            <div class="mt-8">
+              ${i18n(d, "about.video.heading", "p", 'class="meta-label mb-3"')}
+              <a class="btn btn-outline" href="https://www.youtube.com/watch?v=${e(id)}" target="_blank" rel="noopener" data-i18n="about.video.cta">${e(t(d, "about.video.cta"))}</a>
+              ${i18n(d, "about.video.note", "p", 'class="text-xs text-inkmuted mt-2"')}
+            </div>`;
+}
 
 /* "Download CV": the PDF for the page language when PDFs exist
    (ctx.cvDownload), otherwise the HTML CV page. */
@@ -112,22 +127,9 @@ export function homePage(d, ctx) {
           <div class="reveal">
             ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
             <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
+            ${introVideo(d)}
           </div>
         </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
-        ${i18n(d, "skills.label", "span", 'class="section-label"')}
-        ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
-        <div id="skills-groups">${renderSkills(d)}</div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
-        ${i18n(d, "experience.label", "span", 'class="section-label"')}
-        ${i18n(d, "experience.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-10 reveal"')}
-        <div id="experience-timeline">${renderExperienceTimeline(d)}</div>
       </section>
 
       <!-- PROJECTS -->
@@ -138,6 +140,20 @@ export function homePage(d, ctx) {
           <a href="${r}projects.html" class="text-sm font-medium text-blueprint" data-i18n="projects.viewAll">${e(t(d, "projects.viewAll"))}</a>
         </div>
         <div id="featured-projects" class="grid md:grid-cols-2 gap-6">${renderFeaturedProjects(d, r)}</div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
+        ${i18n(d, "experience.label", "span", 'class="section-label"')}
+        ${i18n(d, "experience.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-10 reveal"')}
+        <div id="experience-timeline">${renderExperienceTimeline(d)}</div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
+        ${i18n(d, "skills.label", "span", 'class="section-label"')}
+        ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
+        <div id="skills-groups">${renderSkills(d)}</div>
       </section>
 
       <!-- CONTACT -->
@@ -173,7 +189,7 @@ export function projectsPage(d, ctx) {
       </section>
 
       <section class="max-w-5xl mx-auto px-6 pb-24 md:pb-32">
-        <div id="projects-list" class="grid md:grid-cols-2 gap-6">${renderProjectsList(d, ctx.root)}</div>
+        <div id="projects-list">${renderProjectsList(d, ctx.root)}</div>
       </section>
     </main>`,
   };

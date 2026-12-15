@@ -26,6 +26,14 @@ try {
   process.exit(1);
 }
 
+if (!SITE.cvPdfPlaceholder && !process.argv.includes("--overwrite")) {
+  console.error(
+    "The CV PDFs are final files (cvPdfPlaceholder: false in scripts/site.config.mjs).\n" +
+      "`npm run pdf` would overwrite them. Run `npm run pdf -- --overwrite` if that is intended.",
+  );
+  process.exit(1);
+}
+
 const server = await startServer(PORT);
 const browser = await chromium.launch();
 try {
