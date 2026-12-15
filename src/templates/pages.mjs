@@ -116,11 +116,14 @@ export function homePage(d, ctx) {
         </div>
       </section>
 
-      <!-- SKILLS -->
-      <section id="skills" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
-        ${i18n(d, "skills.label", "span", 'class="section-label"')}
-        ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
-        <div id="skills-groups">${renderSkills(d)}</div>
+      <!-- PROJECTS -->
+      <section id="projects" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
+        ${i18n(d, "projects.label", "span", 'class="section-label"')}
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          ${i18n(d, "projects.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium reveal"')}
+          <a href="${r}projects.html" class="text-sm font-medium text-blueprint" data-i18n="projects.viewAll">${e(t(d, "projects.viewAll"))}</a>
+        </div>
+        <div id="featured-projects" class="grid md:grid-cols-2 gap-6">${renderFeaturedProjects(d, r)}</div>
       </section>
 
       <!-- EXPERIENCE -->
@@ -130,14 +133,11 @@ export function homePage(d, ctx) {
         <div id="experience-timeline">${renderExperienceTimeline(d)}</div>
       </section>
 
-      <!-- PROJECTS -->
-      <section id="projects" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
-        ${i18n(d, "projects.label", "span", 'class="section-label"')}
-        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
-          ${i18n(d, "projects.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium reveal"')}
-          <a href="${r}projects.html" class="text-sm font-medium text-blueprint" data-i18n="projects.viewAll">${e(t(d, "projects.viewAll"))}</a>
-        </div>
-        <div id="featured-projects" class="grid md:grid-cols-2 gap-6">${renderFeaturedProjects(d, r)}</div>
+      <!-- SKILLS -->
+      <section id="skills" class="max-w-5xl mx-auto px-6 py-20 md:py-28 border-t border-hairline">
+        ${i18n(d, "skills.label", "span", 'class="section-label"')}
+        ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
+        <div id="skills-groups">${renderSkills(d)}</div>
       </section>
 
       <!-- CONTACT -->

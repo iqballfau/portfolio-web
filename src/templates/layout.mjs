@@ -20,9 +20,9 @@ export function nav(d, ctx) {
   const home = ctx.page === "home" ? "" : `${r}index.html`;
   const links = [
     { key: "nav.about", href: `${home}#about`, id: "about" },
-    { key: "nav.skills", href: `${home}#skills`, id: "skills" },
-    { key: "nav.experience", href: `${home}#experience`, id: "experience" },
     { key: "nav.projects", href: ctx.page === "home" ? "#projects" : `${r}projects.html`, id: "projects" },
+    { key: "nav.experience", href: `${home}#experience`, id: "experience" },
+    { key: "nav.skills", href: `${home}#skills`, id: "skills" },
     { key: "nav.cv", href: `${r}cv.html`, id: "cv" },
     { key: "nav.contact", href: `${home}#contact`, id: "contact" },
   ];

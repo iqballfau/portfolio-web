@@ -9,19 +9,20 @@
   "linkedinUrl": "https://linkedin.com/in/iqbaalfauzan",
   "website": "iqbalfauzan.my.id",
   "about": {
-    "en": "IoT and Automation Engineer with a progressive path from hands-on machine operation in a European automotive manufacturing environment to leading industrial IIoT platform integration. Proven track record bridging Operational Technology (OT) and Information Technology (IT): designing plant-wide industrial wireless networks, integrating heterogeneous PLC brands (Siemens, Mitsubishi, Keyence) via OPC UA and Modbus RTU/TCP, and architecting centralized IIoT monitoring platforms that support Industry 4.0 digitalization roadmaps. Experienced across the full automation stack — from AGV/AMR control systems and real-time data acquisition to Power BI-based reporting for production, energy, and quality management.",
-    "de": "IoT- und Automatisierungsingenieur mit einem stetigen Werdegang – vom praktischen Maschinenbetrieb in einem europäischen Automobil-Fertigungsumfeld bis zur Leitung der Integration industrieller IIoT-Plattformen. Nachgewiesene Erfolgsbilanz in der Verbindung von Operational Technology (OT) und Information Technology (IT): Entwurf werksweiter industrieller Funknetzwerke, Integration heterogener SPS-Marken (Siemens, Mitsubishi, Keyence) über OPC UA und Modbus RTU/TCP sowie die Konzeption zentraler IIoT-Überwachungsplattformen zur Unterstützung von Industrie-4.0-Digitalisierungs-Roadmaps. Erfahren im gesamten Automatisierungs-Stack – von AGV/AMR-Steuerungssystemen und Echtzeit-Datenerfassung bis hin zu Power-BI-basiertem Reporting für Produktion, Energie und Qualitätsmanagement.",
-    "id": "IoT and Automation Engineer dengan perjalanan karier yang terus berkembang — mulai dari pengoperasian mesin secara langsung di lingkungan manufaktur otomotif berstandar Eropa hingga memimpin integrasi platform IIoT industrial. Memiliki track record dalam menjembatani Operational Technology (OT) dan Information Technology (IT): merancang jaringan wireless industrial plant-wide, mengintegrasikan berbagai merek PLC (Siemens, Mitsubishi, Keyence) melalui OPC UA dan Modbus RTU/TCP, serta merancang platform monitoring IIoT terpusat yang mendukung roadmap digitalisasi Industry 4.0. Berpengalaman di seluruh automation stack — mulai dari sistem kontrol AGV/AMR dan real-time data acquisition hingga reporting berbasis Power BI untuk manajemen produksi, energi, dan kualitas."
+    "en": "I connect production equipment to usable data. PLCs (Siemens S7, Mitsubishi FX5U, Keyence), power meters and sensors are linked via OPC UA, Modbus RTU/TCP and industrial wireless to a central database, live dashboards and reports. Where a controller does not expose a required value, I add an external sensor. In a multinational auto-parts plant, this covers 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
+    "de": "Ich mache Produktionsanlagen datenseitig nutzbar. SPS (Siemens S7, Mitsubishi FX5U, Keyence), Energiezähler und Sensoren binde ich über OPC UA, Modbus RTU/TCP und industrielles WLAN an eine zentrale Datenbank, Live-Dashboards und Berichte an. Stellt eine Steuerung einen benötigten Wert nicht bereit, ergänze ich einen externen Sensor. In einem multinationalen Automobilzulieferwerk umfasst das 13 Schmiedemaschinen, 9 Wärmebehandlungsanlagen und 130 Energiemesspunkte.",
+    "id": "Saya membuat data dari peralatan produksi bisa dipakai. PLC (Siemens S7, Mitsubishi FX5U, Keyence), power meter, dan sensor saya hubungkan lewat OPC UA, Modbus RTU/TCP, dan industrial wireless ke database terpusat, dashboard live, dan laporan. Kalau controller tidak menyediakan nilai yang dibutuhkan, saya menambahkan sensor eksternal. Di sebuah pabrik komponen otomotif multinasional, cakupannya 13 mesin forging, 9 mesin heat treatment, dan 130 titik ukur energi."
   },
   "primaryStack": [
     "OPC UA",
     "Modbus RTU/TCP",
-    "Node-RED",
-    "Siemens TIA Portal (S7-1200)",
-    "Mitsubishi & Keyence PLCs",
-    "Moxa Industrial Wireless Networking",
-    "Power BI",
+    "Siemens S7-1200 (TIA Portal)",
+    "Mitsubishi FX5U",
+    "Keyence KV-8000",
+    "Data Gateway",
+    "Ignition SCADA",
+    "Moxa Industrial Wireless",
     "MSSQL",
-    "Python"
+    "Power BI"
   ]
 }

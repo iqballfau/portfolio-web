@@ -14,10 +14,10 @@
       "language": "Language"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "Bridging OT & IT for Industry 4.0",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
+      "tagline": "Shop-floor data from PLCs, meters and sensors, turned into live dashboards and reports.",
       "status": "Open to new opportunities",
-      "ctaProjects": "View Projects",
+      "ctaProjects": "View case studies",
       "ctaCV": "Download CV",
       "greeting": "hi, i’m"
     },
@@ -27,7 +27,7 @@
       "stackLabel": "Primary stack"
     },
     "skills": {
-      "label": "REC.02 — SKILLS",
+      "label": "REC.04 — SKILLS",
       "heading": "Technical skills"
     },
     "experience": {
@@ -38,8 +38,8 @@
       "present": "Present"
     },
     "projects": {
-      "label": "REC.04 — PROJECTS",
-      "heading": "Featured projects",
+      "label": "REC.02 — PROJECTS",
+      "heading": "Case studies",
       "headingAll": "All projects",
       "subheadingAll": "Full documentation of industrial IoT & automation projects I've worked on.",
       "viewAll": "View all projects →",
@@ -71,8 +71,8 @@
     },
     "contact": {
       "label": "REC.08 — CONTACT",
-      "heading": "Let's connect",
-      "body": "Open to discussing IoT, industrial automation, or other collaboration opportunities.",
+      "heading": "Get in touch",
+      "body": "For roles in Industrial IoT, automation or OT/IT integration, and for integration projects: send me an email.",
       "emailCta": "Send an email"
     },
     "cv": {
@@ -97,8 +97,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portfolio of Iqbal Fauzan, an IoT & Automation Engineer focused on OT/IT integration, industrial networking, and factory digitalization."
+        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
+        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: connects PLCs, power meters and sensors via OPC UA and Modbus RTU/TCP to live dashboards and reports."
       },
       "projects": {
         "title": "Projects — Iqbal Fauzan",
@@ -144,10 +144,10 @@
       "language": "Sprache"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "OT & IT für Industrie 4.0 verbinden",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATISIERUNG",
+      "tagline": "Daten aus SPS, Zählern und Sensoren der Feldebene – als Live-Dashboards und Berichte.",
       "status": "Offen für neue Möglichkeiten",
-      "ctaProjects": "Projekte ansehen",
+      "ctaProjects": "Fallstudien ansehen",
       "ctaCV": "Lebenslauf herunterladen",
       "greeting": "hallo, ich bin"
     },
@@ -157,7 +157,7 @@
       "stackLabel": "Kerntechnologien"
     },
     "skills": {
-      "label": "REC.02 — FÄHIGKEITEN",
+      "label": "REC.04 — FÄHIGKEITEN",
       "heading": "Technische Fähigkeiten"
     },
     "experience": {
@@ -168,8 +168,8 @@
       "present": "heute"
     },
     "projects": {
-      "label": "REC.04 — PROJEKTE",
-      "heading": "Ausgewählte Projekte",
+      "label": "REC.02 — PROJEKTE",
+      "heading": "Fallstudien",
       "headingAll": "Alle Projekte",
       "subheadingAll": "Vollständige Dokumentation der industriellen IoT- und Automatisierungsprojekte, an denen ich gearbeitet habe.",
       "viewAll": "Alle Projekte ansehen →",
@@ -201,8 +201,8 @@
     },
     "contact": {
       "label": "REC.08 — KONTAKT",
-      "heading": "Lass uns in Kontakt treten",
-      "body": "Offen für Gespräche über IoT, industrielle Automatisierung oder andere Kooperationsmöglichkeiten.",
+      "heading": "Kontakt aufnehmen",
+      "body": "Für Stellen in Industrial IoT, Automatisierung oder OT/IT-Integration sowie für Integrationsprojekte: Schreiben Sie mir eine E-Mail.",
       "emailCta": "E-Mail senden"
     },
     "cv": {
@@ -227,8 +227,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portfolio von Iqbal Fauzan, IoT- & Automatisierungsingenieur mit Schwerpunkt OT/IT-Integration, industrielle Netzwerke und Fabrikdigitalisierung."
+        "title": "Iqbal Fauzan — Industrial IoT & Automatisierung",
+        "description": "Iqbal Fauzan, Ingenieur für Industrial IoT und Automatisierung: bindet SPS, Energiezähler und Sensoren über OPC UA und Modbus RTU/TCP an Live-Dashboards und Berichte an."
       },
       "projects": {
         "title": "Projekte — Iqbal Fauzan",
@@ -274,10 +274,10 @@
       "language": "Bahasa"
     },
     "hero": {
-      "eyebrow": "IOT & AUTOMATION ENGINEER",
-      "tagline": "Menjembatani OT & IT untuk Industry 4.0",
+      "eyebrow": "INDUSTRIAL IOT & AUTOMATION ENGINEER",
+      "tagline": "Data PLC, power meter, dan sensor dari lantai produksi, diolah menjadi dashboard live dan laporan.",
       "status": "Terbuka untuk peluang baru",
-      "ctaProjects": "Lihat Project",
+      "ctaProjects": "Lihat studi kasus",
       "ctaCV": "Unduh CV",
       "greeting": "hai, saya"
     },
@@ -287,7 +287,7 @@
       "stackLabel": "Stack utama"
     },
     "skills": {
-      "label": "REC.02 — KEAHLIAN",
+      "label": "REC.04 — KEAHLIAN",
       "heading": "Keahlian teknis"
     },
     "experience": {
@@ -298,8 +298,8 @@
       "present": "sekarang"
     },
     "projects": {
-      "label": "REC.04 — PROJECT",
-      "heading": "Project unggulan",
+      "label": "REC.02 — PROJECT",
+      "heading": "Studi kasus",
       "headingAll": "Semua project",
       "subheadingAll": "Dokumentasi lengkap project industrial IoT & automation yang pernah saya kerjakan.",
       "viewAll": "Lihat semua project →",
@@ -332,7 +332,7 @@
     "contact": {
       "label": "REC.08 — KONTAK",
       "heading": "Mari terhubung",
-      "body": "Terbuka untuk diskusi seputar IoT, industrial automation, atau peluang kolaborasi lainnya.",
+      "body": "Untuk posisi di bidang Industrial IoT, automation, atau integrasi OT/IT, maupun untuk proyek integrasi: kirimkan email ke saya.",
       "emailCta": "Kirim email"
     },
     "cv": {
@@ -357,8 +357,8 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — IoT & Automation Engineer",
-        "description": "Portofolio Iqbal Fauzan, IoT & Automation Engineer dengan fokus integrasi OT/IT, jaringan industrial, dan digitalisasi pabrik."
+        "title": "Iqbal Fauzan — Industrial IoT & Automation Engineer",
+        "description": "Iqbal Fauzan, Industrial IoT & automation engineer: menghubungkan PLC, power meter, dan sensor lewat OPC UA dan Modbus RTU/TCP ke dashboard live dan laporan."
       },
       "projects": {
         "title": "Project — Iqbal Fauzan",
