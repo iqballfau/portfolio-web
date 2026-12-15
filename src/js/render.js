@@ -52,6 +52,7 @@ export function renderSkills(d) {
       (group) => `
     <div class="skill-group reveal">
       <h3 class="skill-group-label">${e(group.label)}</h3>
+      ${group.context ? `<p class="text-sm text-inkmuted mb-3">${e(group.context)}</p>` : ""}
       <div class="skill-tags">
         ${group.items.map((item) => `<span class="tag">${e(item)}</span>`).join("")}
       </div>
@@ -87,19 +88,19 @@ export function renderExperienceTimeline(d) {
 
 /* level: heading level of the card title (2 on /projects, where the
    cards sit directly under the page h1; 3 under a section h2). */
-export function renderProjectCard(d, p, root, level = 3) {
+export function renderProjectCard(d, p, root, level = 3, compact = false) {
   return `
     <a href="${e(projectUrl(root, p))}" class="card-project reveal">
       <span class="card-tag">${e(p.code)}</span>
       <span class="mono-tag card-period">${e(formatPeriod(d, p.period))}</span>
       <h${level} class="card-title">${e(p.title)}</h${level}>
       <p class="card-summary">${e(p.summary)}</p>
-      <div class="skill-tags">
+      ${compact ? "" : `<div class="skill-tags">
         ${p.tech
           .slice(0, 4)
           .map((s) => `<span class="tag tag-sm">${e(s)}</span>`)
           .join("")}
-      </div>
+      </div>`}
       <span class="card-link">${e(t(d, "projects.viewDetail"))}</span>
     </a>`;
 }
@@ -111,8 +112,20 @@ export function renderFeaturedProjects(d, root) {
     .join("");
 }
 
+/* /projects: case studies (featured) first, then the other projects as
+   smaller cards without tech tags. Without featured projects (or
+   without others) it falls back to one flat grid. */
 export function renderProjectsList(d, root) {
-  return d.projects.map((p) => renderProjectCard(d, p, root, 2)).join("");
+  const featured = d.projects.filter((p) => p.featured);
+  const others = d.projects.filter((p) => !p.featured);
+  if (!featured.length || !others.length) {
+    return `<div class="grid md:grid-cols-2 gap-6">${d.projects.map((p) => renderProjectCard(d, p, root, 2)).join("")}</div>`;
+  }
+  return `
+    <h2 class="font-display text-xl md:text-2xl font-medium mb-6">${e(t(d, "projects.heading"))}</h2>
+    <div class="grid md:grid-cols-2 gap-6 mb-16">${featured.map((p) => renderProjectCard(d, p, root, 3)).join("")}</div>
+    <h2 class="font-display text-xl md:text-2xl font-medium mb-6">${e(t(d, "projects.otherHeading"))}</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${others.map((p) => renderProjectCard(d, p, root, 3, true)).join("")}</div>`;
 }
 
 /* Responsive <picture> for a project image (variants listed by the build
@@ -179,12 +192,18 @@ function renderCaseStudy(d, cs) {
   ].join("");
 }
 
-/* Other projects: the task list (and, when present, a short outcome). */
-function renderTaskList(d, project) {
+/* Supporting projects: problem, solution, outcome (role is in the meta row). */
+function renderBrief(d, b) {
   return [
-    detailSection(t(d, "projects.responsibilities"), list(project.responsibilities)),
-    detailSection(t(d, "projects.cs.outcome"), para(project.outcome)),
+    detailSection(t(d, "projects.brief.problem"), para(b.problem)),
+    detailSection(t(d, "projects.brief.solution"), para(b.solution)),
+    detailSection(t(d, "projects.cs.outcome"), para(b.outcome)),
   ].join("");
+}
+
+/* Entries without caseStudy or brief: the task list (original format). */
+function renderTaskList(d, project) {
+  return detailSection(t(d, "projects.responsibilities"), list(project.responsibilities));
 }
 
 export function renderProjectDetail(d, id, root) {
@@ -204,12 +223,9 @@ export function renderProjectDetail(d, id, root) {
       <div><span class="meta-label">${e(t(d, "projects.period"))}</span><span class="mono-tag">${e(formatPeriod(d, project.period))}</span></div>
     </div>
 
-    <div class="detail-section reveal">
-      <h2 class="section-sublabel">${e(t(d, "projects.description"))}</h2>
-      <p>${e(project.description)}</p>
-    </div>
+    ${project.brief && !project.caseStudy ? "" : detailSection(t(d, "projects.description"), para(project.description))}
 
-    ${project.caseStudy ? renderCaseStudy(d, project.caseStudy) : renderTaskList(d, project)}
+    ${project.caseStudy ? renderCaseStudy(d, project.caseStudy) : project.brief ? renderBrief(d, project.brief) : renderTaskList(d, project)}
 
     <div class="detail-section reveal">
       <h2 class="section-sublabel">${e(t(d, "projects.technologies"))}</h2>

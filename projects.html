@@ -31,8 +31,8 @@
     <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/site.0d6ea2d2ca.css" />
-    <script src="assets/js/app.9508d0fa63.js" defer></script>
+    <link rel="stylesheet" href="assets/css/site.ad13660c02.css" />
+    <script src="assets/js/app.39b596a839.js" defer></script>
   </head>
   <body class="font-body bg-paper text-ink">
 
@@ -78,16 +78,18 @@
         <div class="relative max-w-5xl mx-auto px-6 pt-20 pb-14 md:pt-28 md:pb-16">
           <span class="section-label" data-i18n="projects.label">REC.02 — PROJEKTE</span>
           <h1 class="font-display text-3xl md:text-5xl font-medium mb-4" data-i18n="projects.headingAll">Alle Projekte</h1>
-          <p class="text-inkmuted max-w-xl" data-i18n="projects.subheadingAll">Vollständige Dokumentation der industriellen IoT- und Automatisierungsprojekte, an denen ich gearbeitet habe.</p>
+          <p class="text-inkmuted max-w-xl" data-i18n="projects.subheadingAll">Projekte aus Industrial IoT und Automatisierung: vier Fallstudien im Detail, die übrigen in Kurzform.</p>
         </div>
       </section>
 
       <section class="max-w-5xl mx-auto px-6 pb-24 md:pb-32">
-        <div id="projects-list" class="grid md:grid-cols-2 gap-6">
+        <div id="projects-list">
+    <h2 class="font-display text-xl md:text-2xl font-medium mb-6">Fallstudien</h2>
+    <div class="grid md:grid-cols-2 gap-6 mb-16">
     <a href="projects/mac-centralized-platform.html" class="card-project reveal">
       <span class="card-tag">PRJ-01</span>
       <span class="mono-tag card-period">04/2026 — heute</span>
-      <h2 class="card-title">Zentralisierte IoT-Überwachungs- und Digitalisierungsplattform (MAC – Musashi Active Connection)</h2>
+      <h3 class="card-title">Zentralisierte IoT-Überwachungs- und Digitalisierungsplattform (MAC – Musashi Active Connection)</h3>
       <p class="card-summary">Zentrale IIoT-Plattform, die Maschinen-, Produktions-, AGV/AMR- und Energiedaten aus getrennten Werkssystemen in einem Live-Dashboard zusammenführt. Das Werk nutzt sie als Referenz für die wöchentliche Produktionsauswertung.</p>
       <div class="skill-tags">
         <span class="tag tag-sm">OPC UA</span><span class="tag tag-sm">Modbus</span><span class="tag tag-sm">Data Gateway</span><span class="tag tag-sm">Siemens PLCs</span>
@@ -97,27 +99,17 @@
     <a href="projects/press-forging-monitoring.html" class="card-project reveal">
       <span class="card-tag">PRJ-02</span>
       <span class="mono-tag card-period">01/2026 — 04/2026</span>
-      <h2 class="card-title">Echtzeit-Überwachungssystem für Press-Schmiedemaschinen</h2>
+      <h3 class="card-title">Echtzeit-Überwachungssystem für Press-Schmiedemaschinen</h3>
       <p class="card-summary">Erweiterung von MAC auf 13 Schmiedemaschinen mit bis zu 33 Parametern je Maschine, einschließlich Werten, die die Maschinensteuerungen nicht bereitstellen.</p>
       <div class="skill-tags">
         <span class="tag tag-sm">Industrial PLCs</span><span class="tag tag-sm">Industrial Sensors</span><span class="tag tag-sm">Industrial Networking</span><span class="tag tag-sm">IoT Data Acquisition</span>
       </div>
       <span class="card-link">Details ansehen →</span>
     </a>
-    <a href="projects/hatebur-opcua-monitoring.html" class="card-project reveal">
-      <span class="card-tag">PRJ-03</span>
-      <span class="mono-tag card-period">11/2025 — 01/2026</span>
-      <h2 class="card-title">OPC-UA-basiertes Echtzeit-Überwachungssystem für Hatebur-Schmiedemaschinen</h2>
-      <p class="card-summary">Standardisierter OPC-UA-Datenaustausch von Maschine zu Dashboard für Hatebur-Schmiedemaschinen mit Echtzeit-OEE-Transparenz.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">Siemens S7-1200</span><span class="tag tag-sm">TIA Portal</span><span class="tag tag-sm">OPC UA</span><span class="tag tag-sm">Data Gateway</span>
-      </div>
-      <span class="card-link">Details ansehen →</span>
-    </a>
     <a href="projects/energy-monitoring-digitalization.html" class="card-project reveal">
       <span class="card-tag">PRJ-04</span>
       <span class="mono-tag card-period">08/2025 — 11/2025</span>
-      <h2 class="card-title">Industrielles Energiemonitoring- &amp; Digitalisierungssystem</h2>
+      <h3 class="card-title">Industrielles Energiemonitoring- &amp; Digitalisierungssystem</h3>
       <p class="card-summary">Werksweite Energieüberwachung mit 130 Messpunkten von der Einspeisung bis zur einzelnen Maschine, als Grundlage für Kosten-pro-Teil-Analysen und CO2-Berichte.</p>
       <div class="skill-tags">
         <span class="tag tag-sm">PM5500 Power Meter</span><span class="tag tag-sm">Mitsubishi ME96SSHB</span><span class="tag tag-sm">Modbus RTU/TCP</span><span class="tag tag-sm">Hybrid Ethernet/Wireless Networking</span>
@@ -127,93 +119,87 @@
     <a href="projects/heat-treatment-monitoring.html" class="card-project reveal">
       <span class="card-tag">PRJ-05</span>
       <span class="mono-tag card-period">06/2025 — 09/2025</span>
-      <h2 class="card-title">Echtzeit-Überwachungssystem für Wärmebehandlungsmaschinen</h2>
+      <h3 class="card-title">Echtzeit-Überwachungssystem für Wärmebehandlungsmaschinen</h3>
       <p class="card-summary">Edge-to-IT-Datenpipeline für 9 Wärmebehandlungsanlagen mit je 28 Parametern: Temperaturverläufe, Maschinenstatus und Historie live verfügbar.</p>
       <div class="skill-tags">
         <span class="tag tag-sm">Mitsubishi PLCs (Ethernet-enabled)</span><span class="tag tag-sm">Keyence KV-8000</span><span class="tag tag-sm">Keyence TR-W1000</span><span class="tag tag-sm">Moxa AWK-3252A</span>
       </div>
       <span class="card-link">Details ansehen →</span>
+    </a></div>
+    <h2 class="font-display text-xl md:text-2xl font-medium mb-6">Weitere Projekte</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <a href="projects/hatebur-opcua-monitoring.html" class="card-project reveal">
+      <span class="card-tag">PRJ-03</span>
+      <span class="mono-tag card-period">11/2025 — 01/2026</span>
+      <h3 class="card-title">OPC-UA-basiertes Echtzeit-Überwachungssystem für Hatebur-Schmiedemaschinen</h3>
+      <p class="card-summary">Siemens S7-1200 als OPC-UA-Server: standardisierter Datenaustausch zwischen Hatebur-Schmiedemaschinen und Dashboard, mit Taktzeit, Stückzahl, Störungen und OEE in Echtzeit.</p>
+      
+      <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/amr-system.html" class="card-project reveal">
       <span class="card-tag">PRJ-06</span>
       <span class="mono-tag card-period">03/2025 — 06/2025</span>
-      <h2 class="card-title">Autonomous-Mobile-Robot-System (AMR)</h2>
-      <p class="card-summary">Implementierte einen AMR für den automatisierten Transport von QC-Proben, einschließlich Standortkalibrierung, Mapping und Navigationskonfiguration.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">AMR</span><span class="tag tag-sm">Linux</span><span class="tag tag-sm">LiDAR</span><span class="tag tag-sm">Industrial Networking</span>
-      </div>
+      <h3 class="card-title">Autonomous-Mobile-Robot-System (AMR)</h3>
+      <p class="card-summary">Unterstützung bei der Einführung eines AMR, das QS-Proben zwischen Produktionslinien und Qualitätsraum transportiert: Kalibrierung, Kartierung, Navigation.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/wireless-network-infrastructure.html" class="card-project reveal">
       <span class="card-tag">PRJ-07</span>
       <span class="mono-tag card-period">01/2025 — 04/2025</span>
-      <h2 class="card-title">Industrielle drahtlose Netzwerkinfrastruktur</h2>
-      <p class="card-summary">Werksweites Funknetzwerk mit 25 Access Points und Turbo Roaming zur Unterstützung der Kommunikation von Maschinen, AGV und AMR.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">Moxa AWK-3252A</span><span class="tag tag-sm">Moxa AWK-1137C</span><span class="tag tag-sm">Industrial Ethernet</span><span class="tag tag-sm">Turbo Roaming</span>
-      </div>
+      <h3 class="card-title">Industrielle drahtlose Netzwerkinfrastruktur</h3>
+      <p class="card-summary">Werksweites industrielles WLAN mit 25 Access Points und Moxa Turbo Roaming für Maschinen, AGVs und AMRs.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/agv-control-navigation.html" class="card-project reveal">
       <span class="card-tag">PRJ-08</span>
       <span class="mono-tag card-period">01/2025 — 04/2025</span>
-      <h2 class="card-title">Steuerungs- und Navigationssystem für fahrerlose Transportsysteme (AGV)</h2>
-      <p class="card-summary">Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für autonome, durch Produktionssignale ausgelöste Materialhandhabung.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">Keyence KV-8000</span><span class="tag tag-sm">Mitsubishi FX5U</span><span class="tag tag-sm">Hokuyo LiDAR</span><span class="tag tag-sm">Keyence IV-3/IV-Navigator</span>
-      </div>
+      <h3 class="card-title">Steuerungs- und Navigationssystem für fahrerlose Transportsysteme (AGV)</h3>
+      <p class="card-summary">AGV-Steuerung, Navigation und linienausgelöste Anforderung mit Keyence KV-8000, LiDAR und kamerabasierter Positionierung.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/smart-building-access-control.html" class="card-project reveal">
       <span class="card-tag">PRJ-09</span>
       <span class="mono-tag card-period">02/2024 — 05/2024</span>
-      <h2 class="card-title">IoT-basiertes Anwesenheits- und Zutrittskontrollsystem für Smart Buildings</h2>
-      <p class="card-summary">UHF-RFID-basiertes Anwesenheits- und Zutrittskontrollsystem mit Flutter-App und Firebase-Backend.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">Raspberry Pi 4</span><span class="tag tag-sm">UHF RFID Reader</span><span class="tag tag-sm">TCP/IP</span><span class="tag tag-sm">Electromagnetic Lock</span>
-      </div>
+      <h3 class="card-title">IoT-basiertes Anwesenheits- und Zutrittskontrollsystem für Smart Buildings</h3>
+      <p class="card-summary">Zeiterfassung und Zutrittskontrolle per UHF-RFID mit elektromagnetischem Schloss, Flutter-App und Firebase-Backend.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/automated-mobile-filing-cabinet.html" class="card-project reveal">
       <span class="card-tag">PRJ-10</span>
       <span class="mono-tag card-period">11/2023 — 02/2024</span>
-      <h2 class="card-title">IoT-basierter automatisierter mobiler Aktenschrank</h2>
-      <p class="card-summary">SPS-gesteuertes automatisiertes Regalsystem mit Weboberfläche für Dokumentenablage und -abruf.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">Raspberry Pi 4</span><span class="tag tag-sm">Haiwell AC16S0R PLC</span><span class="tag tag-sm">NEMA 23 Stepper Motors</span><span class="tag tag-sm">Proximity Sensors</span>
-      </div>
+      <h3 class="card-title">IoT-basierter automatisierter mobiler Aktenschrank</h3>
+      <p class="card-summary">SPS-gesteuerte Rollregalanlage mit Weboberfläche für Ablage und Suche von Dokumenten.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/digital-twin-injection-molding.html" class="card-project reveal">
       <span class="card-tag">PRJ-11</span>
       <span class="mono-tag card-period">01/2022 — 08/2022</span>
-      <h2 class="card-title">IIoT-basiertes Digital-Twin-Überwachungssystem für Spritzgussmaschinen</h2>
-      <p class="card-summary">Webbasierter digitaler Zwilling, der 3D-Visualisierung und Echtzeit-Telemetrie für eine FANUC-ROBOSHOT-Spritzgussmaschine kombiniert.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">FANUC ROBOSHOT α-SiA</span><span class="tag tag-sm">SolidWorks</span><span class="tag tag-sm">Unity 3D</span><span class="tag tag-sm">WebGL</span>
-      </div>
+      <h3 class="card-title">IIoT-basiertes Digital-Twin-Überwachungssystem für Spritzgussmaschinen</h3>
+      <p class="card-summary">Webbasierter Digital Twin einer FANUC-ROBOSHOT-Spritzgießmaschine: 3D-Modell, Live-Telemetrie, Historie. Abschlussprojekt.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/centralized-drainage-system.html" class="card-project reveal">
       <span class="card-tag">PRJ-12</span>
       <span class="mono-tag card-period">06/2021 — 09/2021</span>
-      <h2 class="card-title">Zentrales automatisches Entwässerungssystem (Atlas-Copco-Kompressoren)</h2>
-      <p class="card-summary">NodeMCU-basierte automatisierte Kondensatentwässerung für 10 Kompressoren anstelle der manuellen täglichen Entwässerung.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">NodeMCU</span><span class="tag tag-sm">NC Solenoid Valves</span><span class="tag tag-sm">Electrical Circuits</span>
-      </div>
+      <h3 class="card-title">Zentrales automatisches Entwässerungssystem (Atlas-Copco-Kompressoren)</h3>
+      <p class="card-summary">Automatische Kondensatableitung für 10 Atlas-Copco-Kompressoren mit NodeMCU und Magnetventilen.</p>
+      
       <span class="card-link">Details ansehen →</span>
     </a>
     <a href="projects/spot-welding-temperature-monitoring.html" class="card-project reveal">
       <span class="card-tag">PRJ-13</span>
       <span class="mono-tag card-period">02/2021 — 06/2021</span>
-      <h2 class="card-title">Frühwarn-Temperaturüberwachung für Punktschweißmaschinen</h2>
-      <p class="card-summary">Schwellenwertbasierte Temperaturüberwachung mit akustischen Warnungen zur Vermeidung überhitzungsbedingter Schweißfehler.</p>
-      <div class="skill-tags">
-        <span class="tag tag-sm">NodeMCU</span><span class="tag tag-sm">Temperature Sensors</span><span class="tag tag-sm">Buzzer</span><span class="tag tag-sm">Electrical Circuits</span>
-      </div>
+      <h3 class="card-title">Frühwarn-Temperaturüberwachung für Punktschweißmaschinen</h3>
+      <p class="card-summary">Regelbasierte Temperaturwarnung für Punktschweißmaschinen: akustisches Signal bei Überschreiten eines Grenzwerts.</p>
+      
       <span class="card-link">Details ansehen →</span>
-    </a></div>
+    </a></div></div>
       </section>
     </main>
 

@@ -232,14 +232,14 @@
       "id": "Sistem Monitoring Real-Time Berbasis OPC UA untuk Mesin Forging Hatebur"
     },
     "summary": {
-      "en": "Standardized OPC UA machine-to-dashboard data exchange for Hatebur forging machines, enabling real-time OEE visibility.",
-      "de": "Standardisierter OPC-UA-Datenaustausch von Maschine zu Dashboard für Hatebur-Schmiedemaschinen mit Echtzeit-OEE-Transparenz.",
-      "id": "Standardisasi pertukaran data machine-to-dashboard berbasis OPC UA untuk mesin forging Hatebur dengan visibilitas OEE real-time."
+      "en": "Siemens S7-1200 as OPC UA server: standardised machine-to-dashboard data for the Hatebur forging machines, with live cycle time, counts, faults and OEE.",
+      "de": "Siemens S7-1200 als OPC-UA-Server: standardisierter Datenaustausch zwischen Hatebur-Schmiedemaschinen und Dashboard, mit Taktzeit, Stückzahl, Störungen und OEE in Echtzeit.",
+      "id": "Siemens S7-1200 sebagai OPC UA server: pertukaran data mesin ke dashboard yang terstandar untuk mesin forging Hatebur, dengan cycle time, jumlah produksi, fault, dan OEE secara live."
     },
     "description": {
-      "en": "Integrated a Siemens S7-1200 PLC as an OPC UA Server with the machine monitoring platform, standardizing machine-to-dashboard data exchange for Hatebur forging machines and enabling real-time visibility of cycle time, production count, fault status, and Overall Equipment Effectiveness (OEE).",
-      "de": "Integrierte eine Siemens-S7-1200-SPS als OPC-UA-Server in die Maschinenüberwachungsplattform, standardisierte den Datenaustausch von Maschine zu Dashboard für Hatebur-Schmiedemaschinen und ermöglichte Echtzeit-Transparenz über Taktzeit, Produktionsanzahl, Fehlerstatus und Gesamtanlageneffektivität (OEE).",
-      "id": "Mengintegrasikan Siemens S7-1200 PLC sebagai OPC UA Server dengan platform machine monitoring, menstandarisasi pertukaran data machine-to-dashboard untuk mesin forging Hatebur dan memungkinkan visibilitas real-time terhadap cycle time, production count, fault status, dan Overall Equipment Effectiveness (OEE)."
+      "en": "Integration of the Hatebur forging machines into MAC via a Siemens S7-1200 configured as OPC UA server, providing cycle time, production count, fault status and OEE in real time.",
+      "de": "Anbindung der Hatebur-Schmiedemaschinen an MAC über eine als OPC-UA-Server konfigurierte Siemens S7-1200, die Taktzeit, Stückzahl, Störstatus und OEE in Echtzeit bereitstellt.",
+      "id": "Integrasi mesin forging Hatebur ke MAC lewat Siemens S7-1200 yang dikonfigurasi sebagai OPC UA server, menyediakan cycle time, jumlah produksi, status fault, dan OEE secara real-time."
     },
     "responsibilities": {
       "en": [
@@ -260,6 +260,23 @@
         "Mengintegrasikan perangkat mesin yang heterogen, termasuk recorder dan PLC, serta troubleshooting masalah komunikasi menggunakan TIA Portal untuk memastikan konektivitas machine-to-network yang reliable.",
         "Berkontribusi pada roadmap digitalisasi MAC, mendukung tujuan Industry 4.0 pabrik."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "The Hatebur forging machines had no standardised data interface to the MAC platform, and the communication between recorders, PLCs and network showed faults.",
+        "de": "Die Hatebur-Schmiedemaschinen hatten keine standardisierte Datenschnittstelle zur MAC-Plattform, und die Kommunikation zwischen Schreibern, SPS und Netzwerk war gestört.",
+        "id": "Mesin forging Hatebur belum punya interface data yang terstandar ke platform MAC, dan komunikasi antara recorder, PLC, dan jaringan mengalami gangguan."
+      },
+      "solution": {
+        "en": "I configured a Siemens S7-1200 as OPC UA server and connected it to MAC, integrated recorders and PLCs, and resolved the communication faults in TIA Portal.",
+        "de": "Ich habe eine Siemens S7-1200 als OPC-UA-Server konfiguriert und an MAC angebunden, Schreiber und SPS integriert und die Kommunikationsfehler in TIA Portal behoben.",
+        "id": "Saya mengonfigurasi Siemens S7-1200 sebagai OPC UA server dan menghubungkannya ke MAC, mengintegrasikan recorder dan PLC, serta menyelesaikan gangguan komunikasi di TIA Portal."
+      },
+      "outcome": {
+        "en": "Cycle time, production count, fault status and OEE are visible in real time.",
+        "de": "Taktzeit, Stückzahl, Störstatus und OEE sind in Echtzeit sichtbar.",
+        "id": "Cycle time, jumlah produksi, status fault, dan OEE terlihat secara real-time."
+      }
     },
     "tech": [
       "Siemens S7-1200",
@@ -499,14 +516,14 @@
       "id": "Sistem Autonomous Mobile Robot (AMR)"
     },
     "summary": {
-      "en": "Deployed an AMR for automated QC sample transport, including site calibration, mapping, and navigation configuration.",
-      "de": "Implementierte einen AMR für den automatisierten Transport von QC-Proben, einschließlich Standortkalibrierung, Mapping und Navigationskonfiguration.",
-      "id": "Men-deploy AMR untuk transport sampel QC otomatis, termasuk kalibrasi lokasi, mapping, dan konfigurasi navigasi."
+      "en": "Commissioning support for an AMR that carries QC samples between production lines and the Quality Room: calibration, mapping, navigation.",
+      "de": "Unterstützung bei der Einführung eines AMR, das QS-Proben zwischen Produktionslinien und Qualitätsraum transportiert: Kalibrierung, Kartierung, Navigation.",
+      "id": "Mendukung penerapan AMR yang mengantar sampel QC antara lini produksi dan Quality Room: kalibrasi, mapping, navigasi."
     },
     "description": {
-      "en": "Supported deployment of an Autonomous Mobile Robot (AMR) for automated transport of QC samples between production lines and the Quality Room, including site calibration, mapping, and navigation configuration.",
-      "de": "Unterstützte den Einsatz eines Autonomous Mobile Robot (AMR) für den automatisierten Transport von QC-Proben zwischen Produktionslinien und dem Qualitätsraum, einschließlich Standortkalibrierung, Mapping und Navigationskonfiguration.",
-      "id": "Mendukung deployment Autonomous Mobile Robot (AMR) untuk transport otomatis sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi lokasi, mapping, dan konfigurasi navigasi."
+      "en": "Deployment support for an Autonomous Mobile Robot that transports QC samples between production lines and the Quality Room, including site calibration, mapping and navigation configuration.",
+      "de": "Unterstützung bei der Einführung eines autonomen mobilen Roboters (AMR) für den Transport von QS-Proben zwischen Produktionslinien und Qualitätsraum, inklusive Standortkalibrierung, Kartierung und Navigationskonfiguration.",
+      "id": "Mendukung penerapan Autonomous Mobile Robot (AMR) untuk mengantar sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi area, mapping, dan konfigurasi navigasi."
     },
     "responsibilities": {
       "en": [
@@ -527,6 +544,23 @@
         "Memvalidasi rute pergerakan AMR dan kondisi operasional.",
         "Mendukung integrasi operasional AMR dengan lingkungan produksi."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "QC samples had to be carried by staff between the production lines and the Quality Room.",
+        "de": "QS-Proben mussten von Mitarbeitenden zwischen den Produktionslinien und dem Qualitätsraum getragen werden.",
+        "id": "Sampel QC harus dibawa oleh staf antara lini produksi dan Quality Room."
+      },
+      "solution": {
+        "en": "During the AMR roll-out I prepared and calibrated the site, configured mapping and navigation, validated the routes and supported the integration into production.",
+        "de": "Bei der Einführung des AMR habe ich die Umgebung vorbereitet und kalibriert, Kartierung und Navigation konfiguriert, die Routen validiert und die Einbindung in die Produktion unterstützt.",
+        "id": "Dalam penerapan AMR, saya menyiapkan dan mengalibrasi area, mengonfigurasi mapping dan navigasi, memvalidasi rute, serta mendukung integrasinya ke produksi."
+      },
+      "outcome": {
+        "en": "QC samples are transported automatically; the daily workload of the QC staff is about 10% lower.",
+        "de": "QS-Proben werden automatisch transportiert; die tägliche Arbeitslast des QS-Personals ist um etwa 10 % gesunken.",
+        "id": "Sampel QC diantar secara otomatis; beban kerja harian staf QC berkurang sekitar 10%."
+      }
     },
     "tech": [
       "AMR",
@@ -552,14 +586,14 @@
       "id": "Infrastruktur Jaringan Wireless Industrial"
     },
     "summary": {
-      "en": "Plant-wide wireless network with 25 access points and Turbo Roaming to support machine, AGV, and AMR communication.",
-      "de": "Werksweites Funknetzwerk mit 25 Access Points und Turbo Roaming zur Unterstützung der Kommunikation von Maschinen, AGV und AMR.",
-      "id": "Jaringan wireless plant-wide dengan 25 access point dan Turbo Roaming untuk mendukung komunikasi mesin, AGV, dan AMR."
+      "en": "Plant-wide industrial wireless network with 25 access points and Moxa Turbo Roaming for machines, AGVs and AMRs.",
+      "de": "Werksweites industrielles WLAN mit 25 Access Points und Moxa Turbo Roaming für Maschinen, AGVs und AMRs.",
+      "id": "Jaringan industrial wireless plant-wide dengan 25 access point dan Moxa Turbo Roaming untuk mesin, AGV, dan AMR."
     },
     "description": {
-      "en": "Designed and deployed the plant's industrial wireless network infrastructure to support factory-wide machine, AGV, and AMR communication, ensuring stable connectivity across production areas including mobile-equipment roaming zones.",
-      "de": "Entwarf und implementierte die industrielle drahtlose Netzwerkinfrastruktur des Werks zur Unterstützung werksweiter Kommunikation von Maschinen, AGV und AMR und gewährleistete eine stabile Konnektivität in den Produktionsbereichen, einschließlich Roaming-Zonen für mobile Anlagen.",
-      "id": "Merancang dan men-deploy infrastruktur jaringan wireless industrial pabrik untuk mendukung komunikasi mesin, AGV, dan AMR di seluruh pabrik, memastikan konektivitas yang stabil di seluruh area produksi termasuk zona roaming peralatan mobile."
+      "en": "Design and roll-out of the plant's industrial wireless network for machine, AGV and AMR communication, with 25 Moxa access points and Turbo Roaming for moving vehicles.",
+      "de": "Planung und Aufbau des industriellen WLAN im Werk für die Kommunikation von Maschinen, AGVs und AMRs, mit 25 Moxa-Access-Points und Turbo Roaming für fahrende Fahrzeuge.",
+      "id": "Merancang dan membangun jaringan industrial wireless pabrik untuk komunikasi mesin, AGV, dan AMR, dengan 25 access point Moxa dan Turbo Roaming untuk kendaraan yang bergerak."
     },
     "responsibilities": {
       "en": [
@@ -580,6 +614,23 @@
         "Mengonfigurasi wireless client untuk mesin individual dan peralatan mobile.",
         "Mengimplementasikan Moxa Turbo Roaming untuk konektivitas yang stabil selama pergerakan AGV dan handover antar access point."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Machines, AGVs and AMRs needed stable network connectivity across all production areas, including while vehicles move from one access point to the next.",
+        "de": "Maschinen, AGVs und AMRs brauchten in allen Produktionsbereichen eine stabile Netzverbindung, auch während Fahrzeuge von einem Access Point zum nächsten wechseln.",
+        "id": "Mesin, AGV, dan AMR membutuhkan koneksi jaringan yang stabil di seluruh area produksi, termasuk saat kendaraan berpindah dari satu access point ke access point berikutnya."
+      },
+      "solution": {
+        "en": "I designed the topology, installed and configured 25 industrial access points (Moxa AWK-3252A, AWK-1137C), set up the wireless clients on machines and vehicles and implemented Moxa Turbo Roaming for handovers.",
+        "de": "Ich habe die Topologie geplant, 25 industrielle Access Points (Moxa AWK-3252A, AWK-1137C) installiert und konfiguriert, die WLAN-Clients an Maschinen und Fahrzeugen eingerichtet und Moxa Turbo Roaming für die Übergaben umgesetzt.",
+        "id": "Saya merancang topologi, memasang dan mengonfigurasi 25 access point industrial (Moxa AWK-3252A, AWK-1137C), menyiapkan wireless client di mesin dan kendaraan, serta menerapkan Moxa Turbo Roaming untuk handover."
+      },
+      "outcome": {
+        "en": "Machines, AGVs and AMRs stay connected across the production areas, including during AGV movement and access-point handovers.",
+        "de": "Maschinen, AGVs und AMRs bleiben in allen Produktionsbereichen verbunden, auch während der AGV-Fahrt und bei Access-Point-Wechseln.",
+        "id": "Mesin, AGV, dan AMR tetap terhubung di seluruh area produksi, termasuk saat AGV bergerak dan berpindah access point."
+      }
     },
     "tech": [
       "Moxa AWK-3252A",
@@ -605,14 +656,14 @@
       "id": "Sistem Kontrol & Navigasi Automated Guided Vehicle (AGV)"
     },
     "summary": {
-      "en": "Control, navigation, positioning, and communication system enabling autonomous material handling triggered by production signals.",
-      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für autonome, durch Produktionssignale ausgelöste Materialhandhabung.",
-      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk penanganan material otomatis yang dipicu oleh sinyal produksi."
+      "en": "AGV control, navigation and line-triggered dispatch with a Keyence KV-8000, LiDAR and vision positioning.",
+      "de": "AGV-Steuerung, Navigation und linienausgelöste Anforderung mit Keyence KV-8000, LiDAR und kamerabasierter Positionierung.",
+      "id": "Kontrol, navigasi, dan dispatch AGV yang dipicu sinyal lini, dengan Keyence KV-8000, LiDAR, dan positioning berbasis vision."
     },
     "description": {
-      "en": "Engineered the control, navigation, positioning, and communication system for factory AGVs, enabling autonomous material handling directly triggered by production-line signals.",
-      "de": "Entwickelte das Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für werksinterne AGVs und ermöglichte eine autonome Materialhandhabung, die direkt durch Signale der Produktionslinie ausgelöst wird.",
-      "id": "Merancang sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik, memungkinkan penanganan material otomatis yang dipicu langsung oleh sinyal lini produksi."
+      "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals.",
+      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für AGVs im Werk, die direkt durch Signale der Produktionslinien angefordert werden.",
+      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik yang dipanggil langsung oleh sinyal dari lini produksi."
     },
     "responsibilities": {
       "en": [
@@ -636,6 +687,23 @@
         "Memprogram PLC Mitsubishi FX5U di lini produksi untuk memicu dispatch AGV melalui sistem Line Call.",
         "Mengintegrasikan komunikasi AGV dengan jaringan wireless industrial pabrik."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Material deliveries to the production lines were dispatched manually by PPC staff.",
+        "de": "Materialtransporte zu den Produktionslinien wurden von PPC-Mitarbeitenden manuell disponiert.",
+        "id": "Pengiriman material ke lini produksi diatur secara manual oleh staf PPC."
+      },
+      "solution": {
+        "en": "I built the AGV control around a Keyence KV-8000 PLC, with Hokuyo UST-30LC-X01 LiDAR for obstacle detection and Keyence IV-3 cameras for vision-based positioning. Mitsubishi FX5U PLCs at the lines trigger dispatch via the Line Call system; the AGVs communicate over the plant wireless network.",
+        "de": "Ich habe die AGV-Steuerung mit einer Keyence KV-8000 aufgebaut, mit Hokuyo-UST-30LC-X01-LiDAR zur Hinderniserkennung und Keyence-IV-3-Kameras zur kamerabasierten Positionierung. Mitsubishi-FX5U-SPS an den Linien lösen über das Line-Call-System die Anforderung aus; die AGVs kommunizieren über das Werks-WLAN.",
+        "id": "Saya membangun kontrol AGV dengan PLC Keyence KV-8000, LiDAR Hokuyo UST-30LC-X01 untuk deteksi rintangan, dan kamera Keyence IV-3 untuk positioning berbasis vision. PLC Mitsubishi FX5U di lini memicu dispatch lewat sistem Line Call; AGV berkomunikasi lewat jaringan wireless pabrik."
+      },
+      "outcome": {
+        "en": "AGVs are dispatched directly by production-line signals; the daily workload of the PPC staff is about 20% lower.",
+        "de": "AGVs werden direkt durch Liniensignale angefordert; die tägliche Arbeitslast des PPC-Personals ist um etwa 20 % gesunken.",
+        "id": "AGV dipanggil langsung oleh sinyal lini; beban kerja harian staf PPC berkurang sekitar 20%."
+      }
     },
     "tech": [
       "Keyence KV-8000",
@@ -662,14 +730,14 @@
       "id": "Sistem Attendance & Access Control Smart Building Berbasis IoT"
     },
     "summary": {
-      "en": "UHF RFID-based attendance and access control system with a Flutter mobile app and Firebase backend.",
-      "de": "UHF-RFID-basiertes Anwesenheits- und Zutrittskontrollsystem mit Flutter-App und Firebase-Backend.",
-      "id": "Sistem attendance & access control berbasis UHF RFID dengan mobile app Flutter dan backend Firebase."
+      "en": "UHF RFID attendance and access control with an electromagnetic lock, Flutter app and Firebase backend.",
+      "de": "Zeiterfassung und Zutrittskontrolle per UHF-RFID mit elektromagnetischem Schloss, Flutter-App und Firebase-Backend.",
+      "id": "Sistem absensi dan kontrol akses UHF RFID dengan kunci elektromagnetik, aplikasi Flutter, dan backend Firebase."
     },
     "description": {
-      "en": "Developed an IoT-based employee attendance and access control system using UHF RFID, an electromagnetic lock, a mobile app, and a cloud backend for automated employee identification and real-time attendance tracking.",
-      "de": "Entwickelte ein IoT-basiertes Mitarbeiter-Anwesenheits- und Zutrittskontrollsystem mit UHF-RFID, einem Elektromagnetschloss, einer mobilen App und einem Cloud-Backend zur automatisierten Mitarbeiteridentifikation und Echtzeit-Anwesenheitserfassung.",
-      "id": "Mengembangkan sistem attendance & access control karyawan berbasis IoT menggunakan UHF RFID, electromagnetic lock, mobile app, dan cloud backend untuk identifikasi karyawan otomatis dan pelacakan attendance real-time."
+      "en": "Employee attendance and access control with UHF RFID, an electromagnetic lock, a mobile app and a cloud backend for automatic identification and real-time attendance tracking.",
+      "de": "Zeiterfassung und Zutrittskontrolle mit UHF-RFID, elektromagnetischem Schloss, mobiler App und Cloud-Backend für automatische Identifikation und Anwesenheitserfassung in Echtzeit.",
+      "id": "Sistem absensi dan kontrol akses karyawan dengan UHF RFID, kunci elektromagnetik, aplikasi mobile, dan backend cloud untuk identifikasi otomatis dan pencatatan kehadiran real-time."
     },
     "responsibilities": {
       "en": [
@@ -690,6 +758,23 @@
         "Mengembangkan mobile app cross-platform (Flutter/Dart) untuk pelacakan attendance real-time.",
         "Membangun cloud backend Firebase untuk sinkronisasi log attendance secara instan dan low-latency."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Attendance and door access had to be recorded automatically, with employee identification and real-time tracking.",
+        "de": "Anwesenheit und Zutritt sollten automatisch erfasst werden, mit Identifikation der Mitarbeitenden und Erfassung in Echtzeit.",
+        "id": "Kehadiran dan akses pintu perlu dicatat otomatis, dengan identifikasi karyawan dan pencatatan real-time."
+      },
+      "solution": {
+        "en": "Raspberry Pi 4 gateway with a UHF RFID reader (TCP/IP) for contactless badge detection, a 280 kg electromagnetic lock with exit buttons, a Flutter/Dart app and a Firebase backend for the attendance logs.",
+        "de": "Raspberry-Pi-4-Gateway mit UHF-RFID-Leser (TCP/IP) für die berührungslose Ausweiserkennung, elektromagnetisches Schloss (280 kg) mit Ausgangstastern, Flutter/Dart-App und Firebase-Backend für die Anwesenheitsdaten.",
+        "id": "Gateway Raspberry Pi 4 dengan reader UHF RFID (TCP/IP) untuk deteksi badge tanpa sentuh, kunci elektromagnetik 280 kg dengan tombol exit, aplikasi Flutter/Dart, dan backend Firebase untuk log kehadiran."
+      },
+      "outcome": {
+        "en": "Contactless identification at the door, attendance logs synchronised in real time and automated work-hour reconciliation.",
+        "de": "Berührungslose Identifikation an der Tür, Anwesenheitsdaten in Echtzeit synchronisiert und automatischer Arbeitszeitabgleich.",
+        "id": "Identifikasi tanpa sentuh di pintu, log kehadiran tersinkron real-time, dan rekap jam kerja otomatis."
+      }
     },
     "tech": [
       "Raspberry Pi 4",
@@ -717,14 +802,14 @@
       "id": "Automated Mobile Filing Cabinet Berbasis IoT"
     },
     "summary": {
-      "en": "PLC-driven automated shelving system with a web interface for document storage and retrieval.",
-      "de": "SPS-gesteuertes automatisiertes Regalsystem mit Weboberfläche für Dokumentenablage und -abruf.",
-      "id": "Sistem shelving otomatis berbasis PLC dengan web interface untuk penyimpanan dan pengambilan dokumen."
+      "en": "PLC-driven mobile shelving with a web interface for document storage and retrieval.",
+      "de": "SPS-gesteuerte Rollregalanlage mit Weboberfläche für Ablage und Suche von Dokumenten.",
+      "id": "Lemari arsip bergerak berbasis PLC dengan antarmuka web untuk penyimpanan dan pencarian dokumen."
     },
     "description": {
-      "en": "Developed an automated mobile filing cabinet combining PLC-based motion control and a web-based interface for document storage and retrieval.",
-      "de": "Entwickelte einen automatisierten mobilen Aktenschrank, der SPS-basierte Bewegungssteuerung mit einer webbasierten Oberfläche für Dokumentenablage und -abruf kombiniert.",
-      "id": "Mengembangkan automated mobile filing cabinet yang menggabungkan kontrol pergerakan berbasis PLC dengan web interface untuk penyimpanan dan pengambilan dokumen."
+      "en": "Automated mobile filing cabinet with PLC-based motion control and a web interface for document storage and retrieval.",
+      "de": "Automatisierte Rollregalanlage mit SPS-basierter Bewegungssteuerung und Weboberfläche für Ablage und Suche von Dokumenten.",
+      "id": "Lemari arsip bergerak otomatis dengan kontrol gerak berbasis PLC dan antarmuka web untuk penyimpanan dan pencarian dokumen."
     },
     "responsibilities": {
       "en": [
@@ -745,6 +830,23 @@
         "Mengintegrasikan electronic door lock dan status indicator dengan perintah akses digital.",
         "Membangun backend edge-computing berbasis Python dan web interface PHP/MySQL untuk remote document tracking."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Documents had to be stored and found in mobile shelving with limited physical space.",
+        "de": "Dokumente sollten in einer Rollregalanlage auf begrenztem Raum abgelegt und wiedergefunden werden.",
+        "id": "Dokumen perlu disimpan dan ditemukan kembali di lemari arsip bergerak dengan ruang yang terbatas."
+      },
+      "solution": {
+        "en": "A Haiwell AC16S0R PLC drives NEMA 23 stepper motors, with proximity sensors for positioning and safety limits. A Raspberry Pi 4 gateway links the PLC to a Python backend and a PHP/MySQL web interface; electronic locks and status indicators are controlled digitally.",
+        "de": "Eine Haiwell-AC16S0R-SPS steuert NEMA-23-Schrittmotoren, Näherungssensoren sorgen für Positionierung und Endlagenabsicherung. Ein Raspberry-Pi-4-Gateway verbindet die SPS mit einem Python-Backend und einer PHP/MySQL-Weboberfläche; elektronische Schlösser und Statusanzeigen werden digital angesteuert.",
+        "id": "PLC Haiwell AC16S0R menggerakkan motor stepper NEMA 23, dengan proximity sensor untuk positioning dan batas keamanan. Gateway Raspberry Pi 4 menghubungkan PLC ke backend Python dan antarmuka web PHP/MySQL; kunci elektronik dan indikator status dikendalikan secara digital."
+      },
+      "outcome": {
+        "en": "Shelves are moved and documents tracked through the web interface, also remotely.",
+        "de": "Regale werden über die Weboberfläche bewegt und Dokumente nachverfolgt, auch aus der Ferne.",
+        "id": "Rak digerakkan dan dokumen dilacak lewat antarmuka web, termasuk dari jarak jauh."
+      }
     },
     "tech": [
       "Raspberry Pi 4",
@@ -773,14 +875,14 @@
       "id": "Sistem Digital Twin Berbasis IIoT untuk Mesin Injection Molding"
     },
     "summary": {
-      "en": "Web-based digital twin combining 3D visualization and real-time telemetry for a FANUC ROBOSHOT injection molding machine.",
-      "de": "Webbasierter digitaler Zwilling, der 3D-Visualisierung und Echtzeit-Telemetrie für eine FANUC-ROBOSHOT-Spritzgussmaschine kombiniert.",
-      "id": "Digital twin berbasis web yang menggabungkan visualisasi 3D dan telemetri real-time untuk mesin injection molding FANUC ROBOSHOT."
+      "en": "Web-based digital twin of a FANUC ROBOSHOT injection molding machine: 3D model, live telemetry, history. Academic final project.",
+      "de": "Webbasierter Digital Twin einer FANUC-ROBOSHOT-Spritzgießmaschine: 3D-Modell, Live-Telemetrie, Historie. Abschlussprojekt.",
+      "id": "Digital twin berbasis web untuk mesin injection molding FANUC ROBOSHOT: model 3D, telemetri live, histori. Proyek akhir kuliah."
     },
     "description": {
-      "en": "Developed a web-based Digital Twin for a FANUC ROBOSHOT injection molding machine, combining 3D visualization and real-time telemetry to improve machine transparency and operational analysis.",
-      "de": "Entwickelte einen webbasierten Digital Twin für eine FANUC-ROBOSHOT-Spritzgussmaschine, der 3D-Visualisierung und Echtzeit-Telemetrie kombiniert, um Maschinentransparenz und Betriebsanalyse zu verbessern.",
-      "id": "Mengembangkan Digital Twin berbasis web untuk mesin injection molding FANUC ROBOSHOT, menggabungkan visualisasi 3D dan telemetri real-time untuk meningkatkan transparansi mesin dan analisis operasional."
+      "en": "Web-based digital twin of a FANUC ROBOSHOT α-SiA injection molding machine, combining a 3D model with real-time telemetry.",
+      "de": "Webbasierter Digital Twin einer FANUC-ROBOSHOT-α-SiA-Spritzgießmaschine, der ein 3D-Modell mit Echtzeit-Telemetrie verbindet.",
+      "id": "Digital twin berbasis web untuk mesin injection molding FANUC ROBOSHOT α-SiA yang menggabungkan model 3D dengan telemetri real-time."
     },
     "responsibilities": {
       "en": [
@@ -801,6 +903,23 @@
         "Membangun dashboard frontend di ReactJS untuk analisis visual real-time.",
         "Merancang backend IIoT menggunakan REST API/JSON untuk streaming telemetri, dengan MongoDB untuk penyimpanan data historis."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Understanding how an injection molding machine operates normally requires access to the physical machine.",
+        "de": "Wer den Betrieb einer Spritzgießmaschine verstehen will, braucht normalerweise Zugang zur realen Maschine.",
+        "id": "Untuk memahami cara kerja mesin injection molding, biasanya dibutuhkan akses ke mesin fisiknya."
+      },
+      "solution": {
+        "en": "As lead software developer I modelled the machine in SolidWorks, simulated its kinematics in Unity 3D and exported it to WebGL, built a ReactJS dashboard and streamed telemetry via REST API/JSON into MongoDB.",
+        "de": "Als Lead Software Developer habe ich die Maschine in SolidWorks modelliert, ihre Kinematik in Unity 3D simuliert und nach WebGL exportiert, ein ReactJS-Dashboard gebaut und Telemetrie per REST API/JSON in MongoDB übertragen.",
+        "id": "Sebagai lead software developer, saya memodelkan mesin di SolidWorks, menyimulasikan kinematikanya di Unity 3D lalu meng-export ke WebGL, membangun dashboard ReactJS, dan mengalirkan telemetri lewat REST API/JSON ke MongoDB."
+      },
+      "outcome": {
+        "en": "Used as a training tool to understand machine operation without physical access to the machine.",
+        "de": "Dient als Schulungswerkzeug, um den Maschinenbetrieb ohne physischen Zugang zur Maschine zu verstehen.",
+        "id": "Dipakai sebagai alat pelatihan untuk memahami operasional mesin tanpa akses fisik ke mesin."
+      }
     },
     "tech": [
       "FANUC ROBOSHOT α-SiA",
@@ -829,14 +948,14 @@
       "id": "Sistem Drainase Otomatis Terpusat (Kompresor Atlas Copco)"
     },
     "summary": {
-      "en": "NodeMCU-based automated condensate drainage for 10 compressors, replacing manual daily drainage.",
-      "de": "NodeMCU-basierte automatisierte Kondensatentwässerung für 10 Kompressoren anstelle der manuellen täglichen Entwässerung.",
-      "id": "Drainase kondensat otomatis berbasis NodeMCU untuk 10 kompresor, menggantikan drainase manual harian."
+      "en": "Automatic condensate drainage for 10 Atlas Copco compressors with NodeMCU and solenoid valves.",
+      "de": "Automatische Kondensatableitung für 10 Atlas-Copco-Kompressoren mit NodeMCU und Magnetventilen.",
+      "id": "Pembuangan kondensat otomatis untuk 10 kompresor Atlas Copco dengan NodeMCU dan solenoid valve."
     },
     "description": {
-      "en": "Automated condensate drainage for 10 Atlas Copco compressors using a NodeMCU-based control system, replacing manual daily drainage with timer-controlled solenoid valves.",
-      "de": "Automatisierte die Kondensatentwässerung für 10 Atlas-Copco-Kompressoren mit einem NodeMCU-basierten Steuerungssystem und ersetzte die manuelle tägliche Entwässerung durch zeitgesteuerte Magnetventile.",
-      "id": "Mengotomatisasi drainase kondensat untuk 10 kompresor Atlas Copco menggunakan sistem kontrol berbasis NodeMCU, menggantikan drainase manual harian dengan solenoid valve yang dikontrol timer."
+      "en": "NodeMCU-based central control that drains the condensate of 10 Atlas Copco compressors through timer-controlled solenoid valves.",
+      "de": "NodeMCU-basierte zentrale Steuerung, die das Kondensat von 10 Atlas-Copco-Kompressoren über zeitgesteuerte Magnetventile ableitet.",
+      "id": "Kontrol terpusat berbasis NodeMCU yang membuang kondensat dari 10 kompresor Atlas Copco lewat solenoid valve dengan timer."
     },
     "responsibilities": {
       "en": [
@@ -857,6 +976,23 @@
         "Memprogram penjadwalan drainase otomatis dan logika kontrol berbasis timer.",
         "Melakukan pengujian sistem untuk memverifikasi operasi valve yang akurat dan reliable."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "The condensate of 10 Atlas Copco compressors was drained by hand every day.",
+        "de": "Das Kondensat von 10 Atlas-Copco-Kompressoren wurde täglich von Hand abgelassen.",
+        "id": "Kondensat dari 10 kompresor Atlas Copco dibuang secara manual setiap hari."
+      },
+      "solution": {
+        "en": "I designed and assembled a NodeMCU control with normally closed solenoid valves on all 10 units, programmed the timer-based drainage schedule and tested the valve operation.",
+        "de": "Ich habe eine NodeMCU-Steuerung mit stromlos geschlossenen Magnetventilen an allen 10 Kompressoren entworfen und aufgebaut, den zeitgesteuerten Ablassplan programmiert und den Ventilbetrieb getestet.",
+        "id": "Saya merancang dan merakit kontrol NodeMCU dengan solenoid valve normally closed di ke-10 unit, memprogram jadwal pembuangan berbasis timer, dan menguji kerja valve."
+      },
+      "outcome": {
+        "en": "Drainage runs automatically; about 1 hour of manual work per day is no longer needed.",
+        "de": "Das Ablassen läuft automatisch; etwa 1 Stunde manuelle Arbeit pro Tag entfällt.",
+        "id": "Pembuangan berjalan otomatis; sekitar 1 jam kerja manual per hari tidak lagi diperlukan."
+      }
     },
     "tech": [
       "NodeMCU",
@@ -881,14 +1017,14 @@
       "id": "Monitoring Temperatur Early-Warning untuk Mesin Spot Welding"
     },
     "summary": {
-      "en": "Threshold-based temperature monitoring with audible alerts to prevent overheating-related weld failures.",
-      "de": "Schwellenwertbasierte Temperaturüberwachung mit akustischen Warnungen zur Vermeidung überhitzungsbedingter Schweißfehler.",
-      "id": "Monitoring temperatur berbasis threshold dengan alert audible untuk mencegah kegagalan las akibat overheating."
+      "en": "Rule-based temperature alarm for spot welding machines: audible warning when a safe limit is exceeded.",
+      "de": "Regelbasierte Temperaturwarnung für Punktschweißmaschinen: akustisches Signal bei Überschreiten eines Grenzwerts.",
+      "id": "Alarm suhu rule-based untuk mesin spot welding: peringatan bunyi saat batas aman terlampaui."
     },
     "description": {
-      "en": "Developed an early-warning temperature monitoring system for hanging-type spot welding machines to detect excessive heat and prevent overheating-related failures.",
-      "de": "Entwickelte ein Frühwarn-Temperaturüberwachungssystem für hängende Punktschweißmaschinen zur Erkennung übermäßiger Hitze und zur Vermeidung überhitzungsbedingter Ausfälle.",
-      "id": "Mengembangkan sistem monitoring temperatur early-warning untuk mesin spot welding tipe gantung guna mendeteksi panas berlebih dan mencegah kegagalan akibat overheating."
+      "en": "Early-warning temperature monitoring for hanging-type spot welding machines that detects excessive heat before it causes weld failures.",
+      "de": "Frühwarnsystem zur Temperaturüberwachung an hängenden Punktschweißmaschinen, das Überhitzung erkennt, bevor sie zu Schweißfehlern führt.",
+      "id": "Monitoring suhu dengan peringatan dini untuk mesin spot welding tipe gantung yang mendeteksi panas berlebih sebelum menyebabkan kegagalan las."
     },
     "responsibilities": {
       "en": [
@@ -909,6 +1045,23 @@
         "Memprogram logika threshold untuk memicu alert buzzer audible saat batas aman terlampaui.",
         "Melakukan kalibrasi sensor dan pengujian sistem untuk alert yang akurat dan responsif."
       ]
+    },
+    "brief": {
+      "problem": {
+        "en": "Hanging-type spot welding machines could overheat without warning, with the risk of weld failures.",
+        "de": "Hängende Punktschweißmaschinen konnten ohne Vorwarnung überhitzen, mit dem Risiko von Schweißfehlern.",
+        "id": "Mesin spot welding tipe gantung bisa overheat tanpa peringatan, dengan risiko kegagalan las."
+      },
+      "solution": {
+        "en": "I built a microcontroller system (NodeMCU) with temperature sensors at the critical points; rule-based threshold logic triggers an audible alarm. Sensors were calibrated and the system tested.",
+        "de": "Ich habe ein Mikrocontroller-System (NodeMCU) mit Temperatursensoren an den kritischen Stellen gebaut; eine regelbasierte Grenzwertlogik löst einen akustischen Alarm aus. Sensoren wurden kalibriert und das System getestet.",
+        "id": "Saya membuat sistem mikrokontroler (NodeMCU) dengan sensor suhu di titik-titik kritis; logika threshold rule-based memicu alarm bunyi. Sensor dikalibrasi dan sistem diuji."
+      },
+      "outcome": {
+        "en": "Operators receive an audible warning as soon as the temperature exceeds the safe limit.",
+        "de": "Bediener erhalten ein akustisches Warnsignal, sobald die Temperatur den sicheren Grenzwert überschreitet.",
+        "id": "Operator mendapat peringatan bunyi begitu suhu melewati batas aman."
+      }
     },
     "tech": [
       "NodeMCU",

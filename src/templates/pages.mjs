@@ -173,7 +173,7 @@ export function projectsPage(d, ctx) {
       </section>
 
       <section class="max-w-5xl mx-auto px-6 pb-24 md:pb-32">
-        <div id="projects-list" class="grid md:grid-cols-2 gap-6">${renderProjectsList(d, ctx.root)}</div>
+        <div id="projects-list">${renderProjectsList(d, ctx.root)}</div>
       </section>
     </main>`,
   };

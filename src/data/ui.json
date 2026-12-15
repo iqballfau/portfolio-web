@@ -41,7 +41,7 @@
       "label": "REC.02 — PROJECTS",
       "heading": "Case studies",
       "headingAll": "All projects",
-      "subheadingAll": "Full documentation of industrial IoT & automation projects I've worked on.",
+      "subheadingAll": "Industrial IoT and automation projects: four case studies in detail, the others in short form.",
       "viewAll": "View all projects →",
       "viewDetail": "View detail →",
       "backToProjects": "← All projects",
@@ -63,6 +63,11 @@
         "flow": "Data flow",
         "decisions": "Technical decisions & trade-offs",
         "outcome": "Outcome"
+      },
+      "otherHeading": "Further projects",
+      "brief": {
+        "problem": "Problem",
+        "solution": "Solution"
       }
     },
     "education": {
@@ -179,7 +184,7 @@
       "label": "REC.02 — PROJEKTE",
       "heading": "Fallstudien",
       "headingAll": "Alle Projekte",
-      "subheadingAll": "Vollständige Dokumentation der industriellen IoT- und Automatisierungsprojekte, an denen ich gearbeitet habe.",
+      "subheadingAll": "Projekte aus Industrial IoT und Automatisierung: vier Fallstudien im Detail, die übrigen in Kurzform.",
       "viewAll": "Alle Projekte ansehen →",
       "viewDetail": "Details ansehen →",
       "backToProjects": "← Alle Projekte",
@@ -201,6 +206,11 @@
         "flow": "Datenfluss",
         "decisions": "Technische Entscheidungen & Abwägungen",
         "outcome": "Ergebnis"
+      },
+      "otherHeading": "Weitere Projekte",
+      "brief": {
+        "problem": "Ausgangslage",
+        "solution": "Lösung"
       }
     },
     "education": {
@@ -317,7 +327,7 @@
       "label": "REC.02 — PROJECT",
       "heading": "Studi kasus",
       "headingAll": "Semua project",
-      "subheadingAll": "Dokumentasi lengkap project industrial IoT & automation yang pernah saya kerjakan.",
+      "subheadingAll": "Project Industrial IoT dan automation: empat studi kasus secara rinci, sisanya dalam bentuk ringkas.",
       "viewAll": "Lihat semua project →",
       "viewDetail": "Lihat detail →",
       "backToProjects": "← Semua project",
@@ -339,6 +349,11 @@
         "flow": "Alur data",
         "decisions": "Keputusan teknis & trade-off",
         "outcome": "Hasil"
+      },
+      "otherHeading": "Project lainnya",
+      "brief": {
+        "problem": "Masalah",
+        "solution": "Solusi"
       }
     },
     "education": {
