@@ -148,10 +148,27 @@ To ship the final CVs: replace the three files under the same names, set
 ### Set the introduction video
 
 Put the YouTube URL in `src/data/profile.json` → `introVideo.url` (watch, `youtu.be` or
-embed URL). Until then it holds `YOUTUBE_URL_PLACEHOLDER` and nothing is rendered. A valid
-URL shows a "Watch on YouTube" link in the About section (texts in `ui.json` →
-`about.video`). It is a link, not an embed: no request to YouTube, no CSP or privacy-policy
-change.
+embed URL); without a valid URL nothing is rendered. The About section then shows a
+self-hosted thumbnail (`introVideo.thumbnail` + `-640.webp` / `-1280.webp`, in
+`assets/images/video/`) that links to youtube.com (texts in `ui.json` → `about.video`).
+It is a link, not an embed, and the thumbnail is served from this site: no request to
+YouTube, no CSP or privacy-policy change. `npm run verify` checks the link, the two
+thumbnail files and that no page loads images from YouTube's servers. For a new video,
+replace both thumbnail files (e.g. from `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`,
+resized to 640 and 1280 px wide WebP).
+
+### Degree recognition (ZAB)
+
+`src/data/education.json` → `recognition`: `text` (DE/EN/ID) is shown in the About section
+and on the CV page. The document link (`url`) is rendered, and shipped in the page data,
+only when `linkPublic` is `true`. Set it only after the file is shared as "anyone with the
+link" (it contains personal data such as the date of birth). `npm run verify` checks that
+the link is rendered exactly when `linkPublic` is `true` and warns while it is not.
+
+### Upwork profile link
+
+`src/data/profile.json` → `upworkUrl`: shown as a button in the contact section and listed
+in the person's `sameAs` (structured data).
 
 ### Add a language
 
@@ -169,9 +186,11 @@ change.
 
 - `npm run check:upwork-terms`: scans `src/data/*.json` and the built pages (not the legal
   pages) against `docs/upwork-reference.md`. Forbidden terms (Node-RED, anomaly detection,
-  predictive maintenance, AI claims, prices), missing required terms ("Data Gateway",
-  "rule-based") and mismatching official numbers fail; fields marked `MENUNGGU` are
-  warnings. Keep `docs/upwork-reference.md` in sync with the Upwork profile by hand
+  predictive maintenance, AI claims, "high availability", prices), missing required terms
+  ("Data Gateway", "rule-based", "read-only", the Upwork profile URL), hidden names (whole
+  site, or project pages only: company names are anonymised there) and mismatching
+  official numbers fail; fields marked `MENUNGGU` and documented conflicts (`KONFLIK`) are
+  warnings, `—` means "not stated on Upwork". Keep `docs/upwork-reference.md` in sync with the Upwork profile by hand
   (no scraping, no API). Also runs in CI.
 - `npm run release:pr -- --dry-run`: checks branch, clean tree, `origin` and `gh`, runs
   build (must not change files), verify and the Upwork check, and prints the PR body.

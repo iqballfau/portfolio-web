@@ -77,7 +77,9 @@
     },
     "education": {
       "label": "REC.05 — EDUCATION",
-      "heading": "Education"
+      "heading": "Education",
+      "recognitionLabel": "Degree recognition (Germany)",
+      "recognitionLink": "View evaluation (PDF)"
     },
     "certifications": {
       "label": "REC.06 — CERTIFICATIONS",
@@ -225,7 +227,9 @@
     },
     "education": {
       "label": "REC.05 — AUSBILDUNG",
-      "heading": "Ausbildung"
+      "heading": "Ausbildung",
+      "recognitionLabel": "Anerkennung des Abschlusses (Deutschland)",
+      "recognitionLink": "Bewertung ansehen (PDF)"
     },
     "certifications": {
       "label": "REC.06 — ZERTIFIZIERUNGEN",
@@ -373,7 +377,9 @@
     },
     "education": {
       "label": "REC.05 — EDUKASI",
-      "heading": "Pendidikan"
+      "heading": "Pendidikan",
+      "recognitionLabel": "Penyetaraan ijazah (Jerman)",
+      "recognitionLink": "Lihat hasil penyetaraan (PDF)"
     },
     "certifications": {
       "label": "REC.06 — SERTIFIKASI",

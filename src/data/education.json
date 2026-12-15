@@ -17,16 +17,25 @@
   ],
   "bullets": {
     "en": [
-      "Final project: Designed and built a web-based Digital Twin (SolidWorks/Unity 3D kinematics exported to WebGL, ReactJS dashboard) for a FANUC ROBOSHOT injection molding machine — Case Study: PT. Biggy Cemerlang — streaming live telemetry via REST API to MongoDB.",
+      "Final project: Designed and built a web-based Digital Twin (SolidWorks/Unity 3D kinematics exported to WebGL, ReactJS dashboard) for a FANUC ROBOSHOT injection molding machine — case study at an injection molding company — streaming live telemetry via REST API to MongoDB.",
       "Used as a training tool for understanding injection molding machine operation without requiring physical machine access."
     ],
     "de": [
-      "Abschlussprojekt: Entwarf und baute einen webbasierten Digital Twin (SolidWorks/Unity-3D-Kinematik, exportiert nach WebGL, ReactJS-Dashboard) für eine FANUC-ROBOSHOT-Spritzgießmaschine – Fallstudie: PT. Biggy Cemerlang – mit Live-Telemetrie-Streaming via REST API nach MongoDB.",
+      "Abschlussprojekt: Entwarf und baute einen webbasierten Digital Twin (SolidWorks/Unity-3D-Kinematik, exportiert nach WebGL, ReactJS-Dashboard) für eine FANUC-ROBOSHOT-Spritzgießmaschine – Fallstudie in einem Spritzgießbetrieb – mit Live-Telemetrie-Streaming via REST API nach MongoDB.",
       "Diente als Trainingswerkzeug zum Verständnis des Betriebs von Spritzgießmaschinen ohne physischen Maschinenzugang."
     ],
     "id": [
-      "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — Studi Kasus: PT. Biggy Cemerlang — streaming telemetri live via REST API ke MongoDB.",
+      "Proyek akhir: Merancang dan membangun Digital Twin berbasis web (kinematika SolidWorks/Unity 3D di-export ke WebGL, dashboard ReactJS) untuk mesin injection molding FANUC ROBOSHOT — studi kasus di perusahaan injection molding — streaming telemetri live via REST API ke MongoDB.",
       "Digunakan sebagai alat pelatihan untuk memahami operasional mesin injection molding tanpa memerlukan akses fisik ke mesin."
     ]
+  },
+  "recognition": {
+    "text": {
+      "en": "Credential evaluation by the ZAB (Central Office for Foreign Education at the KMK), Bonn, 08.07.2026: the degree corresponds to a German qualification at Berufsfachschule (vocational school) level.",
+      "de": "Zeugnisbewertung der ZAB (Zentralstelle für ausländisches Bildungswesen der KMK), Bonn, 08.07.2026: Der Abschluss entspricht einem deutschen Abschluss auf Berufsfachschulebene.",
+      "id": "Penyetaraan ijazah oleh ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn, 08.07.2026: gelar ini setara dengan kualifikasi Jerman pada jenjang Berufsfachschule (sekolah kejuruan)."
+    },
+    "url": "https://drive.google.com/file/d/1AhmlHmS4cnrFoHdReA8QQc3OuMTXtjug/view?usp=drivesdk",
+    "linkPublic": true
   }
 }

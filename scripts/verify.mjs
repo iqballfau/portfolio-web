@@ -488,7 +488,7 @@ function i18nChecks(files) {
 
 /* ---------------- Owner placeholders ---------------- */
 function placeholderChecks(files) {
-  section("Owner placeholders (CV PDFs, introduction video)");
+  section("Owner placeholders (CV PDFs, introduction video, degree recognition)");
   // CV PDFs: placeholders are allowed while SITE.cvPdfPlaceholder is true.
   const cvFiles = SITE.langs.map((l) => SITE.cvPdf.replace("{LANG}", l.toUpperCase()));
   const missing = cvFiles.filter((f) => !existsSync(join(ROOT, f)));
@@ -511,10 +511,30 @@ function placeholderChecks(files) {
     ok(!html.includes("YOUTUBE_URL_PLACEHOLDER"), `${relative(ROOT, f)}: video placeholder rendered`);
   }
   const index = readFileSync(join(ROOT, "index.html"), "utf8");
-  if (id) ok(index.includes(`https://www.youtube.com/watch?v=${id}`), "index.html: introduction video link missing");
-  else {
+  if (id) {
+    ok(index.includes(`https://www.youtube.com/watch?v=${id}`), "index.html: introduction video link missing");
+    const thumb = profile.introVideo.thumbnail;
+    if (thumb) {
+      for (const w of [640, 1280]) ok(existsSync(join(ROOT, `${thumb}-${w}.webp`)), `video thumbnail missing: ${thumb}-${w}.webp`);
+      ok(index.includes(`${thumb}-640.webp`), "index.html: video thumbnail not rendered");
+    }
+  } else {
     ok(!/youtube\.com|youtu\.be/.test(index), "index.html: video link rendered without a valid URL");
     warn("introduction video not set: fill src/data/profile.json → introVideo.url");
+  }
+  // Thumbnails are self-hosted: no page may load images from YouTube's servers.
+  for (const f of files) ok(!/ytimg\.com|img\.youtube\.com/.test(readFileSync(f, "utf8")), `${relative(ROOT, f)}: loads a YouTube-hosted image`);
+
+  // Degree recognition: the document link is rendered only when linkPublic is true.
+  const edu = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8"));
+  const rec = edu.recognition;
+  if (rec?.url) {
+    const shown = files.some((f) => readFileSync(f, "utf8").includes(rec.url));
+    if (rec.linkPublic) ok(shown, "recognition link missing although linkPublic is true");
+    else {
+      ok(!shown, "recognition link rendered although linkPublic is false");
+      warn("degree recognition document not linked yet: share it publicly, then set education.json → recognition.linkPublic: true");
+    }
   }
 }
 

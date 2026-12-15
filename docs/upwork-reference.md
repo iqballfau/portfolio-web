@@ -2,19 +2,29 @@
 
 Read by `npm run check:upwork-terms` (`scripts/check-upwork-terms.mjs`). Keep the section
 headings and the list/table format; the checker parses them. Values marked `MENUNGGU`
-are still waiting for the owner and are reported as warnings, not errors.
-No scraping, no API: this file is maintained by hand.
+are still waiting for the owner, values marked `KONFLIK` are documented conflicts (both
+are reported as warnings, not errors); `—` means "not stated on Upwork" (not checked).
+No scraping: this file is maintained by hand. The Upwork values below were read once from
+the owner's own Upwork profile on 2026-12-15 and summarised here, not copied into the site.
 
-Status: 2026-12-15, filled from the owner's brief; fields marked `MENUNGGU` are open.
+Status: 2026-12-15.
 
 ## Profile
 
 | Field | Value |
 |---|---|
-| Title | MENUNGGU |
-| Overview | MENUNGGU |
+| Profile URL | https://www.upwork.com/freelancers/~01a6890c4b106bbdfa (linked in the site's contact section and in `sameAs`) |
+| Title | Industrial IoT Engineer, PLC to Dashboard, OPC UA, Modbus, MQTT (as on Upwork, 2026-12-15) |
+| Overview | Summary: connects Siemens S7, Mitsubishi FX5U and Keyence KV-8000 machines to live dashboards without replacing the existing equipment; results from a multinational auto-parts plant; small first steps (integration plan, PLC → gateway → database, dashboard MVP). |
 | Positioning | Industrial IoT (IIoT), PLC programming (Siemens S7, Mitsubishi FX5U, Keyence), OT/IT integration, dashboards |
-| Client wording | anonymous: "a multinational auto-parts plant" (no company or client names) |
+| Client wording | anonymous: "a multinational auto-parts plant"; no company, client or employer names on the site |
+| Main focus | Full-time role first; the freelance side is built up step by step. |
+| Freelance services | PLC-to-dashboard integration; machine data acquisition and monitoring; alerts and workflows; integration planning. |
+| Collaboration model | Remote. The partner prepares the PLC side and the database interface; I take over from the gateway onwards: gateway → database → dashboard → alerts. |
+
+Differences between the Upwork overview and the site (decide on the Upwork side, not here):
+Upwork lists Node-RED (forbidden on the site), MQTT and Python edge gateways (no project
+source on the site yet), and "22+ machines (33 parameters each)" (see Official numbers).
 
 ## Catalog
 
@@ -32,6 +42,8 @@ Each must appear somewhere in the site content (`re:` = regular expression).
 
 - `Data Gateway`
 - `re:/rule-based|regelbasiert/i`
+- `re:/read-only/i`
+- `upwork.com/freelancers/~01a6890c4b106bbdfa`
 
 ## Forbidden terms
 
@@ -54,6 +66,8 @@ says otherwise). Legal pages (Impressum, Datenschutz) are not scanned.
 - `künstliche Intelligenz`
 - `kecerdasan buatan`
 - `machine learning`
+- `high availability`
+- `Hochverfügbarkeit`
 - `re:/\bpric(e|es|ing)\b/i`
 - `re:/\bPreise?\b/`
 - `re:/\bharga\b/i`
@@ -62,24 +76,39 @@ says otherwise). Legal pages (Impressum, Datenschutz) are not scanned.
 
 ## Hidden names
 
-Company or client names that must never appear on the site. One per line; `MENUNGGU`
-means the owner has not named any yet (the employer names in the CV/experience are public).
+Names that must never appear anywhere on the site (owner decisions 2026-12-15: hidden as on
+Upwork on the project pages, and employer names hidden in the experience section too).
+Legal pages are not scanned.
 
-- MENUNGGU
+- Musashi
+- Samudra Teknologi
+- Biggy Cemerlang
+- Mekar Armada
+- `re:/\bContinental\b/`
+- Universitas Logistik
+- `re:/\bULBI\b/`
+- International University of Logistics
+
+## Hidden names (project pages)
+
+Additional names hidden only in `src/data/projects.json` and the project pages.
+
+- —
 
 ## Official numbers
 
-Numbers as they are stated on Upwork. When `Upwork value` is filled, the checker requires
-that exact value to appear in the site content; when it differs from `Site value`, fix the
-site or the Upwork profile (record the conflict in `CONTENT_TODO.md`, do not pick one).
+Numbers as they are stated on Upwork. When `Upwork value` is a value, the checker requires
+it to appear in the site content and to equal `Site value`. `KONFLIK` = documented in
+`CONTENT_TODO.md`, the site follows the owner's decision. `Upwork wording` is for reference.
 
-| Key | Site value | Upwork value |
-|---|---|---|
-| Forging machines (PRJ-02) | 13 | MENUNGGU |
-| Parameters per forging machine (PRJ-02) | up to 33 | MENUNGGU |
-| External sensors (PRJ-02) | 13 | MENUNGGU |
-| Heat treatment machines (PRJ-05) | 9 | MENUNGGU |
-| Parameters per heat treatment machine (PRJ-05) | 28 | MENUNGGU |
-| Energy measurement points (PRJ-04) | 130 | MENUNGGU |
-| Wireless access points (PRJ-07) | 25 | MENUNGGU |
-| Manual meter reading saved (PRJ-04) | about 2 hours per day | MENUNGGU |
+| Key | Site value | Upwork value | Upwork wording |
+|---|---|---|---|
+| Forging machines (PRJ-02) | 13 | 13 | "13 forging machines" |
+| Parameters per forging machine (PRJ-02) | more than 33 | KONFLIK: Upwork "33 parameters each", owner decision 2026-12-15 "more than 33" | "33 parameters each" |
+| External sensors (PRJ-02) | 13 | — | |
+| Heat treatment machines (PRJ-05) | 9 | — | |
+| Parameters per heat treatment machine (PRJ-05) | 28 | — | |
+| Machines on one dashboard | 13 forging + 9 heat treatment | KONFLIK: Upwork "22+ machines (33 parameters each)", heat treatment has 28 each | "22+ machines (33 parameters each)" |
+| Energy measurement points (PRJ-04) | 130 | 130 | "130-point plant-wide energy monitoring" |
+| Wireless access points (PRJ-07) | 25 | 25 | "25-AP industrial wireless network" |
+| Manual meter reading saved (PRJ-04) | about 2 hours per day | about 2 hours per day | "~2 hrs/day" |
