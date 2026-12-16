@@ -47,7 +47,7 @@
       "label": "REC.02 — PROJECTS",
       "heading": "Case studies",
       "headingAll": "All projects",
-      "subheadingAll": "Industrial IoT and automation projects: four case studies in detail, the others in short form.",
+      "subheadingAll": "OT/IT integration projects from the shop floor to the database and dashboard: four case studies in detail, nine projects in short form.",
       "viewAll": "View all projects →",
       "viewDetail": "View detail →",
       "backToProjects": "← All projects",
@@ -64,30 +64,27 @@
       "noscript": "Please enable JavaScript to view this project, or open the project list.",
       "cs": {
         "label": "Case study",
-        "context": "Context & challenge",
-        "architecture": "Architecture & approach",
+        "context": "Business & shop-floor challenge",
+        "architecture": "OT-to-IT architecture & implementation",
         "flow": "Data flow",
         "decisions": "Technical decisions & trade-offs",
-        "outcome": "Outcome"
+        "outcome": "Measurable impact / outcomes",
+        "techStack": "Verified tech stack"
       },
       "otherHeading": "Further projects",
       "brief": {
         "problem": "Problem",
-        "solution": "Solution"
+        "solution": "Solution",
+        "outcome": "Outcome"
       }
     },
     "education": {
       "label": "REC.05 — EDUCATION",
-      "heading": "Education",
-      "recognitionLabel": "Degree recognition (Germany)",
-      "recognitionLink": "View evaluation (PDF)",
-      "diplomaLabel": "Diploma",
-      "diplomaLink": "View diploma (PDF)"
+      "heading": "Education"
     },
     "certifications": {
       "label": "REC.06 — CERTIFICATIONS",
-      "heading": "Certifications & achievements",
-      "link": "View document"
+      "heading": "Certifications & achievements"
     },
     "languages": {
       "label": "REC.07 — LANGUAGES",
@@ -96,7 +93,7 @@
     "contact": {
       "label": "REC.08 — CONTACT",
       "heading": "Get in touch",
-      "body": "For roles in Industrial IoT, automation or OT/IT integration, and for integration projects: send me an email.",
+      "body": "For roles in OT/IT integration, Industrial IoT or automation, and for integration projects: send me an email.",
       "emailCta": "Send an email"
     },
     "cv": {
@@ -122,18 +119,18 @@
     "meta": {
       "home": {
         "title": "Iqbal Fauzan — OT/IT Integration Engineer",
-        "description": "Iqbal Fauzan, OT/IT integration engineer: connects shop-floor machines from several PLC brands to IT systems via OPC UA, Modbus and MQTT, for central monitoring, energy data and dashboards."
+        "description": "Iqbal Fauzan, OT/IT integration engineer: connects shop-floor machines from several PLC brands to IT systems via OPC UA and Modbus TCP, for central monitoring, energy data and dashboards."
       },
       "projects": {
         "title": "Projects — Iqbal Fauzan",
-        "description": "Industrial IoT and automation projects by Iqbal Fauzan: four case studies (IIoT platform, forging, energy monitoring, heat treatment) and further projects."
+        "description": "OT/IT integration projects by Iqbal Fauzan: four case studies (IIoT platform, OPC UA on Siemens S7-1200, energy monitoring, heat treatment) and nine projects in short form."
       },
       "project": {
         "title": "Project detail — Iqbal Fauzan"
       },
       "cv": {
         "title": "CV — Iqbal Fauzan",
-        "description": "CV of Iqbal Fauzan, OT/IT integration engineer: experience, education, certifications, skills and languages."
+        "description": "CV of Iqbal Fauzan, OT/IT Integration Engineer: experience, education, certifications, skills and languages."
       },
       "notFound": {
         "title": "Page not found — Iqbal Fauzan",
@@ -168,7 +165,7 @@
       "language": "Sprache"
     },
     "hero": {
-      "eyebrow": "OT/IT-INTEGRATIONSINGENIEUR",
+      "eyebrow": "OT/IT INTEGRATION ENGINEER",
       "tagline": "Maschinenanbindung, OPC UA, SPS und Produktionsdaten: Ich verbinde Maschinen der Fertigung mit IT-Systemen.",
       "status": "Verfügbar ab 09/2027 · umzugsbereit innerhalb Deutschlands",
       "ctaProjects": "Fallstudien ansehen",
@@ -201,7 +198,7 @@
       "label": "REC.02 — PROJEKTE",
       "heading": "Fallstudien",
       "headingAll": "Alle Projekte",
-      "subheadingAll": "Projekte aus Industrial IoT und Automatisierung: vier Fallstudien im Detail, die übrigen in Kurzform.",
+      "subheadingAll": "OT/IT-Integrationsprojekte von der Fertigung bis zu Datenbank und Dashboard: vier Fallstudien im Detail, neun Projekte in Kurzform.",
       "viewAll": "Alle Projekte ansehen →",
       "viewDetail": "Details ansehen →",
       "backToProjects": "← Alle Projekte",
@@ -218,30 +215,27 @@
       "noscript": "Bitte aktivieren Sie JavaScript, um dieses Projekt anzuzeigen, oder öffnen Sie die Projektliste.",
       "cs": {
         "label": "Fallstudie",
-        "context": "Ausgangslage & Herausforderung",
-        "architecture": "Architektur & Vorgehen",
+        "context": "Ausgangslage in Betrieb und Fertigung",
+        "architecture": "OT/IT-Architektur & Umsetzung",
         "flow": "Datenfluss",
         "decisions": "Technische Entscheidungen & Abwägungen",
-        "outcome": "Ergebnis"
+        "outcome": "Messbare Ergebnisse",
+        "techStack": "Belegter Technologie-Stack"
       },
       "otherHeading": "Weitere Projekte",
       "brief": {
         "problem": "Ausgangslage",
-        "solution": "Lösung"
+        "solution": "Lösung",
+        "outcome": "Ergebnis"
       }
     },
     "education": {
       "label": "REC.05 — AUSBILDUNG",
-      "heading": "Ausbildung",
-      "recognitionLabel": "Anerkennung des Abschlusses (Deutschland)",
-      "recognitionLink": "Bewertung ansehen (PDF)",
-      "diplomaLabel": "Abschlusszeugnis",
-      "diplomaLink": "Zeugnis ansehen (PDF)"
+      "heading": "Ausbildung"
     },
     "certifications": {
       "label": "REC.06 — ZERTIFIZIERUNGEN",
-      "heading": "Zertifizierungen & Erfolge",
-      "link": "Dokument ansehen"
+      "heading": "Zertifizierungen & Erfolge"
     },
     "languages": {
       "label": "REC.07 — SPRACHEN",
@@ -250,7 +244,7 @@
     "contact": {
       "label": "REC.08 — KONTAKT",
       "heading": "Kontakt aufnehmen",
-      "body": "Für Stellen in Industrial IoT, Automatisierung oder OT/IT-Integration sowie für Integrationsprojekte: Schreiben Sie mir eine E-Mail.",
+      "body": "Für Stellen in OT/IT-Integration, Industrial IoT oder Automatisierung sowie für Integrationsprojekte: Schreiben Sie mir eine E-Mail.",
       "emailCta": "E-Mail senden"
     },
     "cv": {
@@ -275,19 +269,19 @@
     },
     "meta": {
       "home": {
-        "title": "Iqbal Fauzan — OT/IT-Integrationsingenieur",
-        "description": "Iqbal Fauzan, OT/IT-Integrationsingenieur: bindet Maschinen unterschiedlicher SPS-Hersteller über OPC UA, Modbus und MQTT an IT-Systeme an – für zentrales Monitoring, Energiedaten und Dashboards."
+        "title": "Iqbal Fauzan — OT/IT Integration Engineer",
+        "description": "Iqbal Fauzan, OT/IT Integration Engineer: bindet Maschinen unterschiedlicher SPS-Hersteller über OPC UA und Modbus TCP an IT-Systeme an – für zentrales Monitoring, Energiedaten und Dashboards."
       },
       "projects": {
         "title": "Projekte — Iqbal Fauzan",
-        "description": "Projekte von Iqbal Fauzan aus Industrial IoT und Automatisierung: vier Fallstudien (IIoT-Plattform, Schmiede, Energieüberwachung, Wärmebehandlung) und weitere Projekte."
+        "description": "OT/IT-Integrationsprojekte von Iqbal Fauzan: vier Fallstudien (IIoT-Plattform, OPC UA auf Siemens S7-1200, Energiemonitoring, Wärmebehandlung) und neun Projekte in Kurzform."
       },
       "project": {
         "title": "Projektdetails — Iqbal Fauzan"
       },
       "cv": {
         "title": "Lebenslauf — Iqbal Fauzan",
-        "description": "Lebenslauf von Iqbal Fauzan, OT/IT-Integrationsingenieur: Berufserfahrung, Ausbildung, Zertifikate, Kenntnisse und Sprachen."
+        "description": "Lebenslauf von Iqbal Fauzan, OT/IT Integration Engineer: Berufserfahrung, Ausbildung, Zertifikate, Kenntnisse und Sprachen."
       },
       "notFound": {
         "title": "Seite nicht gefunden — Iqbal Fauzan",
@@ -355,7 +349,7 @@
       "label": "REC.02 — PROJECT",
       "heading": "Studi kasus",
       "headingAll": "Semua project",
-      "subheadingAll": "Project Industrial IoT dan automation: empat studi kasus secara rinci, sisanya dalam bentuk ringkas.",
+      "subheadingAll": "Project integrasi OT/IT dari lantai produksi hingga database dan dashboard: empat studi kasus secara rinci, sembilan project dalam bentuk ringkas.",
       "viewAll": "Lihat semua project →",
       "viewDetail": "Lihat detail →",
       "backToProjects": "← Semua project",
@@ -372,30 +366,27 @@
       "noscript": "Aktifkan JavaScript untuk melihat project ini, atau buka daftar project.",
       "cs": {
         "label": "Studi kasus",
-        "context": "Konteks & tantangan",
-        "architecture": "Arsitektur & pendekatan",
+        "context": "Tantangan bisnis & shop floor",
+        "architecture": "Arsitektur & implementasi OT-ke-IT",
         "flow": "Alur data",
         "decisions": "Keputusan teknis & trade-off",
-        "outcome": "Hasil"
+        "outcome": "Dampak terukur / hasil",
+        "techStack": "Tech stack terverifikasi"
       },
       "otherHeading": "Project lainnya",
       "brief": {
         "problem": "Masalah",
-        "solution": "Solusi"
+        "solution": "Solusi",
+        "outcome": "Hasil"
       }
     },
     "education": {
       "label": "REC.05 — EDUKASI",
-      "heading": "Pendidikan",
-      "recognitionLabel": "Penyetaraan ijazah (Jerman)",
-      "recognitionLink": "Lihat hasil penyetaraan (PDF)",
-      "diplomaLabel": "Ijazah",
-      "diplomaLink": "Lihat ijazah (PDF)"
+      "heading": "Pendidikan"
     },
     "certifications": {
       "label": "REC.06 — SERTIFIKASI",
-      "heading": "Sertifikasi & prestasi",
-      "link": "Lihat dokumen"
+      "heading": "Sertifikasi & prestasi"
     },
     "languages": {
       "label": "REC.07 — BAHASA",
@@ -404,7 +395,7 @@
     "contact": {
       "label": "REC.08 — KONTAK",
       "heading": "Mari terhubung",
-      "body": "Untuk posisi di bidang Industrial IoT, automation, atau integrasi OT/IT, maupun untuk proyek integrasi: kirimkan email ke saya.",
+      "body": "Untuk posisi di bidang integrasi OT/IT, Industrial IoT, atau otomasi, maupun untuk proyek integrasi: kirimkan email ke saya.",
       "emailCta": "Kirim email"
     },
     "cv": {
@@ -430,18 +421,18 @@
     "meta": {
       "home": {
         "title": "Iqbal Fauzan — OT/IT Integration Engineer",
-        "description": "Iqbal Fauzan, OT/IT integration engineer: menghubungkan mesin dari beberapa merek PLC ke sistem IT melalui OPC UA, Modbus, dan MQTT untuk monitoring terpusat, data energi, dan dashboard."
+        "description": "Iqbal Fauzan, OT/IT integration engineer: menghubungkan mesin dari beberapa merek PLC ke sistem IT melalui OPC UA dan Modbus TCP untuk monitoring terpusat, data energi, dan dashboard."
       },
       "projects": {
         "title": "Project — Iqbal Fauzan",
-        "description": "Project Industrial IoT dan automation oleh Iqbal Fauzan: empat studi kasus (platform IIoT, forging, monitoring energi, heat treatment) dan project lainnya."
+        "description": "Project integrasi OT/IT oleh Iqbal Fauzan: empat studi kasus (platform IIoT, OPC UA pada Siemens S7-1200, monitoring energi, heat treatment) dan sembilan project dalam bentuk ringkas."
       },
       "project": {
         "title": "Detail project — Iqbal Fauzan"
       },
       "cv": {
         "title": "CV — Iqbal Fauzan",
-        "description": "CV Iqbal Fauzan, OT/IT integration engineer: pengalaman, pendidikan, sertifikasi, keahlian, dan bahasa."
+        "description": "CV Iqbal Fauzan, OT/IT Integration Engineer: pengalaman, pendidikan, sertifikasi, keahlian, dan bahasa."
       },
       "notFound": {
         "title": "Halaman tidak ditemukan — Iqbal Fauzan",
