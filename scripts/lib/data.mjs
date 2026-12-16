@@ -59,20 +59,11 @@ export function contentFor(content, lang, langs, images) {
 }
 
 /* What the browser needs to re-render (drops fields only used at build
-   time, e.g. phone and e-mail, which are only rendered obfuscated). */
+   time, e.g. the e-mail address, which is only rendered obfuscated). */
 export function clientData(d) {
   const { name, about, status, primaryStack, githubUrl, linkedinUrl, upworkUrl } = d.profile;
-  // Document URLs (recognition, diploma) are only shipped once they may be linked.
-  const rec = d.education.recognition;
-  const dip = d.education.diploma;
-  const education = {
-    ...d.education,
-    ...(rec && !rec.linkPublic ? { recognition: { text: rec.text, linkPublic: false } } : {}),
-    ...(dip && !dip.linkPublic ? { diploma: { linkPublic: false } } : {}),
-  };
   return {
     ...d,
     profile: { name, about, status, primaryStack, githubUrl, linkedinUrl, upworkUrl },
-    education,
   };
 }

@@ -1,8 +1,8 @@
 [
   {
-    "id": "iot-lead-integrator",
+    "id": "iot-engineer",
     "period": "01/2025 — Present",
-    "company": "PT. Musashi Auto Parts Indonesia",
+    "company": "PT Musashi Auto Parts Indonesia",
     "location": {
       "en": "Bekasi, Indonesia",
       "de": "Bekasi, Indonesien",
@@ -11,13 +11,14 @@
     "current": true,
     "role": {
       "en": "IoT Engineer",
-      "de": "IoT-Ingenieur",
+      "de": "IoT Engineer",
       "id": "IoT Engineer"
     },
     "stack": [
       "OPC UA",
       "Modbus RTU/TCP",
       "MQTT",
+      "Node-RED",
       "Siemens TIA Portal (S7-1200)",
       "Mitsubishi & Keyence PLCs",
       "Moxa AWK",
@@ -64,7 +65,7 @@
     "current": false,
     "role": {
       "en": "Information Technology Engineer",
-      "de": "IT-Ingenieur",
+      "de": "Information Technology Engineer",
       "id": "Information Technology Engineer"
     },
     "stack": [],
@@ -83,7 +84,7 @@
   {
     "id": "iot-automation-engineer",
     "period": "11/2023 — 05/2024",
-    "company": "PT. Samudra Teknologi Pertiwi",
+    "company": "PT Samudra Teknologi Pertiwi",
     "location": {
       "en": "Bandung, Indonesia",
       "de": "Bandung, Indonesien",
@@ -92,7 +93,7 @@
     "current": false,
     "role": {
       "en": "IoT & Automation Engineer",
-      "de": "IoT- & Automatisierungsingenieur",
+      "de": "IoT & Automation Engineer",
       "id": "IoT & Automation Engineer"
     },
     "stack": [
@@ -156,7 +157,7 @@
   {
     "id": "maintenance-intern",
     "period": "02/2021 — 09/2021",
-    "company": "PT. Mekar Armada Jaya",
+    "company": "PT Mekar Armada Jaya",
     "location": {
       "en": "Bekasi, Indonesia",
       "de": "Bekasi, Indonesien",

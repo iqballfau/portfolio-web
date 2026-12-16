@@ -372,10 +372,18 @@ function pdfText(file) {
   }
 }
 
+/* Public-site rules from the owner's profile standard: no phone number and no
+   mention of the German credential-evaluation letter on any public page or PDF. The
+   number itself is not stored here: the pattern matches Indonesian mobile
+   numbers in common spellings. */
+const PHONE_RE = /(\+|\b00)\s?62[\s.-]?8\d{2}[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b|\b08\d{2}[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b/;
+const CRED_EVAL_RE = /\bZ[A]B\b|Zentralstelle f(ü|u)r ausl(ä|a)ndisches Bildungswesen|Zeugnisbewertung|credential evaluation|Penyetaraan ijazah/i;
+
 function privacyChecks() {
   section("Privacy (birth date, contact data) & deploy contents");
   const profile = JSON.parse(readFileSync(join(ROOT, "src/data/profile.json"), "utf8"));
-  const contacts = [profile.email, profile.phone, profile.phone.replace(/\s+/g, ""), profile.phone.replace(/\D/g, "")];
+  const contacts = [profile.email];
+  ok(!("phone" in profile), "src/data/profile.json: phone must not be stored for the public site");
   // Birth-date guard without storing the date itself: no date-like token
   // with a year 1985–2006 (CV dates start in 2018) and no DOB field names.
   const birthLike = /\b(0?[1-9]|[12]\d|3[01])[./ -](0?[1-9]|1[0-2]|[A-Za-zÄäÖöÜü]{3,9})[./ -](19(8[5-9]|9\d)|200[0-6])\b|\b(19(8[5-9]|9\d)|200[0-6])-\d{2}-\d{2}\b/;
@@ -389,6 +397,14 @@ function privacyChecks() {
     ok(!dobKey.test(txt) && !birthLike.test(txt), `${f}: birth-date-like content`);
     const leak = contacts.find((c) => c && c.length > 5 && txt.includes(c));
     ok(!leak, `${f}: plain-text contact data (${leak && leak.slice(0, 4)}…)`);
+    ok(!PHONE_RE.test(txt), `${f}: phone number on a public page`);
+    ok(!CRED_EVAL_RE.test(txt), `${f}: mentions the credential-evaluation letter`);
+  }
+  for (const f of readdirSync(join(ROOT, "src/data"))) {
+    const txt = readFileSync(join(ROOT, "src/data", f), "utf8");
+    ok(!PHONE_RE.test(txt), `src/data/${f}: phone number`);
+    ok(!CRED_EVAL_RE.test(txt), `src/data/${f}: mentions the credential-evaluation letter`);
+    ok(!/drive\.google\.com|docs\.google\.com/.test(txt), `src/data/${f}: link to a private document (Google Drive)`);
   }
   const pdfs = listPublicFiles(ROOT).filter((f) => f.endsWith(".pdf"));
   let pdfChecked = 0;
@@ -397,6 +413,8 @@ function privacyChecks() {
     if (txt === null) continue;
     pdfChecked++;
     ok(!dobKey.test(txt) && !birthLike.test(txt), `${f}: birth-date-like content in PDF`);
+    ok(!PHONE_RE.test(txt), `${f}: phone number in PDF`);
+    ok(!CRED_EVAL_RE.test(txt), `${f}: credential-evaluation letter mentioned in PDF`);
   }
   console.log(`  ${pdfs.length} PDFs, ${pdfChecked} text-checked${pdfChecked < pdfs.length ? " (install poppler-utils for pdftotext)" : ""}`);
 
@@ -428,12 +446,13 @@ async function serverChecks() {
     ok(res.status !== 200, `${path} served with 200`);
   }
   const profile = JSON.parse(readFileSync(join(ROOT, "src/data/profile.json"), "utf8"));
-  const contacts = [profile.email, profile.phone, profile.phone.replace(/\s+/g, "")];
+  const contacts = [profile.email];
   for (const f of listPublicFiles(ROOT).filter((x) => x.endsWith(".html"))) {
     const path = f === "index.html" ? "/" : "/" + f.replace(/\.html$/, "");
     const body = await (await fetch(base + path)).text();
     const leak = contacts.find((c) => body.includes(c));
     ok(!leak, `${path}: plain-text contact in served HTML`);
+    ok(!PHONE_RE.test(body) && !CRED_EVAL_RE.test(body), `${path}: phone number or credential-evaluation mention in served HTML`);
   }
   server.close();
 }
@@ -488,7 +507,7 @@ function i18nChecks(files) {
 
 /* ---------------- Owner placeholders ---------------- */
 function placeholderChecks(files) {
-  section("Owner placeholders (CV PDFs, introduction video, degree recognition)");
+  section("Owner placeholders (CV PDFs, introduction video, personal documents)");
   // CV PDFs: placeholders are allowed while SITE.cvPdfPlaceholder is true.
   const cvFiles = SITE.langs.map((l) => SITE.cvPdf.replace("{LANG}", l.toUpperCase()));
   const missing = cvFiles.filter((f) => !existsSync(join(ROOT, f)));
@@ -525,35 +544,15 @@ function placeholderChecks(files) {
   // Thumbnails are self-hosted: no page may load images from YouTube's servers.
   for (const f of files) ok(!/ytimg\.com|img\.youtube\.com/.test(readFileSync(f, "utf8")), `${relative(ROOT, f)}: loads a YouTube-hosted image`);
 
-  // Diploma and certificate documents: links rendered as configured, and no
-  // personal identifiers from the scanned documents on the site (16-digit NIK).
-  const dip = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8")).diploma;
-  if (dip?.url) {
-    const shown = files.some((f) => readFileSync(f, "utf8").includes(dip.url));
-    if (dip.linkPublic) ok(shown, "diploma link missing although linkPublic is true");
-    else {
-      ok(!shown, "diploma link rendered although linkPublic is false");
-      warn("diploma document not linked: the scan shows the NIK; upload a redacted copy, then set education.json → diploma.linkPublic: true");
-    }
-  }
+  // No personal documents are linked (diploma, certificates, credential-evaluation letter), and no
+  // personal identifiers from the scanned documents appear (16-digit NIK).
+  const edu = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8"));
+  ok(!edu.diploma && !edu.recognition, "education.json: diploma/recognition documents must not be stored for the public site");
   const certs = JSON.parse(readFileSync(join(ROOT, "src/data/certifications.json"), "utf8"));
-  const cv = readFileSync(join(ROOT, "cv.html"), "utf8");
-  for (const c of certs.filter((c) => c.url)) ok(cv.includes(c.url), `cv.html: certificate link missing (${c.year})`);
+  ok(certs.every((c) => !c.url), "certifications.json: certificate documents must not be linked");
   const dataDir = join(ROOT, "src/data");
   for (const f of [...files, ...readdirSync(dataDir).filter((n) => n.endsWith(".json")).map((n) => join(dataDir, n))]) {
     ok(!/(?<!\d)\d{16}(?!\d)/.test(readFileSync(f, "utf8")), `${relative(ROOT, f)}: 16-digit number (NIK?) found`);
-  }
-
-  // Degree recognition: the document link is rendered only when linkPublic is true.
-  const edu = JSON.parse(readFileSync(join(ROOT, "src/data/education.json"), "utf8"));
-  const rec = edu.recognition;
-  if (rec?.url) {
-    const shown = files.some((f) => readFileSync(f, "utf8").includes(rec.url));
-    if (rec.linkPublic) ok(shown, "recognition link missing although linkPublic is true");
-    else {
-      ok(!shown, "recognition link rendered although linkPublic is false");
-      warn("degree recognition document not linked yet: share it publicly, then set education.json → recognition.linkPublic: true");
-    }
   }
 }
 

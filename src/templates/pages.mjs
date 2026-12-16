@@ -41,22 +41,6 @@ function introVideo(d, root) {
             </div>`;
 }
 
-/* Degree recognition (education.recognition): the evaluation text, and
-   the link to the document only once linkPublic is true (the file must
-   be shared publicly first; see CONTENT_TODO.md). */
-function recognition(d) {
-  const rec = d.education.recognition;
-  if (!rec) return "";
-  const link = rec.linkPublic && rec.url
-    ? ` <a href="${e(rec.url)}" target="_blank" rel="noopener" class="link-arrow" data-i18n="education.recognitionLink">${e(t(d, "education.recognitionLink"))}</a>`
-    : "";
-  return `
-            <div class="mt-8 reveal">
-              ${i18n(d, "education.recognitionLabel", "p", 'class="meta-label mb-3"')}
-              <p class="text-sm leading-relaxed"><span class="js-recognition-text">${e(rec.text)}</span>${link}</p>
-            </div>`;
-}
-
 /* "Download CV": the PDF for the page language when PDFs exist
    (ctx.cvDownload), otherwise the HTML CV page. */
 function cvLinkAttrs(ctx, root, lang) {
@@ -155,7 +139,6 @@ export function homePage(d, ctx) {
               ${i18n(d, "about.stackLabel", "p", 'class="meta-label mb-3"')}
               <div class="js-primary-stack">${renderPrimaryStack(d)}</div>
             </div>
-            ${recognition(d)}
           </div>
           ${introVideo(d, r) ? `<div class="reveal about-video">${introVideo(d, r)}</div>` : ""}
         </div>
@@ -282,7 +265,7 @@ export function cvPage(d, ctx) {
           <div>
             <h1 class="font-display text-3xl font-medium">Iqbal Fauzan</h1>
             <p class="text-inkmuted text-sm mt-1">
-              ${e(p.location)} · ${contactText("phone", p.phone)} · ${contactText("email", p.email)}
+              ${e(p.location)} · ${contactText("email", p.email)}
             </p>
           </div>
         </div>
@@ -305,7 +288,7 @@ export function cvPage(d, ctx) {
         <div>
           <p class="font-display text-2xl font-medium">Iqbal Fauzan</p>
           <p class="text-xs mt-1">
-            ${e(p.location)} · ${contactText("phone", p.phone)} · ${contactText("email", p.email)} ·
+            ${e(p.location)} · ${contactText("email", p.email)} ·
             ${e(p.linkedin)}
           </p>
         </div>

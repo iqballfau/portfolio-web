@@ -34,6 +34,7 @@
       "id": "Dari akuisisi data di mesin hingga database dan dashboard."
     },
     "items": [
+      "Node-RED",
       {
         "en": "Data acquisition",
         "de": "Datenerfassung",

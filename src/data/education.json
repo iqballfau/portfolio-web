@@ -32,18 +32,5 @@
       "Program empat tahun, lulus 09/2022.",
       "Proyek akhir: digital twin berbasis web untuk mesin injection molding FANUC ROBOSHOT (SolidWorks, Unity 3D, WebGL, ReactJS) dengan streaming telemetri live melalui REST API ke MongoDB; studi kasus di perusahaan injection molding."
     ]
-  },
-  "diploma": {
-    "url": "https://drive.google.com/file/d/1y0AT8U3f2nu8t6ExtXP3E1MLuSVltnLO/view?usp=drivesdk",
-    "linkPublic": false
-  },
-  "recognition": {
-    "text": {
-      "en": "Credential evaluation by the ZAB (Central Office for Foreign Education at the KMK), Bonn, 08.07.2026: the degree corresponds to a German qualification at Berufsfachschule (vocational school) level.",
-      "de": "Zeugnisbewertung der ZAB (Zentralstelle für ausländisches Bildungswesen der KMK), Bonn, 08.07.2026: Der Abschluss entspricht einem deutschen Abschluss auf Berufsfachschulebene.",
-      "id": "Penyetaraan ijazah oleh ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn, 08.07.2026: gelar ini setara dengan kualifikasi Jerman pada jenjang Berufsfachschule (sekolah kejuruan)."
-    },
-    "url": "https://drive.google.com/file/d/1AhmlHmS4cnrFoHdReA8QQc3OuMTXtjug/view?usp=drivesdk",
-    "linkPublic": true
   }
 }
