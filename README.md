@@ -157,20 +157,14 @@ thumbnail files and that no page loads images from YouTube's servers. For a new 
 replace both thumbnail files (e.g. from `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`,
 resized to 640 and 1280 px wide WebP).
 
-### Degree recognition (ZAB)
+### Personal documents and contact data
 
-`src/data/education.json` → `recognition`: `text` (DE/EN/ID) is shown in the About section
-and on the CV page. The document link (`url`) is rendered, and shipped in the page data,
-only when `linkPublic` is `true`. Set it only after the file is shared as "anyone with the
-link" (it contains personal data such as the date of birth). `npm run verify` checks that
-the link is rendered exactly when `linkPublic` is `true` and warns while it is not.
-
-### Diploma and certificate links
-
-`src/data/certifications.json` → `url` per entry: rendered on the CV page as "View
-document". `src/data/education.json` → `diploma` (`url`, `linkPublic`): rendered only when
-`linkPublic` is `true`, like the recognition link. Never copy personal data from the
-documents into the site; `npm run verify` rejects 16-digit numbers (NIK) in pages and data.
+The public site links no personal documents: no diploma, no certificate files and no
+credential-evaluation letter (owner's profile standard, 2026-12-16). Certificates are listed by
+name, year and validity only. No phone number is stored in `src/data/profile.json` or shown
+on any page or PDF; `src/data/legal.json` → `phone` is `null`. `npm run verify` fails on a
+phone number, a Google Drive link in `src/data/`, a mention of the credential evaluation, or a
+16-digit number (NIK) in pages, data and PDFs.
 
 ### Upwork profile link
 

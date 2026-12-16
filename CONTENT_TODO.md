@@ -6,10 +6,8 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 
 ## A. Menunggu aksi atau file dari Anda
 
-1. **Tautan ijazah (S.Tr.T)** · MENUNGGU SAYA · 2026-12-15
-   - File Drive `04_IqbalFauzan_AppliedBachelorDiploma.pdf` sudah publik (viewer), tetapi hasil pindainya memuat **NIK**, NIM, serta tempat dan tanggal lahir. Karena itu tautannya disiapkan di `education.json` → `diploma` dengan `linkPublic: false` (tidak dirender, URL tidak dikirim ke browser; verify memberi peringatan).
-   - Pilihan: **a)** unggah salinan dengan NIK/NIM/tanggal lahir disamarkan, ganti `diploma.url`, set `linkPublic: true`; **b)** tetap tautkan file sekarang (set `linkPublic: true`) dengan risiko NIK terbuka; **c)** tanpa tautan ijazah (penyetaraan ZAB sudah tertaut).
-   - Tidak ada data pribadi dari dokumen yang disalin ke situs; verify kini menolak angka 16 digit di halaman dan data.
+1. **Tutup akses file pribadi di Google Drive** · MENUNGGU SAYA · 2026-12-16 (segera)
+   - Situs tidak lagi menautkan ijazah, sertifikat, atau surat penyetaraan, tetapi file di Drive masih "anyone with the link" dan URL-nya masih ada di riwayat git repo publik ini. Ubah berbagi kelima file itu (ijazah, surat penyetaraan, dua sertifikat BNSP, KRAI) menjadi "Restricted" (scan ijazah memuat NIK dan data lahir).
 2. **Teks di dalam gambar proyek** · MENUNGGU SAYA · 2026-12-15 (lebih mendesak)
    - Lokasi: `assets/images/pictpro/PRJ-*.webp` (gambar tidak diubah oleh agen).
    - Gambar tampil di halaman proyek **dan** kini juga di kartu pratinjau sosial (`assets/images/og/*.jpg`; sebelumnya kartu itu tampil tanpa gaya karena bug CSP, sudah diperbaiki). Pratinjau PRJ-02 terlihat memuat "…Auto Parts Indonesia" dan "Node-RED", yang bertentangan dengan anonimisasi dan daftar istilah terlarang.
@@ -22,7 +20,7 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
    - Overview Upwork menyebut **Node-RED** (terlarang di situs) dan **Python edge gateways** (belum ada sumber proyek di situs). MQTT kini bersumber dari CV dan tampil di situs.
    - "22+ machines (33 parameters each)": heat treatment punya 28 parameter per mesin (KONFLIK; CV: "22 production machines").
    - Title Upwork "Industrial IoT Engineer …" vs headline CV/situs "OT/IT Integration Engineer": samakan di Upwork bila diinginkan.
-   - Nama kampus di Upwork "Politeknik Manufaktur Negeri Bandung (PMS-ITB)"; situs kini mengikuti CV dan ZAB: "Politeknik Manufaktur Bandung".
+   - Nama kampus di Upwork "Politeknik Manufaktur Negeri Bandung (PMS-ITB)"; situs kini mengikuti CV: "Politeknik Manufaktur Bandung".
    - Sertifikat BNSP "Electrical Maintenance Junior Engineer": Upwork mencatat 12/2021, dokumen 17.10.2022 (situs: 2022). Kedua sertifikat BNSP berlaku 3 tahun sejak terbit (dokumen); di Upwork tercatat "expired".
    - KRAI: situs kini sesuai dokumen dan Upwork (Juara Harapan, 2019). CV PDF di Drive masih menulis "Runner-Up … 2020".
 5. **Video sample dan PDF katalog A/B/C** · MENUNGGU SAYA · 2026-12-15
@@ -67,8 +65,8 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 
 ### Sinkron CV (cv-master v1.0.0, 3111362)
 
-1. **Istilah CV yang tetap tidak tampil** · MENUNGGU SAYA · 2026-12-15
-   - CV memuat **Node-RED** (profil, skill, teknologi Musashi) dan **"preventive and predictive maintenance"** (Mekar); keduanya istilah terlarang di situs, jadi dihilangkan (Mekar: "Preventive maintenance" saja). Pertanyaan: aturan situs tetap (**a**) atau istilah dibuka (**b**, ubah `docs/upwork-reference.md`)?
+1. **Istilah CV yang tetap tidak tampil** · MENUNGGU SAYA · 2026-12-16
+   - Node-RED kini tampil (lihat D.27). **"preventive and predictive maintenance"** (Mekar) tetap istilah terlarang di situs (Mekar: "Preventive maintenance" saja); standar profil menandainya prioritas rendah. Buka istilah ini? **Ya / Tidak**
    - CV menulis "MAC (Musashi Active Connection)" dan "case study at PT Biggy Cemerlang"; situs tetap "MAC" dan "studi kasus di perusahaan injection molding" (nama tersembunyi). Tetap? **Ya / Tidak**
 2. **33 parameter (pembalikan keputusan)** · MENUNGGU SAYA · 2026-12-15
    - Keputusan sebelumnya "lebih dari 33" diganti "33" sesuai CV (juga sama dengan Upwork). Benar? **Ya / Tidak**
@@ -76,13 +74,10 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
    - PRJ-01 kini: "dipakai untuk evaluasi produksi mingguan" (wording CV). Kembalikan "platform acuan standar"? **Ya / Tidak**
 4. **Peran "Lead Integrator" dihapus** · MENUNGGU SAYA · 2026-12-15
    - Peran di Experience dan PRJ-01–08 kini "IoT Engineer" (CV); PRJ-01 menyebut "tim dua orang". Benar? **Ya / Tidak**
-5. **Data Gateway** · MENUNGGU SAYA · 2026-12-15
-   - Tidak disebut di CV, tetapi tetap di PRJ-04/05 (istilah wajib dari Upwork). Tetap? **Ya / Tidak**
+5. **Data Gateway** · MENUNGGU SAYA · 2026-12-16
+   - PRJ-01/03/05 kini memakai Node-RED (PROJECT_HISTORY); "Data Gateway" hanya tersisa di PRJ-04, sesuai STANDAR_PROFIL (PROJECT_HISTORY tidak menyebut gateway untuk PRJ-04). Gateway di PRJ-04 itu Node-RED juga? **Ya / Tidak**
 6. **Baris visa/ketersediaan** · MENUNGGU SAYA · 2026-12-15
    - Hero: "Verfügbar ab 09/2027 · umzugsbereit innerhalb Deutschlands"; halaman CV dan PDF: plus "Benötigt ein Arbeitsvisum für Deutschland". Visa juga di hero? **Ya / Tidak**
-7. **Aturan README cv-master vs tautan dokumen** · MENUNGGU SAYA · 2026-12-15
-   - README cv-master: "Jangan unggah atau tautkan dokumen ZAB, sertifikat, paspor, atau KTP." Situs saat ini menautkan ZAB dan 3 sertifikat (keputusan Anda 2026-12-15). Pilih: tautan tetap (**a**) / hapus tautan (**b**, set `recognition.linkPublic: false`, hapus `url` sertifikat).
-
 ## C. Ditunda
 
 1. **Katalog layanan A/B/C di situs** · DITUNDA · 2026-12-15
@@ -106,14 +101,16 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 12. **Acuan Upwork diisi** · SELESAI · 2026-12-15. Title, ringkasan overview, fokus dan model kolaborasi, nama tersembunyi, angka resmi (13, 130, 25, ~2 jam = cocok; 33 dan "22+" = KONFLIK).
 13. **Pratinjau sosial (OG) tampil tanpa gaya** · SELESAI · 2026-12-15. Penyebab: server lokal `npm run og` memakai CSP situs yang memblokir style inline. Gambar OG dan ikon dibuat ulang.
 14. **Ignition, "PT.", PRJ-01 platform acuan, istilah terlarang, gambar hilang tidak merusak build** · SELESAI · 2026-12-15 (PR #2).
-15. **Tautan dokumen ZAB aktif** · SELESAI · 2026-12-15. File publik (viewer, dicek lewat izin Drive); `education.json` → `recognition.linkPublic: true`; tautan "Bewertung ansehen (PDF)" tampil di About dan halaman CV (DE/EN/ID); teks penyetaraan dipertahankan.
+15. **Tautan surat penyetaraan** · DIGANTI · 2026-12-16. Dihapus seluruhnya dari situs (lihat D.26).
 16. **Prinsip read-only** · SELESAI · 2026-12-15. Butir yang tayang disetujui; tidak ada butir tambahan.
 17. **Label anonim Samudra, Biggy, Mekar** · SELESAI · 2026-12-15. Disetujui.
 18. **Nama pemberi kerja di Pengalaman** · DIGANTI · 2026-12-15. Keputusan terbaru: nama asli dikembalikan (lihat 21). Riwayat sebelumnya: `experience.json` → `company` anonim per bahasa (juga ID internal yang memuat nama); pendidikan: "studi kasus di perusahaan injection molding"; `worksFor` dihapus dari data terstruktur; semua nama kini dijaga di seluruh situs oleh "Hidden names" di `docs/upwork-reference.md`; PDF placeholder dicetak ulang.
 19. **PRJ-06/07/08 bagian dari MAC** · SELESAI · 2026-12-15. PRJ-01 (deskripsi dan keputusan roll-out) menyebut AMR, WLAN, AGV; deskripsi PRJ-06/07/08 + "Teilprojekt von MAC (PRJ-01)" / "Sub-project of MAC" / "Sub-project MAC".
 20. **Layout About** · SELESAI · 2026-12-15. Kolom kiri: teks, Primary stack, Degree recognition; kolom kanan: hanya video. Dicek di desktop (1280 px) dan mobile (iPhone 13).
 21. **Nama perusahaan asli di Experience** · SELESAI · 2026-12-15. `experience.json`: PT. Musashi Auto Parts Indonesia, Universitas Logistik dan Bisnis Internasional (ULBI), PT. Samudra Teknologi Pertiwi, Continental Kft., PT. Mekar Armada Jaya; `worksFor` kembali di data terstruktur; nama tetap disembunyikan di halaman proyek (`check:upwork-terms`, "Hidden names (project pages)"); Biggy Cemerlang dan "Musashi Active Connection" tetap disembunyikan di seluruh situs.
-22. **Tautan sertifikat** · SELESAI · 2026-12-15. BNSP Junior Electrical (2022), BNSP Industrial Electrical (2020), KRAI (2019): semua publik (viewer, dicek lewat izin Drive), tampil di halaman CV dengan "Dokument ansehen / View document / Lihat dokumen".
-23. **Data sertifikat dan gelar dikoreksi sesuai dokumen** · SELESAI · 2026-12-15. KRAI: "Juara Harapan" 2019 (sebelumnya "Runner-Up" 2020); BNSP 2022: "Electrical Maintenance Junior Engineer"; penerbit LSP dicantumkan; gelar: "Sarjana Terapan Teknik (S.Tr.T), D4 Teknologi Rekayasa Otomasi" (EN/DE sesuai terjemahan ZAB).
+22. **Tautan sertifikat** · DIGANTI 2026-12-16 (dihapus, lihat D.26) · · 2026-12-15. BNSP Junior Electrical (2022), BNSP Industrial Electrical (2020), KRAI (2019): semua publik (viewer, dicek lewat izin Drive), tampil di halaman CV dengan "Dokument ansehen / View document / Lihat dokumen".
+23. **Data sertifikat dan gelar dikoreksi sesuai dokumen** · SELESAI · 2026-12-15. KRAI: "Juara Harapan" 2019 (sebelumnya "Runner-Up" 2020); BNSP 2022: "Electrical Maintenance Junior Engineer"; penerbit LSP dicantumkan; gelar: "Sarjana Terapan Teknik (S.Tr.T), D4 Teknologi Rekayasa Otomasi" (kemudian diselaraskan dengan CV, lihat D.25).
 24. **PDF CV (DE/EN/ID) final** · SELESAI · 2026-12-15. Isi situs disinkronkan ke CV `cv-master` (v1.0.0); PDF dicetak dari `cv.html` (`npm run pdf -- --overwrite`), `cvPdfPlaceholder: false`. Dicek dengan `pdftotext`: tanpa tanggal/tempat lahir, NIK/NIM, alamat rumah, atau istilah terlarang. Kontak (telepon, e-mail) sama seperti sebelumnya. PDF/DOCX `cv-master` sendiri tidak dipasang (memuat Node-RED, nama tersembunyi).
 25. **Sinkron konten ke CV OT/IT** · SELESAI · 2026-12-15. Headline "OT/IT Integration Engineer" (meta, hero, OG), About, primary stack, Experience (peran, bullet, metrik, stack), skill 6 grup, pendidikan (Politeknik Manufaktur Bandung, 08/2018 — 09/2022), sertifikat (BNSP + masa berlaku; KRAI "team award"), bahasa (CEFR), metrik proyek (PRJ-02/06/08/10). DE/EN/ID.
+26. **Privasi situs publik** · SELESAI · 2026-12-16. Telepon dihapus dari `profile.json`, halaman CV, PDF CV, dan Impressum (`legal.json` → `phone: null`); surat penyetaraan tidak disebut atau ditautkan di mana pun; ijazah dan sertifikat tidak ditautkan (hanya nama, tahun, masa berlaku). `npm run verify` kini menolak nomor telepon, tautan Google Drive di data, dan penyebutan penyetaraan di halaman, data, dan PDF.
+27. **Studi kasus OT/IT** · SELESAI · 2026-12-16. Sumber: `STANDAR_PROFIL.md` dan `PROJECT_HISTORY.md` (`cv-master` 7346385). Studi kasus: PRJ-01, PRJ-03 (baru, OPC UA), PRJ-04, PRJ-05; PRJ-02 jadi format ringkas. Node-RED di PRJ-01/03/05, profil, skill, dan teknologi Musashi; hasil tambahan dari PROJECT_HISTORY (PRJ-02, 03, 05, 07, 13). Judul section: tantangan bisnis & shop floor, arsitektur & implementasi OT-ke-IT, dampak terukur, tech stack terverifikasi. DE: "Engineer" alih-alih "Ingenieur"; "PT" tanpa titik.

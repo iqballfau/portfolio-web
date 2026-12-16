@@ -49,14 +49,12 @@ Source of truth for facts and numbers: CV in `cv-master` (`cv/cv-a-public.json`,
 | Data Gateway (software layer into MSSQL) | Data Gateway | Data Gateway | Data Gateway |
 | Polling station (KV-8000) | Abfragestation | polling station | polling station |
 | Rule-based alarm (PRJ-13) | regelbasierte Grenzwertlogik | rule-based threshold logic | logika threshold rule-based |
-| Reference platform (PRJ-01) | Standard-Referenzplattform … für die wöchentliche Produktionsauswertung | standard reference platform for weekly production evaluation | platform acuan standar … untuk evaluasi produksi mingguan |
 | Plant (anonymous, About) | multinationales Automobilzulieferwerk | multinational auto-parts plant | pabrik komponen otomotif multinasional |
 | Design rationale marker (PRJ-05) | Designbegründung | design rationale | alasan desain |
 | Read-only principle (PRJ-01) | Read-only-Prinzip | Read-only principle | Prinsip read-only |
 | Rule-based thresholds (PRJ-04) | regelbasierte Grenzwerte | rule-based thresholds | threshold rule-based |
 | Central dashboard (PRJ-01) | zentrales Dashboard | central dashboard | central dashboard |
 | Company (project pages, anonymous) | Multinationaler Automobilzulieferer | Multinational automotive parts manufacturer | Pabrik komponen otomotif multinasional |
-| Degree recognition | Zeugnisbewertung der ZAB … Berufsfachschulebene | credential evaluation by the ZAB … Berufsfachschule (vocational school) level | penyetaraan ijazah oleh ZAB … jenjang Berufsfachschule |
 
 Protocols and products (same in all languages): OPC UA, Modbus RTU/TCP, RS-485 (PRJ-04), Modbus TCP over
 Ethernet (PRJ-05), Siemens S7-1200 (TIA Portal), Mitsubishi FX5U, Mitsubishi
@@ -64,23 +62,23 @@ ME96SSHB, PM5500, Keyence KV-8000, Keyence TR-W1000, Keyence IV-3/IV-Navigator, 
 UST-30LC-X01, USR-EG628-GL, USR-W660, Moxa AWK-3252A, Moxa AWK-1137C, Moxa Turbo Roaming,
 MSSQL, Power BI, Raspberry Pi 4, NodeMCU, Haiwell AC16S0R, NEMA 23, FANUC ROBOSHOT α-SiA.
 
-Not on the site (checked by `npm run check:upwork-terms`): Node-RED, anomaly detection,
+Node-RED is shown since 2026-12-16 (PRJ-01, PRJ-03, PRJ-05, skills, experience), per the
+owner's profile standard; PRJ-04 keeps "Data Gateway". Not on the site (checked by
+`npm run check:upwork-terms`): anomaly detection,
 predictive maintenance, AI claims, "high availability", prices. Ignition SCADA removed (not used
 in MAC). Hidden site-wide: Biggy Cemerlang, "Musashi Active Connection". Hidden on project pages:
 Musashi, Samudra Teknologi, Mekar Armada, Continental, ULBI / Universitas Logistik.
 
 ## Entities
 
-- Employers (experience section and CV, real names): PT. Musashi Auto Parts Indonesia,
-  Universitas Logistik dan Bisnis Internasional (ULBI), PT. Samudra Teknologi Pertiwi,
-  Continental Kft., PT. Mekar Armada Jaya. Project pages: anonymous labels (Company row).
+- Employers (experience section and CV, real names): PT Musashi Auto Parts Indonesia,
+  Universitas Logistik dan Bisnis Internasional (ULBI), PT Samudra Teknologi Pertiwi,
+  Continental Kft., PT Mekar Armada Jaya. Project pages: anonymous labels (Company row).
   Education: Politeknik Manufaktur Bandung, 08/2018 — 09/2022 (case study at an injection molding company).
-- Credentials (CV page): S.Tr.T diploma (link prepared, not rendered: NIK in scan), ZAB
-  evaluation (linked), BNSP 2022 and 2020, KRAI 2019 (linked).
+- Credentials (CV page): BNSP 2022 and 2020 (with validity), KRAI 2019. No document links,
+  no credential-evaluation letter (profile standard 2026-12-16).
 - Platform: MAC (no expansion on the site, the name contains the company name).
 - Machine maker named: Hatebur (PRJ-03), Atlas Copco (PRJ-12), FANUC (PRJ-11).
-- Degree recognition: ZAB (Zentralstelle für ausländisches Bildungswesen, KMK), Bonn,
-  08.07.2026.
 - Links: GitHub, LinkedIn, Upwork (`upwork.com/freelancers/~01a6890c4b106bbdfa`).
 
 ## Placeholders owned by the site owner
@@ -89,5 +87,4 @@ Musashi, Samudra Teknologi, Mekar Armada, Continental, ULBI / Universitas Logist
 - Project images `assets/images/pictpro/PRJ-*.webp`: embedded text not yet aligned.
 
 Set (no longer a placeholder): CV PDFs (`cvPdfPlaceholder: false`, printed from `cv.html`, content = CV v1.0.0); `profile.json` → `introVideo.url` = `https://youtu.be/AKFCfyCZTvQ`,
-thumbnail `assets/images/video/intro-thumb-{640,1280}.webp`; `education.json` →
-`recognition.linkPublic: true` (ZAB document link shown).
+thumbnail `assets/images/video/intro-thumb-{640,1280}.webp`.

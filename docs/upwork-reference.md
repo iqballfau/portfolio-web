@@ -14,7 +14,10 @@ certificates, languages, project metrics) follows the owner's CV in the private 
 `cv-master` (`cv/CV_Iqbal_Fauzan_OT-IT.docx` = `cv/cv-a-public.json`, v1.0.0, commit
 3111362). Where the CV and this file differ, the CV wins for facts and numbers; the site
 rules below (forbidden terms, hidden names) still apply. Kept off the site although in the
-CV: Node-RED, "predictive maintenance", "PT Biggy Cemerlang", the expansion of "MAC".
+CV: "predictive maintenance", "PT Biggy Cemerlang", the expansion of "MAC". Node-RED is shown
+since 2026-12-16 (profile standard `STANDAR_PROFIL.md` and `PROJECT_HISTORY.md` in `cv-master`:
+PRJ-01, PRJ-03, PRJ-05). Phone number, certificate files and the credential-evaluation letter
+are not published anywhere on the site.
 
 ## Profile
 
@@ -34,7 +37,7 @@ as Upwork); BNSP "Electrical Maintenance Junior Engineer" issued 17.10.2022 (Upw
 12/2021, fix on Upwork); BNSP Complex Industrial Electrical Maintenance 2020 (same as Upwork).
 
 Differences between the Upwork overview and the site (decide on the Upwork side, not here):
-Upwork lists Node-RED (forbidden on the site), Python edge gateways (no project source on
+Upwork lists Python edge gateways (no project source on
 the site yet) and "22+ machines (33 parameters each)" (see Official numbers). MQTT now has a
 source (CV: technologies at the current employer and at the IoT/automation role 11/2023–05/2024)
 and is shown on the site. Upwork title "Industrial IoT Engineer …" vs. site/CV headline
@@ -64,9 +67,6 @@ Each must appear somewhere in the site content (`re:` = regular expression).
 None of these may appear in the site content (case-insensitive unless a `re:` pattern
 says otherwise). Legal pages (Impressum, Datenschutz) are not scanned.
 
-- `Node-RED`
-- `NodeRED`
-- `re:/node\s+red/i`
 - `anomaly detection`
 - `Anomalieerkennung`
 - `deteksi anomali`
@@ -126,4 +126,4 @@ it to appear in the site content and to equal `Site value`. `KONFLIK` = document
 | Machines on one dashboard | 13 forging + 9 heat treatment | KONFLIK: Upwork "22+ machines (33 parameters each)", heat treatment has 28 each (CV: "22 production machines", 13 × 33 + 9 × 28) | "22+ machines (33 parameters each)" |
 | Energy measurement points (PRJ-04) | 130 | 130 | "130-point plant-wide energy monitoring" |
 | Wireless access points (PRJ-07) | 25 | 25 | "25-AP industrial wireless network" |
-| Manual meter reading saved (PRJ-04) | about 2 hours per day | about 2 hours per day | "~2 hrs/day" |
+| Manual meter reading saved (PRJ-04) | 2 h/day | 2 h/day | "~2 hrs/day" (CV: "2 h/day") |
