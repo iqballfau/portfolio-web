@@ -8,7 +8,6 @@ import {
   renderPrimaryStack,
   youtubeId,
   renderSkills,
-  renderHardwareTable,
   renderExperienceTimeline,
   renderFeaturedProjects,
   renderProjectsList,
@@ -167,8 +166,6 @@ export function homePage(d, ctx) {
         ${i18n(d, "skills.label", "span", 'class="section-label"')}
         ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
         <div id="skills-groups">${renderSkills(d)}</div>
-        ${i18n(d, "skills.hardwareHeading", "h3", 'class="font-display text-xl font-medium mt-12 mb-4 reveal"')}
-        <div id="hardware-table" class="reveal">${renderHardwareTable(d)}</div>
       </section>
 
       <!-- CONTACT -->

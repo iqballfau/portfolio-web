@@ -57,8 +57,8 @@ Source of truth for facts and numbers: CV in `cv-master` (`cv/cv-a-public.json`,
 | Company (project pages, anonymous) | Multinationaler Automobilzulieferer | Multinational automotive parts manufacturer | Pabrik komponen otomotif multinasional |
 
 Protocols and products (same in all languages): OPC UA, Modbus RTU/TCP, RS-485 (PRJ-04), Modbus TCP over
-Ethernet (PRJ-05), Siemens S7-1200 (TIA Portal), Mitsubishi FX5U, Mitsubishi
-ME96SSHB, PM5500, Keyence KV-8000, Keyence TR-W1000, Keyence IV-3/IV-Navigator, Hokuyo
+Ethernet (PRJ-05), Siemens S7-1500 (TIA Portal), Mitsubishi FX5U, Mitsubishi
+ME96SSHB, PM5500, Keyence KV-8000, Keyence TR-W1000, Keyence IV-HG300CA/IV-Navigator, Hokuyo
 UST-30LC-X01, USR-EG628-GL, USR-W660, Moxa AWK-3252A, Moxa AWK-1137C, Moxa Turbo Roaming,
 MSSQL, Power BI, Raspberry Pi 4, NodeMCU, Haiwell AC16S0R, NEMA 23, FANUC ROBOSHOT α-SiA.
 

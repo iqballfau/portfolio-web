@@ -56,6 +56,17 @@ export function renderPrimaryStack(d) {
     .join("");
 }
 
+/* Brands and models of one skill group: [{ type, brands: ["Brand (models)"] }].
+   Model names such as S7-1200 stay on one line on narrow screens. */
+function renderSkillHardware(hardware) {
+  if (!hardware?.length) return "";
+  const keep = (s) => e(s).replace(/[^\s(),]*-[^\s(),]*/g, '<span class="whitespace-nowrap">$&</span>');
+  return `
+      <dl class="skill-hardware">
+        ${hardware.map((h) => `<div><dt>${e(h.type)}</dt><dd>${h.brands.map(keep).join(", ")}</dd></div>`).join("")}
+      </dl>`;
+}
+
 export function renderSkills(d) {
   return d.skills
     .map(
@@ -65,47 +76,10 @@ export function renderSkills(d) {
       ${group.context ? `<p class="text-sm text-inkmuted mb-3">${e(group.context)}</p>` : ""}
       <div class="skill-tags">
         ${group.items.map((item) => `<span class="tag">${e(item)}</span>`).join("")}
-      </div>
+      </div>${renderSkillHardware(group.hardware)}
     </div>`,
     )
     .join("");
-}
-
-/* One line of the hardware list: [[brand, models], …]. The CV uses plain
-   text lines instead of the table, so PDF text extraction (ATS) keeps the order. */
-function hardwareLine(line, rich = true) {
-  // keep model names such as S7-1200 on one line on narrow screens
-  const keep = (s) => e(s).replace(/[^\s]*-[^\s]*/g, '<span class="whitespace-nowrap">$&</span>');
-  return line
-    .map(([brand, models]) =>
-      rich
-        ? `<strong>${e(brand)}</strong>${models ? `: ${keep(models)}` : ""}`
-        : e([brand, models].filter(Boolean).join(" ")),
-    )
-    .join(rich ? " · " : "; ");
-}
-
-export function renderHardwareTable(d) {
-  return `
-    <table class="hardware-table">
-      <thead>
-        <tr>
-          <th scope="col">${e(t(d, "skills.hardwareDomain"))}</th>
-          <th scope="col">${e(t(d, "skills.hardwareBrands"))}</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${d.hardware
-          .map(
-            (row) => `
-        <tr>
-          <th scope="row">${e(row.domain)}</th>
-          <td><ul>${row.lines.map((l) => `<li>${hardwareLine(l)}</li>`).join("")}</ul></td>
-        </tr>`,
-          )
-          .join("")}
-      </tbody>
-    </table>`;
 }
 
 export function renderExperienceTimeline(d) {
@@ -334,12 +308,7 @@ export function renderCV(d) {
 
     <section class="cv-block">
       <h2 class="section-sublabel">${e(t(d, "skills.heading"))}</h2>
-      ${d.skills.map((g) => `<p><strong>${e(g.label)}:</strong> ${e(g.items.join(", "))}</p>`).join("")}
-    </section>
-
-    <section class="cv-block">
-      <h2 class="section-sublabel">${e(t(d, "skills.hardwareHeading"))}</h2>
-      ${d.hardware.map((row) => `<p><strong>${e(row.domain)}:</strong> ${row.lines.map((l) => hardwareLine(l, false)).join("; ")}</p>`).join("")}
+      ${d.skills.map((g) => `<p><strong>${e(g.label)}:</strong> ${e(g.items.join(", "))}</p>${(g.hardware ?? []).map((h) => `<p class="cv-skill-hardware"><em>${e(h.type)}:</em> ${e(h.brands.join(", "))}</p>`).join("")}`).join("")}
     </section>
 
     <section class="cv-block">

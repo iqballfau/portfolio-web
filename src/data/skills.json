@@ -1,9 +1,9 @@
 [
   {
     "label": {
-      "en": "Industrial communication",
-      "de": "Industrielle Kommunikation",
-      "id": "Komunikasi industri"
+      "en": "OT/IT Integration & Communication",
+      "de": "OT/IT-Integration & Kommunikation",
+      "id": "Integrasi OT/IT & Komunikasi"
     },
     "context": {
       "en": "Standardised machine-to-IT interfaces across PLC brands.",
@@ -16,18 +16,32 @@
       "Modbus RTU/TCP",
       "Industrial Ethernet",
       {
-        "en": "SCADA/HMI data integration",
-        "de": "SCADA/HMI-Datenintegration",
-        "id": "Integrasi data SCADA/HMI"
+        "en": "Edge Data Acquisition",
+        "de": "Edge-Datenerfassung",
+        "id": "Edge Data Acquisition"
       },
-      "Industrial IoT Gateways"
+      {
+        "en": "SCADA/HMI Data Integration",
+        "de": "SCADA/HMI-Datenintegration",
+        "id": "Integrasi Data SCADA/HMI"
+      }
+    ],
+    "hardware": [
+      {
+        "type": "Gateways & Edge",
+        "brands": [
+          "KEYENCE (TR-W1000, NQ-MP8L)",
+          "PUSR (USR-EG628)",
+          "PATLITE (WDR-LE-Z2 / Z2-PRO)"
+        ]
+      }
     ]
   },
   {
     "label": {
-      "en": "Software & data",
-      "de": "Software & Daten",
-      "id": "Software & data"
+      "en": "Software, Middleware & Data",
+      "de": "Software, Middleware & Daten",
+      "id": "Software, Middleware & Data"
     },
     "context": {
       "en": "From data acquisition at the machine to the database and the dashboard.",
@@ -36,11 +50,6 @@
     },
     "items": [
       "Node-RED",
-      {
-        "en": "Edge Data Acquisition",
-        "de": "Edge-Datenerfassung",
-        "id": "Edge Data Acquisition"
-      },
       "Power BI",
       "MSSQL",
       "MySQL",
@@ -51,31 +60,9 @@
   },
   {
     "label": {
-      "en": "Networks",
-      "de": "Netzwerke",
-      "id": "Jaringan"
-    },
-    "context": {
-      "en": "Industrial wireless for machines and mobile robots, plus office networks.",
-      "de": "Industrie-WLAN für Maschinen und mobile Roboter sowie Büronetzwerke.",
-      "id": "Industrial wireless untuk mesin dan robot bergerak, serta jaringan kantor."
-    },
-    "items": [
-      {
-        "en": "Moxa AWK industrial wireless",
-        "de": "Moxa AWK Industrie-WLAN",
-        "id": "Moxa AWK industrial wireless"
-      },
-      "Turbo Roaming",
-      "TCP/IP",
-      "LAN/WAN"
-    ]
-  },
-  {
-    "label": {
-      "en": "PLC & automation",
-      "de": "SPS & Automatisierung",
-      "id": "PLC & otomasi"
+      "en": "PLC, HMI, Vision & Field Devices",
+      "de": "SPS, HMI, Vision & Feldgeräte",
+      "id": "PLC, HMI, Vision & Perangkat Lapangan"
     },
     "context": {
       "en": "Programming, commissioning support and troubleshooting on the shop floor.",
@@ -84,65 +71,103 @@
     },
     "items": [
       "Siemens TIA Portal V18",
-      "Haiwell PLC",
       {
-        "en": "PLC programming (FBD, SCL)",
+        "en": "PLC Programming (FBD, SCL)",
         "de": "SPS-Programmierung (FUP, SCL)",
         "id": "Pemrograman PLC (FBD, SCL)"
       },
       {
-        "en": "Troubleshooting",
-        "de": "Fehlersuche",
-        "id": "Troubleshooting"
+        "en": "Haiwell PLC",
+        "de": "Haiwell-SPS",
+        "id": "PLC Haiwell"
       },
       {
-        "en": "Electrical installation",
-        "de": "Elektroinstallation",
-        "id": "Instalasi listrik"
-      },
-      {
-        "en": "AGV/AMR systems",
+        "en": "AGV/AMR Systems",
         "de": "AGV/AMR-Systeme",
         "id": "Sistem AGV/AMR"
       },
+      "Machine Vision (Keyence IV-Navigator)",
       {
-        "en": "Machine vision",
-        "de": "Machine Vision",
-        "id": "Machine vision"
+        "en": "Electrical Installation & Troubleshooting",
+        "de": "Elektroinstallation & Fehlersuche",
+        "id": "Instalasi Listrik & Troubleshooting"
+      }
+    ],
+    "hardware": [
+      {
+        "type": {
+          "en": "PLC",
+          "de": "SPS",
+          "id": "PLC"
+        },
+        "brands": [
+          "Siemens (S7-1200, S7-300/400, S7-1500)",
+          "Mitsubishi (iQ-F, Q Series, iQ-R Series)",
+          "KEYENCE (KV Nano, KV-7000, KV-8000 Series)"
+        ]
+      },
+      {
+        "type": "HMI",
+        "brands": [
+          "Siemens (KTP, TP, Comfort)",
+          "Mitsubishi (GOT1000, GOT2000)",
+          "KEYENCE (VT3 / VT5)"
+        ]
+      },
+      {
+        "type": {
+          "en": "Sensors, Vision & Power",
+          "de": "Sensorik, Vision & Energie",
+          "id": "Sensor, Vision & Daya"
+        },
+        "brands": [
+          "KEYENCE (IV-HG300CA, FD-H, FD-C)",
+          "Hokuyo (UST-30LC-X01)",
+          "VIVOTEK (IB9369)",
+          "Mitsubishi (ME96SSHB)",
+          "Schneider (PM5500)"
+        ]
       }
     ]
   },
   {
     "label": {
-      "en": "Tools",
-      "de": "Werkzeuge",
-      "id": "Tools"
+      "en": "Industrial & Enterprise Networking",
+      "de": "Industrie- & Unternehmensnetzwerke",
+      "id": "Jaringan Industri & Enterprise"
     },
     "context": {
-      "en": "Edge hardware, sensors and engineering tools.",
-      "de": "Edge-Hardware, Sensorik und Engineering-Werkzeuge.",
-      "id": "Perangkat edge, sensor, dan tools engineering."
+      "en": "Industrial wireless for machines and mobile robots, plus office networks.",
+      "de": "Industrie-WLAN für Maschinen und mobile Roboter sowie Büronetzwerke.",
+      "id": "Industrial wireless untuk mesin dan robot bergerak, serta jaringan kantor."
     },
     "items": [
-      "Raspberry Pi 4",
-      "NodeMCU",
-      "Keyence IV-Navigator",
-      "Linux",
-      "SolidWorks"
+      "Turbo Roaming",
+      "TCP/IP",
+      "LAN/WAN"
+    ],
+    "hardware": [
+      {
+        "type": "Hardware",
+        "brands": [
+          "Moxa (AWK-1131A, AWK-1137C, AWK-3252)",
+          "PUSR (USR-W660)",
+          "Cisco"
+        ]
+      }
     ]
   },
   {
     "label": {
-      "en": "Additional software",
-      "de": "Weitere Software",
-      "id": "Software lainnya"
-    },
-    "context": {
-      "en": "Web, mobile and 3D applications from earlier projects.",
-      "de": "Web-, Mobil- und 3D-Anwendungen aus früheren Projekten.",
-      "id": "Aplikasi web, mobile, dan 3D dari proyek sebelumnya."
+      "en": "Additional Tools & Earlier Projects",
+      "de": "Weitere Tools & frühere Projekte",
+      "id": "Tools Tambahan & Proyek Sebelumnya"
     },
     "items": [
+      "Raspberry Pi 4",
+      "NodeMCU",
+      "Linux",
+      "SolidWorks",
       "Flutter/Dart",
       "PHP",
       "Firebase",
