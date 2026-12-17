@@ -19,67 +19,67 @@
       "id": "Platform Monitoring & Digitalisasi IoT Terpusat (MAC)"
     },
     "summary": {
-      "en": "OT/IT integration platform: PLC, recorder, sensor and power-meter data from several PLC brands flows read-only via OPC UA, Modbus and Node-RED into MSSQL and one real-time dashboard for the weekly production evaluation.",
-      "de": "OT/IT-Integrationsplattform: Daten aus SPS, Schreibern, Sensoren und Energiezählern unterschiedlicher Hersteller fließen lesend über OPC UA, Modbus und Node-RED in MSSQL und ein Echtzeit-Dashboard für die wöchentliche Produktionsauswertung.",
-      "id": "Platform integrasi OT/IT: data PLC, recorder, sensor, dan power meter dari beberapa merek PLC mengalir secara read-only lewat OPC UA, Modbus, dan Node-RED ke MSSQL dan satu dashboard real-time untuk evaluasi produksi mingguan."
+      "en": "Production KPI platform: OEE, downtime, output per hour, machine status, counters and product type, read via OPC UA, Modbus and Node-RED into MSSQL and accessible across plants worldwide.",
+      "de": "Plattform für Produktionskennzahlen: OEE, Stillstandszeiten, Stückzahl pro Stunde, Maschinenstatus, Zähler und Produkttyp, gelesen über OPC UA, Modbus und Node-RED in MSSQL und weltweit werksübergreifend abrufbar.",
+      "id": "Platform KPI produksi: OEE, downtime, produk per jam, status mesin, counter, dan tipe produk, dibaca lewat OPC UA, Modbus, dan Node-RED ke MSSQL serta dapat diakses lintas pabrik secara global."
     },
     "description": {
-      "en": "Local implementation of MAC, a central IIoT monitoring platform, in a team of two at the plant. MAC is part of a global digitalisation initiative led from headquarters in Japan. For the local plant, MAC is the end result: one central dashboard. The sub-projects for forging, heat treatment, energy, the AMR (PRJ-06), the industrial wireless network (PRJ-07) and the AGVs (PRJ-08) are not separate solutions; they are part of MAC and feed its common data pipeline.",
-      "de": "Lokale Umsetzung von MAC, einer zentralen IIoT-Überwachungsplattform, im Zweierteam am Standort. MAC ist Teil einer globalen Digitalisierungsinitiative unter Leitung der Zentrale in Japan. Für den lokalen Standort ist MAC das Endergebnis: ein zentrales Dashboard. Die Teilprojekte für Schmiede, Wärmebehandlung, Energie, den AMR (PRJ-06), das industrielle WLAN (PRJ-07) und die AGVs (PRJ-08) sind keine eigenständigen Lösungen, sondern Teil von MAC und speisen seine gemeinsame Datenpipeline.",
-      "id": "Implementasi lokal MAC, platform monitoring IIoT terpusat, dalam tim dua orang di plant. MAC adalah bagian dari inisiatif digitalisasi global yang dipimpin kantor pusat di Jepang. Untuk plant lokal, MAC adalah hasil akhirnya: satu central dashboard. Sub-project forging, heat treatment, energi, AMR (PRJ-06), jaringan industrial wireless (PRJ-07), dan AGV (PRJ-08) bukan solusi terpisah, melainkan bagian dari MAC yang memasok data pipeline bersamanya."
+      "en": "Local implementation of MAC, a central platform for production KPIs, in a team of two at the plant. MAC is part of a global digitalisation initiative led from headquarters in Japan and makes the production KPIs of the plants accessible across sites.",
+      "de": "Lokale Umsetzung von MAC, einer zentralen Plattform für Produktionskennzahlen, im Zweierteam am Standort. MAC ist Teil einer globalen Digitalisierungsinitiative unter Leitung der Zentrale in Japan und macht die Produktionskennzahlen der Werke standortübergreifend zugänglich.",
+      "id": "Implementasi lokal MAC, platform terpusat untuk KPI produksi, dalam tim dua orang di plant. MAC adalah bagian dari inisiatif digitalisasi global yang dipimpin kantor pusat di Jepang dan membuat KPI produksi tiap pabrik dapat diakses lintas lokasi."
     },
     "caseStudy": {
       "context": {
-        "en": "Production, machine, AGV/AMR and energy data came from separate factory systems, and the machines run PLCs from different vendors (Siemens, Mitsubishi, Keyence). The plant needed one real-time view across these systems that can be extended to further machine groups. The work belongs to a central digitalisation initiative led from headquarters in Japan, which also covers plants in Canada, Mexico, Brazil, Thailand, India, Vietnam, China and Hungary.",
-        "de": "Produktions-, Maschinen-, AGV/AMR- und Energiedaten lagen in getrennten Werkssystemen, und die Maschinen laufen mit SPS unterschiedlicher Hersteller (Siemens, Mitsubishi, Keyence). Das Werk brauchte eine Echtzeitsicht über diese Systeme, die sich auf weitere Maschinengruppen erweitern lässt. Die Arbeit gehört zu einer zentralen Digitalisierungsinitiative unter Leitung der Zentrale in Japan, die auch Werke in Kanada, Mexiko, Brasilien, Thailand, Indien, Vietnam, China und Ungarn umfasst.",
-        "id": "Data produksi, mesin, AGV/AMR, dan energi berasal dari sistem pabrik yang terpisah, dan mesin-mesinnya memakai PLC dari vendor berbeda (Siemens, Mitsubishi, Keyence). Pabrik membutuhkan satu tampilan real-time lintas sistem tersebut yang bisa diperluas ke kelompok mesin berikutnya. Pekerjaan ini bagian dari inisiatif digitalisasi sentral yang dipimpin kantor pusat di Jepang dan juga mencakup plant di Kanada, Meksiko, Brasil, Thailand, India, Vietnam, China, dan Hungaria."
+        "en": "Production data came from separate factory systems, and the machines run PLCs from different vendors (Siemens, Mitsubishi, Keyence). The plant needed one real-time view of its production KPIs that can be extended to further machine groups. The work belongs to a central digitalisation initiative led from headquarters in Japan, which also covers plants in Canada, Mexico, Brazil, Thailand, India, Vietnam, China and Hungary. KPI data is accessible across sites: the team in Indonesia, for example, can view the KPIs of plants in other countries.",
+        "de": "Die Produktionsdaten lagen in getrennten Werkssystemen, und die Maschinen laufen mit SPS unterschiedlicher Hersteller (Siemens, Mitsubishi, Keyence). Das Werk brauchte eine Echtzeitsicht auf seine Produktionskennzahlen, die sich auf weitere Maschinengruppen erweitern lässt. Die Arbeit gehört zu einer zentralen Digitalisierungsinitiative unter Leitung der Zentrale in Japan, die auch Werke in Kanada, Mexiko, Brasilien, Thailand, Indien, Vietnam, China und Ungarn umfasst. Die Kennzahlen sind standortübergreifend abrufbar: Das Team in Indonesien kann zum Beispiel die Kennzahlen von Werken in anderen Ländern einsehen.",
+        "id": "Data produksi berasal dari sistem pabrik yang terpisah, dan mesin-mesinnya memakai PLC dari vendor berbeda (Siemens, Mitsubishi, Keyence). Pabrik membutuhkan satu tampilan real-time untuk KPI produksinya yang bisa diperluas ke kelompok mesin berikutnya. Pekerjaan ini bagian dari inisiatif digitalisasi sentral yang dipimpin kantor pusat di Jepang dan juga mencakup plant di Kanada, Meksiko, Brasil, Thailand, India, Vietnam, China, dan Hungaria. Data KPI dapat diakses lintas lokasi: tim di Indonesia, misalnya, dapat melihat KPI pabrik di negara lain."
       },
       "architecture": {
-        "en": "Working in a local team of two, I designed the plant's architecture for machine, AGV/AMR and energy data, coordinated the integration of PLCs, sensors and network infrastructure across the local sub-projects and developed the central dashboards for machine status, production parameters and historical performance. I also took part in direct coordination meetings with headquarters in Japan, held in Asian time zones. OT side: Siemens, Mitsubishi and Keyence PLCs, recorders, power meters and external sensors. Connectivity: OPC UA and Modbus RTU/TCP over wired Ethernet and industrial wireless. IT side: Node-RED writes the values to MSSQL, the shared source for the MAC dashboards and Power BI.",
-        "de": "Im lokalen Zweierteam habe ich die Architektur des Werks für Maschinen-, AGV/AMR- und Energiedaten entworfen, die Anbindung von SPS, Sensorik und Netzwerkinfrastruktur über die lokalen Teilprojekte koordiniert und die zentralen Dashboards für Maschinenstatus, Produktionsparameter und historische Leistungsdaten entwickelt. Außerdem nahm ich an direkten Abstimmungen mit der Zentrale in Japan teil, die in asiatischen Zeitzonen stattfinden. OT-Seite: SPS von Siemens, Mitsubishi und Keyence, Schreiber, Energiezähler und externe Sensoren. Anbindung: OPC UA und Modbus RTU/TCP über kabelgebundenes Ethernet und Industrie-WLAN. IT-Seite: Node-RED schreibt die Werte in MSSQL, die gemeinsame Quelle für die MAC-Dashboards und Power BI.",
-        "id": "Dalam tim lokal dua orang, saya merancang arsitektur plant untuk data mesin, AGV/AMR, dan energi, mengoordinasikan integrasi PLC, sensor, dan infrastruktur jaringan di semua sub-project lokal, serta mengembangkan dashboard pusat untuk status mesin, parameter produksi, dan histori performa. Saya juga ikut dalam meeting koordinasi langsung dengan kantor pusat di Jepang, mengikuti zona waktu area Asia. Sisi OT: PLC Siemens, Mitsubishi, dan Keyence, recorder, power meter, dan sensor eksternal. Konektivitas: OPC UA dan Modbus RTU/TCP lewat Ethernet kabel dan industrial wireless. Sisi IT: Node-RED menulis nilai ke MSSQL, sumber bersama untuk dashboard MAC dan Power BI."
+        "en": "Working in a local team of two, I designed the plant's architecture for production KPI data, coordinated the integration of PLCs and sensors and developed the central dashboards for production KPIs, machine status and historical performance. I also took part in direct coordination meetings with headquarters in Japan, held in Asian time zones. OT side: Siemens, Mitsubishi and Keyence PLCs, recorders and external sensors. Connectivity: OPC UA and Modbus RTU/TCP over wired Ethernet and industrial wireless. IT side: Node-RED writes the values to MSSQL, the shared source for the MAC dashboards and Power BI.",
+        "de": "Im lokalen Zweierteam habe ich die Architektur des Werks für die Produktionskennzahlen entworfen, die Anbindung von SPS und Sensorik koordiniert und die zentralen Dashboards für Produktionskennzahlen, Maschinenstatus und historische Leistungsdaten entwickelt. Außerdem nahm ich an direkten Abstimmungen mit der Zentrale in Japan teil, die in asiatischen Zeitzonen stattfinden. OT-Seite: SPS von Siemens, Mitsubishi und Keyence, Schreiber und externe Sensoren. Anbindung: OPC UA und Modbus RTU/TCP über kabelgebundenes Ethernet und Industrie-WLAN. IT-Seite: Node-RED schreibt die Werte in MSSQL, die gemeinsame Quelle für die MAC-Dashboards und Power BI.",
+        "id": "Dalam tim lokal dua orang, saya merancang arsitektur plant untuk data KPI produksi, mengoordinasikan integrasi PLC dan sensor, serta mengembangkan dashboard pusat untuk KPI produksi, status mesin, dan histori performa. Saya juga ikut dalam meeting koordinasi langsung dengan kantor pusat di Jepang, mengikuti zona waktu area Asia. Sisi OT: PLC Siemens, Mitsubishi, dan Keyence, recorder, dan sensor eksternal. Konektivitas: OPC UA dan Modbus RTU/TCP lewat Ethernet kabel dan industrial wireless. Sisi IT: Node-RED menulis nilai ke MSSQL, sumber bersama untuk dashboard MAC dan Power BI."
       },
       "flow": {
         "en": [
-          "Field level (OT): Siemens, Mitsubishi and Keyence PLCs, recorders, power meters, external sensors",
+          "Field level (OT): Siemens, Mitsubishi and Keyence PLCs, recorders, external sensors",
           "Connectivity: OPC UA and Modbus RTU/TCP over wired Ethernet and industrial wireless",
           "Data gateway: Node-RED collects the values and writes them to MSSQL",
-          "IT: MAC dashboards for machine status, production parameters and history; Power BI reports"
+          "IT: MAC dashboards for OEE, downtime, output per hour, machine status, counters and product type; Power BI reports"
         ],
         "de": [
-          "Feldebene (OT): SPS von Siemens, Mitsubishi und Keyence, Schreiber, Energiezähler, externe Sensoren",
+          "Feldebene (OT): SPS von Siemens, Mitsubishi und Keyence, Schreiber, externe Sensoren",
           "Anbindung: OPC UA und Modbus RTU/TCP über kabelgebundenes Ethernet und Industrie-WLAN",
           "Datengateway: Node-RED sammelt die Werte und schreibt sie in MSSQL",
-          "IT: MAC-Dashboards für Maschinenstatus, Produktionsparameter und Historie; Power-BI-Berichte"
+          "IT: MAC-Dashboards für OEE, Stillstandszeiten, Stückzahl pro Stunde, Maschinenstatus, Zähler und Produkttyp; Power-BI-Berichte"
         ],
         "id": [
-          "Field level (OT): PLC Siemens, Mitsubishi, dan Keyence, recorder, power meter, sensor eksternal",
+          "Field level (OT): PLC Siemens, Mitsubishi, dan Keyence, recorder, sensor eksternal",
           "Konektivitas: OPC UA dan Modbus RTU/TCP lewat Ethernet kabel dan industrial wireless",
           "Data gateway: Node-RED mengumpulkan nilai dan menulisnya ke MSSQL",
-          "IT: dashboard MAC untuk status mesin, parameter produksi, dan histori; laporan Power BI"
+          "IT: dashboard MAC untuk OEE, downtime, produk per jam, status mesin, counter, dan tipe produk; laporan Power BI"
         ]
       },
       "decisions": {
         "en": [
-          "Read-only principle: MAC only reads values from PLCs, recorders and meters and sends no commands to the production machines. Consequence: MAC shows and evaluates data, but does not control the process.",
+          "Read-only principle: MAC only reads values from PLCs and recorders and sends no commands to the production machines. Consequence: MAC shows and evaluates data, but does not control the process.",
           "Standard protocols (OPC UA, Modbus RTU/TCP) instead of machine-specific links, because the plant mixes PLC brands. Consequence: the parameters of each machine type must first be mapped to a common structure.",
           "One database (MSSQL) for live dashboards and Power BI, so the real-time view and historical analysis use the same data. Consequence: MSSQL and the Node-RED data path are core components every dashboard depends on."
         ],
         "de": [
-          "Nur-Lese-Prinzip: MAC liest Werte aus SPS, Schreibern und Zählern und sendet keine Befehle an die Produktionsmaschinen. Konsequenz: MAC zeigt und wertet Daten aus, steuert den Prozess aber nicht.",
+          "Nur-Lese-Prinzip: MAC liest Werte aus SPS und Schreibern und sendet keine Befehle an die Produktionsmaschinen. Konsequenz: MAC zeigt und wertet Daten aus, steuert den Prozess aber nicht.",
           "Standardprotokolle (OPC UA, Modbus RTU/TCP) statt maschinenspezifischer Anbindungen, weil im Werk SPS unterschiedlicher Hersteller laufen. Konsequenz: Die Parameter jedes Maschinentyps müssen zuerst auf eine gemeinsame Struktur abgebildet werden.",
           "Eine Datenbank (MSSQL) für Live-Dashboards und Power BI, damit Echtzeitsicht und historische Auswertung dieselben Daten nutzen. Konsequenz: MSSQL und der Datenpfad über Node-RED sind Kernkomponenten, von denen jedes Dashboard abhängt."
         ],
         "id": [
-          "Prinsip read-only: MAC hanya membaca nilai dari PLC, recorder, dan meter, dan tidak mengirim perintah ke mesin produksi. Konsekuensinya: MAC menampilkan dan mengevaluasi data, tetapi tidak mengendalikan proses.",
+          "Prinsip read-only: MAC hanya membaca nilai dari PLC dan recorder, dan tidak mengirim perintah ke mesin produksi. Konsekuensinya: MAC menampilkan dan mengevaluasi data, tetapi tidak mengendalikan proses.",
           "Protokol standar (OPC UA, Modbus RTU/TCP), bukan koneksi khusus per mesin, karena pabrik memakai berbagai merek PLC. Konsekuensinya: parameter tiap tipe mesin harus dipetakan dulu ke struktur bersama.",
           "Satu database (MSSQL) untuk dashboard live dan Power BI, sehingga tampilan real-time dan analisis histori memakai data yang sama. Konsekuensinya: MSSQL dan jalur data Node-RED menjadi komponen inti yang menjadi tumpuan semua dashboard."
         ]
       },
       "outcome": {
-        "en": "One real-time dashboard for machine status, production parameters and history is used for the weekly production evaluation. Connected so far: 13 forging machines, 9 heat treatment machines and 130 energy measurement points.",
-        "de": "Ein Echtzeit-Dashboard für Maschinenstatus, Produktionsparameter und Historie wird für die wöchentliche Produktionsauswertung genutzt. Bisher angebunden: 13 Schmiedemaschinen, 9 Wärmebehandlungsanlagen und 130 Energiemesspunkte.",
-        "id": "Satu dashboard real-time untuk status mesin, parameter produksi, dan histori dipakai untuk evaluasi produksi mingguan. Sejauh ini terhubung: 13 mesin forging, 9 mesin heat treatment, dan 130 titik ukur energi."
+        "en": "One real-time dashboard for production KPIs, machine status and history is used for the weekly production evaluation. Connected so far: 13 forging machines and 9 heat treatment machines.",
+        "de": "Ein Echtzeit-Dashboard für Produktionskennzahlen, Maschinenstatus und Historie wird für die wöchentliche Produktionsauswertung genutzt. Bisher angebunden: 13 Schmiedemaschinen und 9 Wärmebehandlungsanlagen.",
+        "id": "Satu dashboard real-time untuk KPI produksi, status mesin, dan histori dipakai untuk evaluasi produksi mingguan. Sejauh ini terhubung: 13 mesin forging dan 9 mesin heat treatment."
       }
     },
     "tech": [
@@ -167,14 +167,14 @@
       "id": "Sistem Monitoring Real-Time Berbasis OPC UA untuk Mesin Forging Hatebur"
     },
     "summary": {
-      "en": "OPC UA interface between machine and IT: a Siemens SIMATIC S7-1500 PLC as OPC UA server makes cycle time, piece count, fault status and OEE of the Hatebur forging machines available in real time.",
-      "de": "OPC-UA-Schnittstelle zwischen Maschine und IT: Eine Siemens SIMATIC S7-1500 als OPC-UA-Server stellt Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereit.",
-      "id": "Interface OPC UA antara mesin dan IT: PLC Siemens SIMATIC S7-1500 sebagai OPC UA server menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time."
+      "en": "Machine-condition monitoring for Hatebur forging machines: a Siemens SIMATIC S7-1500 PLC as OPC UA server makes fault status, cycle time, piece count and OEE available in real time.",
+      "de": "Zustandsüberwachung der Hatebur-Schmiedemaschinen: Eine Siemens SIMATIC S7-1500 als OPC-UA-Server stellt Störstatus, Taktzeit, Stückzahl und OEE in Echtzeit bereit.",
+      "id": "Monitoring kondisi mesin forging Hatebur: PLC Siemens SIMATIC S7-1500 sebagai OPC UA server menyediakan status gangguan, cycle time, jumlah produk, dan OEE secara real-time."
     },
     "description": {
-      "en": "Integration of the Hatebur forging machines into MAC (PRJ-01) via a Siemens SIMATIC S7-1500 PLC configured as OPC UA server, with Node-RED on the IT side and dashboards in MAC and Power BI.",
-      "de": "Anbindung der Hatebur-Schmiedemaschinen an MAC (PRJ-01) über eine Siemens SIMATIC S7-1500 als OPC-UA-Server, mit Node-RED auf der IT-Seite und Dashboards in MAC und Power BI.",
-      "id": "Integrasi mesin forging Hatebur ke MAC (PRJ-01) lewat PLC Siemens SIMATIC S7-1500 yang dikonfigurasi sebagai OPC UA server, dengan Node-RED di sisi IT dan dashboard di MAC serta Power BI."
+      "en": "Detailed monitoring of the condition of the Hatebur forging machines via a Siemens SIMATIC S7-1500 PLC configured as OPC UA server, with Node-RED on the IT side. The production KPIs also feed MAC (PRJ-01) and Power BI.",
+      "de": "Detaillierte Zustandsüberwachung der Hatebur-Schmiedemaschinen über eine Siemens SIMATIC S7-1500 als OPC-UA-Server, mit Node-RED auf der IT-Seite. Die Produktionskennzahlen fließen außerdem in MAC (PRJ-01) und Power BI.",
+      "id": "Monitoring detail kondisi mesin forging Hatebur lewat PLC Siemens SIMATIC S7-1500 yang dikonfigurasi sebagai OPC UA server, dengan Node-RED di sisi IT. KPI produksinya juga masuk ke MAC (PRJ-01) dan Power BI."
     },
     "tech": [
       "Siemens SIMATIC S7-1500 PLC",
@@ -231,9 +231,9 @@
         ]
       },
       "outcome": {
-        "en": "Cycle time, piece count, fault status and OEE of the Hatebur forging machines are available in real time, and changeover parameter checks are digital.",
-        "de": "Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen stehen in Echtzeit zur Verfügung, und die Parameterprüfung beim Rüsten erfolgt digital.",
-        "id": "Cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur tersedia secara real-time, dan pengecekan parameter saat changeover menjadi digital."
+        "en": "Fault status, cycle time, piece count and OEE of the Hatebur forging machines are available in real time. PLC and alarm data give insight into flywheel and press wear, and changeover parameter checks are digital.",
+        "de": "Störstatus, Taktzeit, Stückzahl und OEE der Hatebur-Schmiedemaschinen stehen in Echtzeit zur Verfügung. SPS- und Alarmdaten geben Hinweise auf den Verschleiß von Schwungrad und Presse, und die Parameterprüfung beim Rüsten erfolgt digital.",
+        "id": "Status gangguan, cycle time, jumlah produk, dan OEE mesin forging Hatebur tersedia secara real-time. Data PLC dan alarm memberi gambaran keausan flywheel dan press, dan pengecekan parameter saat changeover menjadi digital."
       }
     }
   },
@@ -262,9 +262,9 @@
       "id": "Data energi dari lantai produksi ke IT: 130 titik ukur yang dibaca lewat Modbus RTU/TCP menggantikan pencatatan meter manual (2 jam/hari) dan menyediakan data untuk laporan CO2 dan analisis biaya per part."
     },
     "description": {
-      "en": "Design and roll-out of energy monitoring across 130 measurement points: PM5500 meters at the incoming utility panels, Mitsubishi ME96SSHB meters at machine level, connected via Modbus RTU/TCP and a hybrid Ethernet/wireless network to Power BI.",
-      "de": "Konzeption und Umsetzung einer Energieüberwachung mit 130 Messpunkten: PM5500-Zähler an den Einspeisefeldern, Mitsubishi ME96SSHB auf Maschinenebene, angebunden über Modbus RTU/TCP und ein hybrides Ethernet/WLAN-Netz an Power BI.",
-      "id": "Merancang dan menerapkan monitoring energi di 130 titik ukur: meter PM5500 di panel incoming, Mitsubishi ME96SSHB di level mesin, terhubung lewat Modbus RTU/TCP dan jaringan hybrid Ethernet/wireless ke Power BI."
+      "en": "Design and roll-out of energy monitoring across 130 measurement points: voltage, current, power factor and energy from PM5500 meters at the incoming utility panels and Mitsubishi ME96SSHB meters at machine level, connected via Modbus RTU/TCP and a hybrid Ethernet/wireless network to Power BI.",
+      "de": "Konzeption und Umsetzung einer Energieüberwachung mit 130 Messpunkten: Spannung, Strom, Leistungsfaktor und Energie von PM5500-Zählern an den Einspeisefeldern und Mitsubishi ME96SSHB auf Maschinenebene, angebunden über Modbus RTU/TCP und ein hybrides Ethernet/WLAN-Netz an Power BI.",
+      "id": "Merancang dan menerapkan monitoring energi di 130 titik ukur: tegangan, arus, power factor, dan energi dari meter PM5500 di panel incoming dan Mitsubishi ME96SSHB di level mesin, terhubung lewat Modbus RTU/TCP dan jaringan hybrid Ethernet/wireless ke Power BI."
     },
     "caseStudy": {
       "context": {
@@ -350,14 +350,14 @@
       "id": "Sistem Monitoring Real-Time untuk Mesin Heat Treatment"
     },
     "summary": {
-      "en": "Edge-to-IT pipeline for 9 heat treatment machines with 28 parameters each: Modbus TCP polling, industrial wireless and Node-RED middleware into MSSQL replace paper chart recorders.",
-      "de": "Edge-to-IT-Pipeline für 9 Wärmebehandlungsanlagen mit je 28 Parametern: Modbus-TCP-Polling, Industrie-WLAN und Node-RED-Middleware nach MSSQL ersetzen Papierschreiber.",
-      "id": "Pipeline edge-ke-IT untuk 9 mesin heat treatment dengan 28 parameter per mesin: polling Modbus TCP, industrial wireless, dan middleware Node-RED ke MSSQL menggantikan chart recorder kertas."
+      "en": "Machine-condition monitoring for 9 heat treatment machines with 28 parameters each: Modbus TCP polling, industrial wireless and Node-RED middleware into MSSQL replace paper chart recorders.",
+      "de": "Zustandsüberwachung von 9 Wärmebehandlungsanlagen mit je 28 Parametern: Modbus-TCP-Polling, Industrie-WLAN und Node-RED-Middleware nach MSSQL ersetzen Papierschreiber.",
+      "id": "Monitoring kondisi 9 mesin heat treatment dengan 28 parameter per mesin: polling Modbus TCP, industrial wireless, dan middleware Node-RED ke MSSQL menggantikan chart recorder kertas."
     },
     "description": {
-      "en": "Integration of 9 heat treatment machines (various Mitsubishi PLC models, Keyence TR-W1000 recorders) into the plant network via gateways, with a Keyence PLC as central polling station and Node-RED middleware that writes the data to MSSQL for MAC and Power BI.",
-      "de": "Anbindung von 9 Wärmebehandlungsanlagen (verschiedene Mitsubishi-SPS-Modelle, Keyence-TR-W1000-Schreiber) an das Werksnetz über Gateways, mit einer Keyence-SPS als zentraler Polling-Station und einer Node-RED-Middleware, die die Daten für MAC und Power BI in MSSQL schreibt.",
-      "id": "Integrasi 9 mesin heat treatment (berbagai model PLC Mitsubishi, recorder Keyence TR-W1000) ke jaringan pabrik lewat gateway, dengan PLC Keyence sebagai polling station pusat dan middleware Node-RED yang menulis data ke MSSQL untuk MAC dan Power BI."
+      "en": "Detailed monitoring of temperatures and machine status on 9 heat treatment machines (various Mitsubishi PLC models, Keyence TR-W1000 recorders), connected to the plant network via gateways, with a Keyence PLC as central polling station and Node-RED middleware that writes the data to MSSQL for MAC and Power BI.",
+      "de": "Detaillierte Überwachung von Temperaturen und Maschinenstatus an 9 Wärmebehandlungsanlagen (verschiedene Mitsubishi-SPS-Modelle, Keyence-TR-W1000-Schreiber), angebunden an das Werksnetz über Gateways, mit einer Keyence-SPS als zentraler Polling-Station und einer Node-RED-Middleware, die die Daten für MAC und Power BI in MSSQL schreibt.",
+      "id": "Monitoring detail suhu dan status mesin pada 9 mesin heat treatment (berbagai model PLC Mitsubishi, recorder Keyence TR-W1000), terhubung ke jaringan pabrik lewat gateway, dengan PLC Keyence sebagai polling station pusat dan middleware Node-RED yang menulis data ke MSSQL untuk MAC dan Power BI."
     },
     "caseStudy": {
       "context": {
@@ -459,9 +459,9 @@
       "id": "Mendukung penerapan AMR yang mengantar sampel QC antara lini produksi dan Quality Room: kalibrasi, mapping, navigasi."
     },
     "description": {
-      "en": "Deployment support for an Autonomous Mobile Robot that transports QC samples between production lines and the Quality Room, including site calibration, mapping and navigation configuration. Sub-project of MAC (PRJ-01).",
-      "de": "Unterstützung bei der Einführung eines autonomen mobilen Roboters (AMR) für den Transport von QS-Proben zwischen Produktionslinien und Qualitätsraum, inklusive Standortkalibrierung, Kartierung und Navigationskonfiguration. Teilprojekt von MAC (PRJ-01).",
-      "id": "Mendukung penerapan Autonomous Mobile Robot (AMR) untuk mengantar sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi area, mapping, dan konfigurasi navigasi. Sub-project MAC (PRJ-01)."
+      "en": "Deployment support for an Autonomous Mobile Robot that transports QC samples between production lines and the Quality Room, including site calibration, mapping and navigation configuration.",
+      "de": "Unterstützung bei der Einführung eines autonomen mobilen Roboters (AMR) für den Transport von QS-Proben zwischen Produktionslinien und Qualitätsraum, inklusive Standortkalibrierung, Kartierung und Navigationskonfiguration.",
+      "id": "Mendukung penerapan Autonomous Mobile Robot (AMR) untuk mengantar sampel QC antara lini produksi dan Quality Room, termasuk kalibrasi area, mapping, dan konfigurasi navigasi."
     },
     "brief": {
       "problem": {
@@ -486,7 +486,8 @@
       "LiDAR",
       "Industrial Networking"
     ],
-    "featured": false
+    "featured": false,
+    "group": "intralogistics"
   },
   {
     "id": "wireless-network-infrastructure",
@@ -513,9 +514,9 @@
       "id": "Jaringan industrial wireless plant-wide dengan 25 access point dan Moxa Turbo Roaming untuk mesin, AGV, dan AMR."
     },
     "description": {
-      "en": "Design and roll-out of the plant's industrial wireless network for machine, AGV and AMR communication, with 25 Moxa access points and Turbo Roaming for moving vehicles. Sub-project of MAC (PRJ-01).",
-      "de": "Planung und Aufbau des industriellen WLAN im Werk für die Kommunikation von Maschinen, AGVs und AMRs, mit 25 Moxa-Access-Points und Turbo Roaming für fahrende Fahrzeuge. Teilprojekt von MAC (PRJ-01).",
-      "id": "Merancang dan membangun jaringan industrial wireless pabrik untuk komunikasi mesin, AGV, dan AMR, dengan 25 access point Moxa dan Turbo Roaming untuk kendaraan yang bergerak. Sub-project MAC (PRJ-01)."
+      "en": "Design and roll-out of the plant's industrial wireless network for machine, AGV and AMR communication, with 25 Moxa access points and Turbo Roaming for moving vehicles.",
+      "de": "Planung und Aufbau des industriellen WLAN im Werk für die Kommunikation von Maschinen, AGVs und AMRs, mit 25 Moxa-Access-Points und Turbo Roaming für fahrende Fahrzeuge.",
+      "id": "Merancang dan membangun jaringan industrial wireless pabrik untuk komunikasi mesin, AGV, dan AMR, dengan 25 access point Moxa dan Turbo Roaming untuk kendaraan yang bergerak."
     },
     "brief": {
       "problem": {
@@ -567,9 +568,9 @@
       "id": "Kontrol, navigasi, dan dispatch AGV yang dipicu sinyal lini, dengan PLC Keyence, LiDAR, dan positioning berbasis vision."
     },
     "description": {
-      "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals. Sub-project of MAC (PRJ-01).",
-      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für AGVs im Werk, die direkt durch Signale der Produktionslinien angefordert werden. Teilprojekt von MAC (PRJ-01).",
-      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik yang dipanggil langsung oleh sinyal dari lini produksi. Sub-project MAC (PRJ-01)."
+      "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals.",
+      "de": "Steuerungs-, Navigations-, Positionierungs- und Kommunikationssystem für AGVs im Werk, die direkt durch Signale der Produktionslinien angefordert werden.",
+      "id": "Sistem kontrol, navigasi, positioning, dan komunikasi untuk AGV pabrik yang dipanggil langsung oleh sinyal dari lini produksi."
     },
     "brief": {
       "problem": {
@@ -595,7 +596,8 @@
       "Keyence IV-Navigator",
       "Industrial Wireless Networking"
     ],
-    "featured": false
+    "featured": false,
+    "group": "intralogistics"
   },
   {
     "id": "smart-building-access-control",

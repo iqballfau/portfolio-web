@@ -133,20 +133,27 @@ export function renderFeaturedProjects(d, root) {
     .join("");
 }
 
-/* /projects: case studies (featured) first, then the other projects as
+/* /projects: case studies (featured) first, then the AGV/AMR intralogistics
+   projects (group "intralogistics") under their own heading, then the rest as
    smaller cards without tech tags. Without featured projects (or
    without others) it falls back to one flat grid. */
 export function renderProjectsList(d, root) {
   const featured = d.projects.filter((p) => p.featured);
   const others = d.projects.filter((p) => !p.featured);
+  const intralogistics = others.filter((p) => p.group === "intralogistics");
+  const further = others.filter((p) => p.group !== "intralogistics");
+  const compactGrid = (projects) =>
+    `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${projects.map((p) => renderProjectCard(d, p, root, 3, true)).join("")}</div>`;
   if (!featured.length || !others.length) {
     return `<div class="grid md:grid-cols-2 gap-6">${d.projects.map((p) => renderProjectCard(d, p, root, 2)).join("")}</div>`;
   }
   return `
     <h2 class="font-display text-xl md:text-2xl font-medium mb-6">${e(t(d, "projects.heading"))}</h2>
     <div class="grid md:grid-cols-2 gap-6 mb-16">${featured.map((p) => renderProjectCard(d, p, root, 3)).join("")}</div>
+${intralogistics.length ? `    <h2 class="font-display text-xl md:text-2xl font-medium mb-6">${e(t(d, "projects.intralogisticsHeading"))}</h2>
+    <div class="mb-16">${compactGrid(intralogistics)}</div>` : ""}
     <h2 class="font-display text-xl md:text-2xl font-medium mb-6">${e(t(d, "projects.otherHeading"))}</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${others.map((p) => renderProjectCard(d, p, root, 3, true)).join("")}</div>`;
+    ${compactGrid(further)}`;
 }
 
 /* Responsive <picture> for a project image (variants listed by the build
