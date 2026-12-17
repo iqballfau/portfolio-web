@@ -167,17 +167,17 @@
       "id": "Sistem Monitoring Real-Time Berbasis OPC UA untuk Mesin Forging Hatebur"
     },
     "summary": {
-      "en": "OPC UA interface between machine and IT: a Siemens S7-1200 as OPC UA server makes cycle time, piece count, fault status and OEE of the Hatebur forging machines available in real time.",
-      "de": "OPC-UA-Schnittstelle zwischen Maschine und IT: Eine Siemens S7-1200 als OPC-UA-Server stellt Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereit.",
-      "id": "Interface OPC UA antara mesin dan IT: Siemens S7-1200 sebagai OPC UA server menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time."
+      "en": "OPC UA interface between machine and IT: a Siemens SIMATIC S7-1500 PLC as OPC UA server makes cycle time, piece count, fault status and OEE of the Hatebur forging machines available in real time.",
+      "de": "OPC-UA-Schnittstelle zwischen Maschine und IT: Eine Siemens SIMATIC S7-1500 als OPC-UA-Server stellt Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereit.",
+      "id": "Interface OPC UA antara mesin dan IT: PLC Siemens SIMATIC S7-1500 sebagai OPC UA server menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time."
     },
     "description": {
-      "en": "Integration of the Hatebur forging machines into MAC (PRJ-01) via a Siemens S7-1200 configured as OPC UA server, with Node-RED on the IT side and dashboards in MAC and Power BI.",
-      "de": "Anbindung der Hatebur-Schmiedemaschinen an MAC (PRJ-01) über eine Siemens S7-1200 als OPC-UA-Server, mit Node-RED auf der IT-Seite und Dashboards in MAC und Power BI.",
-      "id": "Integrasi mesin forging Hatebur ke MAC (PRJ-01) lewat Siemens S7-1200 yang dikonfigurasi sebagai OPC UA server, dengan Node-RED di sisi IT dan dashboard di MAC serta Power BI."
+      "en": "Integration of the Hatebur forging machines into MAC (PRJ-01) via a Siemens SIMATIC S7-1500 PLC configured as OPC UA server, with Node-RED on the IT side and dashboards in MAC and Power BI.",
+      "de": "Anbindung der Hatebur-Schmiedemaschinen an MAC (PRJ-01) über eine Siemens SIMATIC S7-1500 als OPC-UA-Server, mit Node-RED auf der IT-Seite und Dashboards in MAC und Power BI.",
+      "id": "Integrasi mesin forging Hatebur ke MAC (PRJ-01) lewat PLC Siemens SIMATIC S7-1500 yang dikonfigurasi sebagai OPC UA server, dengan Node-RED di sisi IT dan dashboard di MAC serta Power BI."
     },
     "tech": [
-      "Siemens S7-1200",
+      "Siemens SIMATIC S7-1500 PLC",
       "TIA Portal",
       "OPC UA",
       "Node-RED",
@@ -192,41 +192,41 @@
         "id": "Mesin forging Hatebur belum punya interface data terstandar ke platform monitoring, dan komunikasi antara recorder, PLC, dan jaringan mengalami gangguan."
       },
       "architecture": {
-        "en": "I integrated a Siemens S7-1200 as OPC UA server for machine-to-IT data exchange, connected the recorders and PLCs to the monitoring platform and resolved the communication faults using TIA Portal. OT side: Hatebur forging machines with PLCs and recorders. Connectivity: Siemens S7-1200 as OPC UA server, USR IoT gateway. IT side: Node-RED, MAC dashboards and Power BI.",
-        "de": "Ich habe eine Siemens S7-1200 als OPC-UA-Server für den Datenaustausch zwischen Maschine und IT eingebunden, Schreiber und SPS an die Monitoring-Plattform angeschlossen und die Kommunikationsstörungen mit TIA Portal behoben. OT-Seite: Hatebur-Schmiedemaschinen mit SPS und Schreibern. Anbindung: Siemens S7-1200 als OPC-UA-Server, USR-IoT-Gateway. IT-Seite: Node-RED, MAC-Dashboards und Power BI.",
-        "id": "Saya mengintegrasikan Siemens S7-1200 sebagai OPC UA server untuk pertukaran data mesin-ke-IT, menghubungkan recorder dan PLC ke platform monitoring, serta mengatasi gangguan komunikasi dengan TIA Portal. Sisi OT: mesin forging Hatebur dengan PLC dan recorder. Konektivitas: Siemens S7-1200 sebagai OPC UA server, USR IoT gateway. Sisi IT: Node-RED, dashboard MAC, dan Power BI."
+        "en": "I integrated a Siemens SIMATIC S7-1500 PLC as OPC UA server for machine-to-IT data exchange, connected the recorders and PLCs to the monitoring platform and resolved the communication faults using TIA Portal. OT side: Hatebur forging machines with PLCs and recorders. Connectivity: Siemens SIMATIC S7-1500 PLC as OPC UA server, USR IoT gateway. IT side: Node-RED, MAC dashboards and Power BI.",
+        "de": "Ich habe eine Siemens SIMATIC S7-1500 als OPC-UA-Server für den Datenaustausch zwischen Maschine und IT eingebunden, Schreiber und SPS an die Monitoring-Plattform angeschlossen und die Kommunikationsstörungen mit TIA Portal behoben. OT-Seite: Hatebur-Schmiedemaschinen mit SPS und Schreibern. Anbindung: Siemens SIMATIC S7-1500 als OPC-UA-Server, USR-IoT-Gateway. IT-Seite: Node-RED, MAC-Dashboards und Power BI.",
+        "id": "Saya mengintegrasikan PLC Siemens SIMATIC S7-1500 sebagai OPC UA server untuk pertukaran data mesin-ke-IT, menghubungkan recorder dan PLC ke platform monitoring, serta mengatasi gangguan komunikasi dengan TIA Portal. Sisi OT: mesin forging Hatebur dengan PLC dan recorder. Konektivitas: PLC Siemens SIMATIC S7-1500 sebagai OPC UA server, USR IoT gateway. Sisi IT: Node-RED, dashboard MAC, dan Power BI."
       },
       "flow": {
         "en": [
           "Field level (OT): Hatebur forging machines with PLCs and recorders",
-          "Connectivity: Siemens S7-1200 as OPC UA server; USR IoT gateway",
+          "Connectivity: Siemens SIMATIC S7-1500 PLC as OPC UA server; USR IoT gateway",
           "Data gateway: Node-RED",
           "IT: MAC dashboards and Power BI"
         ],
         "de": [
           "Feldebene (OT): Hatebur-Schmiedemaschinen mit SPS und Schreibern",
-          "Anbindung: Siemens S7-1200 als OPC-UA-Server; USR-IoT-Gateway",
+          "Anbindung: Siemens SIMATIC S7-1500 als OPC-UA-Server; USR-IoT-Gateway",
           "Datengateway: Node-RED",
           "IT: MAC-Dashboards und Power BI"
         ],
         "id": [
           "Field level (OT): mesin forging Hatebur dengan PLC dan recorder",
-          "Konektivitas: Siemens S7-1200 sebagai OPC UA server; USR IoT gateway",
+          "Konektivitas: PLC Siemens SIMATIC S7-1500 sebagai OPC UA server; USR IoT gateway",
           "Data gateway: Node-RED",
           "IT: dashboard MAC dan Power BI"
         ]
       },
       "decisions": {
         "en": [
-          "OPC UA server on a Siemens S7-1200 (design rationale): the machine data is offered through an open, vendor-neutral standard interface instead of a proprietary link, so the IT side reads it the same way as other machine groups in MAC. Consequence: the OPC UA address space of the S7-1200 has to be configured and maintained in TIA Portal.",
+          "OPC UA server on a Siemens SIMATIC S7-1500 PLC (design rationale): the machine data is offered through an open, vendor-neutral standard interface instead of a proprietary link, so the IT side reads it the same way as other machine groups in MAC. Consequence: the OPC UA address space of the PLC has to be configured and maintained in TIA Portal.",
           "Read-only, as everywhere in MAC: the IT side only reads values and sends no commands to the forging machines. Consequence: the monitoring cannot interfere with the process control."
         ],
         "de": [
-          "OPC-UA-Server auf einer Siemens S7-1200 (Designbegründung): Die Maschinendaten werden über eine offene, herstellerneutrale Standardschnittstelle statt über eine proprietäre Anbindung bereitgestellt, sodass die IT-Seite sie wie bei anderen Maschinengruppen in MAC liest. Konsequenz: Der OPC-UA-Adressraum der S7-1200 muss in TIA Portal konfiguriert und gepflegt werden.",
+          "OPC-UA-Server auf einer Siemens SIMATIC S7-1500 (Designbegründung): Die Maschinendaten werden über eine offene, herstellerneutrale Standardschnittstelle statt über eine proprietäre Anbindung bereitgestellt, sodass die IT-Seite sie wie bei anderen Maschinengruppen in MAC liest. Konsequenz: Der OPC-UA-Adressraum der SPS muss in TIA Portal konfiguriert und gepflegt werden.",
           "Nur lesend, wie überall in MAC: Die IT-Seite liest nur Werte und sendet keine Befehle an die Schmiedemaschinen. Konsequenz: Das Monitoring kann nicht in die Prozesssteuerung eingreifen."
         ],
         "id": [
-          "OPC UA server pada Siemens S7-1200 (alasan desain): data mesin disediakan lewat interface standar yang terbuka dan netral vendor, bukan koneksi proprietary, sehingga sisi IT membacanya dengan cara yang sama seperti kelompok mesin lain di MAC. Konsekuensinya: address space OPC UA pada S7-1200 harus dikonfigurasi dan dipelihara di TIA Portal.",
+          "OPC UA server pada PLC Siemens SIMATIC S7-1500 (alasan desain): data mesin disediakan lewat interface standar yang terbuka dan netral vendor, bukan koneksi proprietary, sehingga sisi IT membacanya dengan cara yang sama seperti kelompok mesin lain di MAC. Konsekuensinya: address space OPC UA pada PLC harus dikonfigurasi dan dipelihara di TIA Portal.",
           "Read-only, seperti di seluruh MAC: sisi IT hanya membaca nilai dan tidak mengirim perintah ke mesin forging. Konsekuensinya: monitoring tidak dapat mengganggu kontrol proses."
         ]
       },
@@ -355,9 +355,9 @@
       "id": "Pipeline edge-ke-IT untuk 9 mesin heat treatment dengan 28 parameter per mesin: polling Modbus TCP, industrial wireless, dan middleware Node-RED ke MSSQL menggantikan chart recorder kertas."
     },
     "description": {
-      "en": "Integration of 9 heat treatment machines (various Mitsubishi PLC models, Keyence TR-W1000 recorders) into the plant network via gateways, with a Keyence KV-8000 as central polling station and Node-RED middleware that writes the data to MSSQL for MAC and Power BI.",
-      "de": "Anbindung von 9 Wärmebehandlungsanlagen (verschiedene Mitsubishi-SPS-Modelle, Keyence-TR-W1000-Schreiber) an das Werksnetz über Gateways, mit einer Keyence KV-8000 als zentraler Polling-Station und einer Node-RED-Middleware, die die Daten für MAC und Power BI in MSSQL schreibt.",
-      "id": "Integrasi 9 mesin heat treatment (berbagai model PLC Mitsubishi, recorder Keyence TR-W1000) ke jaringan pabrik lewat gateway, dengan Keyence KV-8000 sebagai polling station pusat dan middleware Node-RED yang menulis data ke MSSQL untuk MAC dan Power BI."
+      "en": "Integration of 9 heat treatment machines (various Mitsubishi PLC models, Keyence TR-W1000 recorders) into the plant network via gateways, with a Keyence PLC as central polling station and Node-RED middleware that writes the data to MSSQL for MAC and Power BI.",
+      "de": "Anbindung von 9 Wärmebehandlungsanlagen (verschiedene Mitsubishi-SPS-Modelle, Keyence-TR-W1000-Schreiber) an das Werksnetz über Gateways, mit einer Keyence-SPS als zentraler Polling-Station und einer Node-RED-Middleware, die die Daten für MAC und Power BI in MSSQL schreibt.",
+      "id": "Integrasi 9 mesin heat treatment (berbagai model PLC Mitsubishi, recorder Keyence TR-W1000) ke jaringan pabrik lewat gateway, dengan PLC Keyence sebagai polling station pusat dan middleware Node-RED yang menulis data ke MSSQL untuk MAC dan Power BI."
     },
     "caseStudy": {
       "context": {
@@ -366,29 +366,29 @@
         "id": "Ke-9 mesin memakai model PLC Mitsubishi berbasis Ethernet yang berbeda-beda, dan suhu juga dicatat oleh recorder Keyence TR-W1000. Data harus diambil terus-menerus, dimonitor terpusat, dan disimpan untuk analisis tren, di lingkungan produksi dengan interferensi sinyal yang tinggi. Tidak semua nilai yang dibutuhkan tersedia lewat interface mesin."
       },
       "architecture": {
-        "en": "I connected the PLCs and recorders to the plant network through USR-EG628-GL and USR-W660 gateways, programmed a Keyence KV-8000 as a separate polling station that reads 28 parameters per machine via Modbus TCP, and developed the Node-RED middleware that writes the machine data to MSSQL. External sensors cover values the machines do not provide; Moxa AWK-3252A access points carry the data. MSSQL feeds MAC and Power BI.",
-        "de": "Ich habe SPS und Schreiber über USR-EG628-GL- und USR-W660-Gateways an das Werksnetz angebunden, eine Keyence KV-8000 als separate Polling-Station programmiert, die je Maschine 28 Parameter über Modbus TCP liest, und die Node-RED-Middleware entwickelt, die die Maschinendaten in MSSQL schreibt. Externe Sensoren decken Werte ab, die die Maschinen nicht liefern; Moxa-AWK-3252A-Access-Points übertragen die Daten. MSSQL speist MAC und Power BI.",
-        "id": "Saya menghubungkan PLC dan recorder ke jaringan pabrik lewat gateway USR-EG628-GL dan USR-W660, memprogram Keyence KV-8000 sebagai polling station terpisah yang membaca 28 parameter per mesin lewat Modbus TCP, dan mengembangkan middleware Node-RED yang menulis data mesin ke MSSQL. Sensor eksternal mengisi nilai yang tidak disediakan mesin; access point Moxa AWK-3252A membawa datanya. MSSQL memasok MAC dan Power BI."
+        "en": "I connected the PLCs and recorders to the plant network through USR-EG628-GL and USR-W660 gateways, programmed a Keyence PLC as a separate polling station that reads 28 parameters per machine via Modbus TCP, and developed the Node-RED middleware that writes the machine data to MSSQL. External sensors cover values the machines do not provide; Moxa AWK-3252A access points carry the data. MSSQL feeds MAC and Power BI.",
+        "de": "Ich habe SPS und Schreiber über USR-EG628-GL- und USR-W660-Gateways an das Werksnetz angebunden, eine Keyence-SPS als separate Polling-Station programmiert, die je Maschine 28 Parameter über Modbus TCP liest, und die Node-RED-Middleware entwickelt, die die Maschinendaten in MSSQL schreibt. Externe Sensoren decken Werte ab, die die Maschinen nicht liefern; Moxa-AWK-3252A-Access-Points übertragen die Daten. MSSQL speist MAC und Power BI.",
+        "id": "Saya menghubungkan PLC dan recorder ke jaringan pabrik lewat gateway USR-EG628-GL dan USR-W660, memprogram PLC Keyence sebagai polling station terpisah yang membaca 28 parameter per mesin lewat Modbus TCP, dan mengembangkan middleware Node-RED yang menulis data mesin ke MSSQL. Sensor eksternal mengisi nilai yang tidak disediakan mesin; access point Moxa AWK-3252A membawa datanya. MSSQL memasok MAC dan Power BI."
       },
       "flow": {
         "en": [
           "Field level: Mitsubishi PLCs, Keyence TR-W1000 recorders, external sensors",
-          "Edge: USR-EG628-GL/USR-W660 gateways; Keyence KV-8000 as polling station",
-          "Protocol: Modbus TCP over Ethernet between the machines, the gateways and the KV-8000",
+          "Edge: USR-EG628-GL/USR-W660 gateways; Keyence PLC as polling station",
+          "Protocol: Modbus TCP over Ethernet between the machines, the gateways and the Keyence PLC",
           "Transmission: Moxa AWK-3252A industrial wireless",
           "Node-RED middleware → MSSQL → MAC and Power BI dashboards"
         ],
         "de": [
           "Feldebene: Mitsubishi-SPS, Keyence-TR-W1000-Schreiber, externe Sensoren",
-          "Edge: USR-EG628-GL/USR-W660-Gateways; Keyence KV-8000 als Abfragestation",
-          "Protokoll: Modbus TCP über Ethernet zwischen Anlagen, Gateways und KV-8000",
+          "Edge: USR-EG628-GL/USR-W660-Gateways; Keyence-SPS als Abfragestation",
+          "Protokoll: Modbus TCP über Ethernet zwischen Anlagen, Gateways und Keyence-SPS",
           "Übertragung: industrielles WLAN mit Moxa AWK-3252A",
           "Node-RED-Middleware → MSSQL → Dashboards in MAC und Power BI"
         ],
         "id": [
           "Field level: PLC Mitsubishi, recorder Keyence TR-W1000, sensor eksternal",
-          "Edge: gateway USR-EG628-GL/USR-W660; Keyence KV-8000 sebagai polling station",
-          "Protokol: Modbus TCP lewat Ethernet antara mesin, gateway, dan KV-8000",
+          "Edge: gateway USR-EG628-GL/USR-W660; PLC Keyence sebagai polling station",
+          "Protokol: Modbus TCP lewat Ethernet antara mesin, gateway, dan PLC Keyence",
           "Transmisi: industrial wireless Moxa AWK-3252A",
           "middleware Node-RED → MSSQL → dashboard MAC dan Power BI"
         ]
@@ -397,23 +397,23 @@
         "en": [
           "Industrial wireless (Moxa AWK-3252A) for transmission, chosen for reliable operation in a high-interference production environment. Consequence: the pipeline depends on the plant's wireless infrastructure.",
           "One storage path: the Node-RED middleware writes all values to MSSQL, so MAC (live) and Power BI (trends, history) use the same data. Consequence: MSSQL is the single source for both views.",
-          "Keyence KV-8000 as a dedicated polling station (design rationale): polling is kept separate from the machines' control logic, so the process PLCs take on neither extra communication tasks nor program changes, and all machine values are collected at one point. Consequence: an additional PLC in the data path that has to be programmed and maintained.",
+          "Keyence PLC as a dedicated polling station (design rationale): polling is kept separate from the machines' control logic, so the process PLCs take on neither extra communication tasks nor program changes, and all machine values are collected at one point. Consequence: an additional PLC in the data path that has to be programmed and maintained.",
           "USR-EG628-GL/USR-W660 as gateways (design rationale): the connection between machines or recorders and the plant network sits in one defined module per connection point, which can be diagnosed and replaced on its own. Consequence: more devices in the data path, each with its own configuration.",
-          "Modbus TCP over Ethernet as the common protocol (design rationale): it is an open protocol supported by the Ethernet-enabled Mitsubishi PLCs and by the KV-8000, so one polling station can read different PLC models without vendor-specific drivers. Consequence: the register addresses have to be mapped for each PLC model."
+          "Modbus TCP over Ethernet as the common protocol (design rationale): it is an open protocol supported by the Ethernet-enabled Mitsubishi PLCs and by the Keyence PLC, so one polling station can read different PLC models without vendor-specific drivers. Consequence: the register addresses have to be mapped for each PLC model."
         ],
         "de": [
           "Industrielles WLAN (Moxa AWK-3252A) für die Übertragung, gewählt für einen zuverlässigen Betrieb in einer Umgebung mit starken Funkstörungen. Konsequenz: Die Pipeline hängt von der WLAN-Infrastruktur des Werks ab.",
           "Ein gemeinsamer Speicherpfad: Die Node-RED-Middleware schreibt alle Werte in MSSQL, sodass MAC (live) und Power BI (Trends, Historie) dieselben Daten nutzen. Konsequenz: MSSQL ist die einzige Quelle für beide Sichten.",
-          "Keyence KV-8000 als eigene Abfragestation (Designbegründung): Das Polling ist von der Steuerungslogik der Anlagen getrennt, sodass die Prozess-SPS weder zusätzliche Kommunikationsaufgaben noch Programmänderungen übernehmen und alle Maschinenwerte an einer Stelle gesammelt werden. Konsequenz: eine zusätzliche SPS im Datenpfad, die programmiert und gewartet werden muss.",
+          "Keyence-SPS als eigene Abfragestation (Designbegründung): Das Polling ist von der Steuerungslogik der Anlagen getrennt, sodass die Prozess-SPS weder zusätzliche Kommunikationsaufgaben noch Programmänderungen übernehmen und alle Maschinenwerte an einer Stelle gesammelt werden. Konsequenz: eine zusätzliche SPS im Datenpfad, die programmiert und gewartet werden muss.",
           "USR-EG628-GL/USR-W660 als Gateways (Designbegründung): Die Verbindung zwischen Anlagen bzw. Schreibern und Werksnetz liegt in einem definierten Modul je Anbindungspunkt, das sich einzeln diagnostizieren und tauschen lässt. Konsequenz: mehr Geräte im Datenpfad, jedes mit eigener Konfiguration.",
-          "Modbus TCP über Ethernet als gemeinsames Protokoll (Designbegründung): ein offenes Protokoll, das die ethernetfähigen Mitsubishi-SPS und die KV-8000 unterstützen, sodass eine Abfragestation unterschiedliche SPS-Modelle ohne herstellerspezifische Treiber lesen kann. Konsequenz: Die Registeradressen müssen je SPS-Modell abgebildet werden."
+          "Modbus TCP über Ethernet als gemeinsames Protokoll (Designbegründung): ein offenes Protokoll, das die ethernetfähigen Mitsubishi-SPS und die Keyence-SPS unterstützen, sodass eine Abfragestation unterschiedliche SPS-Modelle ohne herstellerspezifische Treiber lesen kann. Konsequenz: Die Registeradressen müssen je SPS-Modell abgebildet werden."
         ],
         "id": [
           "Industrial wireless (Moxa AWK-3252A) untuk transmisi, dipilih agar andal di lingkungan produksi dengan interferensi tinggi. Konsekuensinya: pipeline bergantung pada infrastruktur wireless pabrik.",
           "Satu jalur penyimpanan: middleware Node-RED menulis semua nilai ke MSSQL, sehingga MAC (live) dan Power BI (tren, histori) memakai data yang sama. Konsekuensinya: MSSQL menjadi satu-satunya sumber untuk kedua tampilan.",
-          "Keyence KV-8000 sebagai polling station tersendiri (alasan desain): tugas polling dipisahkan dari logika kontrol mesin, sehingga PLC proses tidak dibebani tugas komunikasi tambahan maupun perubahan program, dan semua nilai mesin terkumpul di satu titik. Konsekuensinya: ada satu PLC tambahan di jalur data yang perlu diprogram dan dirawat.",
+          "PLC Keyence sebagai polling station tersendiri (alasan desain): tugas polling dipisahkan dari logika kontrol mesin, sehingga PLC proses tidak dibebani tugas komunikasi tambahan maupun perubahan program, dan semua nilai mesin terkumpul di satu titik. Konsekuensinya: ada satu PLC tambahan di jalur data yang perlu diprogram dan dirawat.",
           "USR-EG628-GL/USR-W660 sebagai gateway (alasan desain): koneksi antara mesin atau recorder dan jaringan pabrik berada di satu modul yang jelas di setiap titik koneksi, yang bisa didiagnosis dan diganti tersendiri. Konsekuensinya: perangkat di jalur data bertambah, masing-masing dengan konfigurasinya sendiri.",
-          "Modbus TCP lewat Ethernet sebagai protokol bersama (alasan desain): protokol terbuka yang didukung PLC Mitsubishi berbasis Ethernet dan KV-8000, sehingga satu polling station bisa membaca model PLC yang berbeda tanpa driver khusus vendor. Konsekuensinya: alamat register harus dipetakan untuk setiap model PLC."
+          "Modbus TCP lewat Ethernet sebagai protokol bersama (alasan desain): protokol terbuka yang didukung PLC Mitsubishi berbasis Ethernet dan PLC Keyence, sehingga satu polling station bisa membaca model PLC yang berbeda tanpa driver khusus vendor. Konsekuensinya: alamat register harus dipetakan untuk setiap model PLC."
         ]
       },
       "outcome": {
@@ -425,7 +425,7 @@
     "tech": [
       "Mitsubishi PLCs (Ethernet-enabled)",
       "Modbus TCP",
-      "Keyence KV-8000",
+      "Keyence PLC",
       "Keyence TR-W1000",
       "Moxa AWK-3252A",
       "Node-RED",
@@ -562,9 +562,9 @@
       "id": "Sistem Kontrol & Navigasi Automated Guided Vehicle (AGV)"
     },
     "summary": {
-      "en": "AGV control, navigation and line-triggered dispatch with a Keyence KV-8000, LiDAR and vision positioning.",
-      "de": "AGV-Steuerung, Navigation und linienausgelöste Anforderung mit Keyence KV-8000, LiDAR und kamerabasierter Positionierung.",
-      "id": "Kontrol, navigasi, dan dispatch AGV yang dipicu sinyal lini, dengan Keyence KV-8000, LiDAR, dan positioning berbasis vision."
+      "en": "AGV control, navigation and line-triggered dispatch with a Keyence PLC, LiDAR and vision positioning.",
+      "de": "AGV-Steuerung, Navigation und linienausgelöste Anforderung mit Keyence-SPS, LiDAR und kamerabasierter Positionierung.",
+      "id": "Kontrol, navigasi, dan dispatch AGV yang dipicu sinyal lini, dengan PLC Keyence, LiDAR, dan positioning berbasis vision."
     },
     "description": {
       "en": "Control, navigation, positioning and communication system for factory AGVs, dispatched directly by production-line signals. Sub-project of MAC (PRJ-01).",
@@ -578,9 +578,9 @@
         "id": "Pengiriman material ke lini produksi diatur secara manual oleh staf PPC."
       },
       "solution": {
-        "en": "I built the AGV control around a Keyence KV-8000 PLC, with Hokuyo UST-30LC-X01 LiDAR for obstacle detection and Keyence IV-3 cameras for vision-based positioning. Mitsubishi FX5U PLCs at the lines trigger dispatch via the Line Call system; the AGVs communicate over the plant wireless network.",
-        "de": "Ich habe die AGV-Steuerung mit einer Keyence KV-8000 aufgebaut, mit Hokuyo-UST-30LC-X01-LiDAR zur Hinderniserkennung und Keyence-IV-3-Kameras zur kamerabasierten Positionierung. Mitsubishi-FX5U-SPS an den Linien lösen über das Line-Call-System die Anforderung aus; die AGVs kommunizieren über das Werks-WLAN.",
-        "id": "Saya membangun kontrol AGV dengan PLC Keyence KV-8000, LiDAR Hokuyo UST-30LC-X01 untuk deteksi rintangan, dan kamera Keyence IV-3 untuk positioning berbasis vision. PLC Mitsubishi FX5U di lini memicu dispatch lewat sistem Line Call; AGV berkomunikasi lewat jaringan wireless pabrik."
+        "en": "I built the AGV control around a Keyence PLC, with Hokuyo LiDAR for obstacle detection and Keyence IV vision cameras for vision-based positioning. Mitsubishi PLCs at the lines trigger dispatch via the Line Call system; the AGVs communicate over the plant wireless network.",
+        "de": "Ich habe die AGV-Steuerung mit einer Keyence-SPS aufgebaut, mit Hokuyo-LiDAR zur Hinderniserkennung und Keyence-IV-Kameras zur kamerabasierten Positionierung. Mitsubishi-SPS an den Linien lösen über das Line-Call-System die Anforderung aus; die AGVs kommunizieren über das Werks-WLAN.",
+        "id": "Saya membangun kontrol AGV dengan PLC Keyence, LiDAR Hokuyo untuk deteksi rintangan, dan kamera Keyence IV untuk positioning berbasis vision. PLC Mitsubishi di lini memicu dispatch lewat sistem Line Call; AGV berkomunikasi lewat jaringan wireless pabrik."
       },
       "outcome": {
         "en": "AGVs are dispatched directly by production-line signals; the daily PPC workload fell from 8 to 6.4 hours.",
@@ -589,10 +589,10 @@
       }
     },
     "tech": [
-      "Keyence KV-8000",
-      "Mitsubishi FX5U",
+      "Keyence PLC",
+      "Mitsubishi PLC",
       "Hokuyo LiDAR",
-      "Keyence IV-3/IV-Navigator",
+      "Keyence IV-Navigator",
       "Industrial Wireless Networking"
     ],
     "featured": false

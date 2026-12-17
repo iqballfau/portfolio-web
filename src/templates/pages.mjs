@@ -8,6 +8,7 @@ import {
   renderPrimaryStack,
   youtubeId,
   renderSkills,
+  renderHardwareTable,
   renderExperienceTimeline,
   renderFeaturedProjects,
   renderProjectsList,
@@ -109,7 +110,7 @@ export function homePage(d, ctx) {
                 >${e(t(d, "hero.ctaProjects"))}</a>
               </div>
 
-              <div class="inline-flex items-center gap-2.5 px-4 py-2 bg-[#E2F0E9] rounded-full max-w-full shadow-sm relative z-20">
+              <div class="inline-flex self-start items-center gap-2.5 px-4 py-2 bg-[#E2F0E9] rounded-full max-w-full shadow-sm relative z-20">
                 <span class="w-3 h-3 shrink-0 rounded-full bg-[#1E8F6F]" aria-hidden="true"></span>
                 ${i18n(d, "hero.status", "span", 'class="text-xs md:text-sm font-medium text-ink"')}
               </div>
@@ -166,6 +167,8 @@ export function homePage(d, ctx) {
         ${i18n(d, "skills.label", "span", 'class="section-label"')}
         ${i18n(d, "skills.heading", "h2", 'class="font-display text-2xl md:text-3xl font-medium mb-6 reveal"')}
         <div id="skills-groups">${renderSkills(d)}</div>
+        ${i18n(d, "skills.hardwareHeading", "h3", 'class="font-display text-xl font-medium mt-12 mb-4 reveal"')}
+        <div id="hardware-table" class="reveal">${renderHardwareTable(d)}</div>
       </section>
 
       <!-- CONTACT -->

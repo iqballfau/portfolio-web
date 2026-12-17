@@ -13,6 +13,7 @@ import {
   t,
   renderPrimaryStack,
   renderSkills,
+  renderHardwareTable,
   renderExperienceTimeline,
   renderFeaturedProjects,
   renderProjectsList,
@@ -124,6 +125,7 @@ function renderPage(d) {
   document.querySelectorAll(".js-about-text").forEach((el) => (el.textContent = d.profile.about));
   document.querySelectorAll(".js-primary-stack").forEach((el) => (el.innerHTML = renderPrimaryStack(d)));
   setHtml("skills-groups", document.getElementById("skills-groups") && renderSkills(d));
+  setHtml("hardware-table", document.getElementById("hardware-table") && renderHardwareTable(d));
   setHtml("experience-timeline", document.getElementById("experience-timeline") && renderExperienceTimeline(d));
   setHtml("featured-projects", document.getElementById("featured-projects") && renderFeaturedProjects(d, ROOT));
   setHtml("projects-list", document.getElementById("projects-list") && renderProjectsList(d, ROOT));

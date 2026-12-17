@@ -71,6 +71,43 @@ export function renderSkills(d) {
     .join("");
 }
 
+/* One line of the hardware list: [[brand, models], …]. The CV uses plain
+   text lines instead of the table, so PDF text extraction (ATS) keeps the order. */
+function hardwareLine(line, rich = true) {
+  // keep model names such as S7-1200 on one line on narrow screens
+  const keep = (s) => e(s).replace(/[^\s]*-[^\s]*/g, '<span class="whitespace-nowrap">$&</span>');
+  return line
+    .map(([brand, models]) =>
+      rich
+        ? `<strong>${e(brand)}</strong>${models ? `: ${keep(models)}` : ""}`
+        : e([brand, models].filter(Boolean).join(" ")),
+    )
+    .join(rich ? " · " : "; ");
+}
+
+export function renderHardwareTable(d) {
+  return `
+    <table class="hardware-table">
+      <thead>
+        <tr>
+          <th scope="col">${e(t(d, "skills.hardwareDomain"))}</th>
+          <th scope="col">${e(t(d, "skills.hardwareBrands"))}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.hardware
+          .map(
+            (row) => `
+        <tr>
+          <th scope="row">${e(row.domain)}</th>
+          <td><ul>${row.lines.map((l) => `<li>${hardwareLine(l)}</li>`).join("")}</ul></td>
+        </tr>`,
+          )
+          .join("")}
+      </tbody>
+    </table>`;
+}
+
 export function renderExperienceTimeline(d) {
   return d.experience
     .map(
@@ -298,6 +335,11 @@ export function renderCV(d) {
     <section class="cv-block">
       <h2 class="section-sublabel">${e(t(d, "skills.heading"))}</h2>
       ${d.skills.map((g) => `<p><strong>${e(g.label)}:</strong> ${e(g.items.join(", "))}</p>`).join("")}
+    </section>
+
+    <section class="cv-block">
+      <h2 class="section-sublabel">${e(t(d, "skills.hardwareHeading"))}</h2>
+      ${d.hardware.map((row) => `<p><strong>${e(row.domain)}:</strong> ${row.lines.map((l) => hardwareLine(l, false)).join("; ")}</p>`).join("")}
     </section>
 
     <section class="cv-block">

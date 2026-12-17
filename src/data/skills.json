@@ -19,7 +19,8 @@
         "en": "SCADA/HMI data integration",
         "de": "SCADA/HMI-Datenintegration",
         "id": "Integrasi data SCADA/HMI"
-      }
+      },
+      "Industrial IoT Gateways"
     ]
   },
   {
@@ -36,9 +37,9 @@
     "items": [
       "Node-RED",
       {
-        "en": "Data acquisition",
-        "de": "Datenerfassung",
-        "id": "Akuisisi data"
+        "en": "Edge Data Acquisition",
+        "de": "Edge-Datenerfassung",
+        "id": "Edge Data Acquisition"
       },
       "Power BI",
       "MSSQL",
@@ -82,10 +83,8 @@
       "id": "Pemrograman, dukungan commissioning, dan troubleshooting di lantai produksi."
     },
     "items": [
-      "Siemens TIA Portal V18 (S7-1200)",
-      "Mitsubishi FX5U",
-      "Keyence KV-8000",
-      "Haiwell",
+      "Siemens TIA Portal V18",
+      "Haiwell PLC",
       {
         "en": "PLC programming (FBD, SCL)",
         "de": "SPS-Programmierung (FUP, SCL)",
@@ -127,7 +126,6 @@
     "items": [
       "Raspberry Pi 4",
       "NodeMCU",
-      "Hokuyo LiDAR",
       "Keyence IV-Navigator",
       "Linux",
       "SolidWorks"
