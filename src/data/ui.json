@@ -34,10 +34,7 @@
     },
     "skills": {
       "label": "REC.04 — SKILLS",
-      "heading": "Technical skills",
-      "hardwareHeading": "System domains & hardware",
-      "hardwareDomain": "System Domain",
-      "hardwareBrands": "Brands & Hardware"
+      "heading": "Technical skills"
     },
     "experience": {
       "label": "REC.03 — EXPERIENCE",
@@ -74,6 +71,7 @@
         "outcome": "Measurable impact / outcomes",
         "techStack": "Verified tech stack"
       },
+      "intralogisticsHeading": "AGV & AMR Fleet Management / Intralogistics",
       "otherHeading": "Further projects",
       "brief": {
         "problem": "Problem",
@@ -188,10 +186,7 @@
     },
     "skills": {
       "label": "REC.04 — FÄHIGKEITEN",
-      "heading": "Technische Fähigkeiten",
-      "hardwareHeading": "Systembereiche & Hardware",
-      "hardwareDomain": "Systembereich",
-      "hardwareBrands": "Hersteller & Hardware"
+      "heading": "Technische Fähigkeiten"
     },
     "experience": {
       "label": "REC.03 — ERFAHRUNG",
@@ -228,6 +223,7 @@
         "outcome": "Messbare Ergebnisse",
         "techStack": "Belegter Technologie-Stack"
       },
+      "intralogisticsHeading": "AGV/AMR-Flottenmanagement & Intralogistik",
       "otherHeading": "Weitere Projekte",
       "brief": {
         "problem": "Ausgangslage",
@@ -342,10 +338,7 @@
     },
     "skills": {
       "label": "REC.04 — KEAHLIAN",
-      "heading": "Keahlian teknis",
-      "hardwareHeading": "Domain sistem & hardware",
-      "hardwareDomain": "Domain Sistem",
-      "hardwareBrands": "Merek & Hardware"
+      "heading": "Keahlian teknis"
     },
     "experience": {
       "label": "REC.03 — PENGALAMAN",
@@ -382,6 +375,7 @@
         "outcome": "Dampak terukur / hasil",
         "techStack": "Tech stack terverifikasi"
       },
+      "intralogisticsHeading": "AGV & AMR Fleet Management / Intralogistik",
       "otherHeading": "Project lainnya",
       "brief": {
         "problem": "Masalah",

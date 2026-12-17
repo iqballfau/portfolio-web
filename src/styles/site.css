@@ -545,42 +545,29 @@
     flex-wrap: wrap;
   }
 
-  /* ---------- Hardware table (home: skills) ---------- */
-  .hardware-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--hairline);
+  /* Brands and models below the tags of a skill group */
+  .skill-hardware {
+    margin-top: 10px;
     font-size: 14px;
-    text-align: left;
   }
-  .hardware-table th,
-  .hardware-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--hairline);
-    vertical-align: top;
+  .skill-hardware > div {
+    padding: 3px 0;
   }
-  .hardware-table thead th {
-    background: var(--paper-alt);
+  .skill-hardware dt {
     font-weight: 600;
   }
-  .hardware-table tbody th {
-    width: 26%;
-    font-weight: 600;
-  }
-  .hardware-table ul {
+  .skill-hardware dd {
     margin: 0;
-    padding-left: 18px;
-    list-style: disc;
   }
-  .hardware-table li {
-    margin: 2px 0;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 480px) {
-    .hardware-table th,
-    .hardware-table td {
-      padding: 10px;
+  @media (min-width: 640px) {
+    .skill-hardware > div {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 16px;
     }
+  }
+  .cv-skill-hardware {
+    padding-left: 16px;
   }
 
   /* ---------- Circuit timeline (signature element) ---------- */
