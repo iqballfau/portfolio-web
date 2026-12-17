@@ -77,7 +77,13 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 5. **Data Gateway** · MENUNGGU SAYA · 2026-12-16
    - PRJ-01/03/05 kini memakai Node-RED (PROJECT_HISTORY); "Data Gateway" hanya tersisa di PRJ-04, sesuai STANDAR_PROFIL (PROJECT_HISTORY tidak menyebut gateway untuk PRJ-04). Gateway di PRJ-04 itu Node-RED juga? **Ya / Tidak**
 6. **Baris visa/ketersediaan** · MENUNGGU SAYA · 2026-12-15
-   - Hero: "Verfügbar ab 09/2027 · umzugsbereit innerhalb Deutschlands"; halaman CV dan PDF: plus "Benötigt ein Arbeitsvisum für Deutschland". Visa juga di hero? **Ya / Tidak**
+   - Hero (2026-12-17): "Umzugsbereit innerhalb Deutschlands", tanpa tanggal; halaman CV dan PDF: plus "Benötigt ein Arbeitsvisum für Deutschland". Visa juga di hero? **Ya / Tidak**
+7. **Tipe PLC per proyek** · SELESAI · 2026-12-17
+   - Dikonfirmasi: PRJ-03 (Hatebur) memakai Siemens SIMATIC S7-1500 sebagai OPC UA server; tertulis di PRJ-03 dan experience (DE/EN/ID). Narasi proyek lain tetap menyebut merek PLC saja; model ada di tabel hardware.
+   - Gambar PRJ-03 masih menampilkan teks "S7-1200"; penggantiannya ditunda (lihat A.2).
+8. **Tipe perangkat di tabel hardware** · SELESAI · 2026-12-17
+   - Dikonfirmasi: LiDAR Hokuyo UST-30LC-X01, kamera Keyence IV-HG300CA. Semua perangkat lain di tabel tetap dicantumkan.
+
 ## C. Ditunda
 
 1. **Katalog layanan A/B/C di situs** · DITUNDA · 2026-12-15
@@ -114,3 +120,4 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 25. **Sinkron konten ke CV OT/IT** · SELESAI · 2026-12-15. Headline "OT/IT Integration Engineer" (meta, hero, OG), About, primary stack, Experience (peran, bullet, metrik, stack), skill 6 grup, pendidikan (Politeknik Manufaktur Bandung, 08/2018 — 09/2022), sertifikat (BNSP + masa berlaku; KRAI "team award"), bahasa (CEFR), metrik proyek (PRJ-02/06/08/10). DE/EN/ID.
 26. **Privasi situs publik** · SELESAI · 2026-12-16. Telepon dihapus dari `profile.json`, halaman CV, PDF CV, dan Impressum (`legal.json` → `phone: null`); surat penyetaraan tidak disebut atau ditautkan di mana pun; ijazah dan sertifikat tidak ditautkan (hanya nama, tahun, masa berlaku). `npm run verify` kini menolak nomor telepon, tautan Google Drive di data, dan penyebutan penyetaraan di halaman, data, dan PDF.
 27. **Studi kasus OT/IT** · SELESAI · 2026-12-16. Sumber: `STANDAR_PROFIL.md` dan `PROJECT_HISTORY.md` (`cv-master` 7346385). Studi kasus: PRJ-01, PRJ-03 (baru, OPC UA), PRJ-04, PRJ-05; PRJ-02 jadi format ringkas. Node-RED di PRJ-01/03/05, profil, skill, dan teknologi Musashi; hasil tambahan dari PROJECT_HISTORY (PRJ-02, 03, 05, 07, 13). Judul section: tantangan bisnis & shop floor, arsitektur & implementasi OT-ke-IT, dampak terukur, tech stack terverifikasi. DE: "Engineer" alih-alih "Ingenieur"; "PT" tanpa titik.
+28. **Tabel hardware dan istilah OT/IT** · SELESAI · 2026-12-17. Tabel "System Domain / Brands & Hardware" di bagian Skills (data: `src/data/hardware.json`), versi baris teks di halaman CV dan PDF; model PLC dihapus dari narasi proyek dan pengalaman (kecuali S7-1500 di PRJ-03, lihat B.7); Node-RED dihapus dari About (tetap di skill dan proyek); hero tanpa tanggal ketersediaan. Selaras dengan CV v1.1.0.

@@ -19,8 +19,8 @@
       "Modbus RTU/TCP",
       "MQTT",
       "Node-RED",
-      "Siemens TIA Portal (S7-1200)",
-      "Mitsubishi & Keyence PLCs",
+      "Siemens TIA Portal",
+      "Siemens, Mitsubishi & Keyence PLCs",
       "Moxa AWK",
       "Power BI",
       "MSSQL"
@@ -28,24 +28,24 @@
     "bullets": {
       "en": [
         "Implemented MAC, a central IIoT platform that unites production, machine, AGV/AMR and energy data in one real-time dashboard for weekly production evaluation (team of two).",
-        "Connected 13 forging machines (33 parameters each) and 9 heat treatment machines (28 each) from several PLC brands to central monitoring via OPC UA and Modbus TCP, including a Siemens S7-1200 as OPC UA server that provides real-time cycle time, piece count, fault status and OEE for the Hatebur forging machines.",
+        "Connected 13 forging machines (33 parameters each) and 9 heat treatment machines (28 each) from several PLC brands to central monitoring via OPC UA and Modbus TCP, including a Siemens SIMATIC S7-1500 PLC as OPC UA server that provides real-time cycle time, piece count, fault status and OEE for the Hatebur forging machines.",
         "Deployed a 130-point energy monitoring system (PM5500 and ME96SSHB meters) that replaced manual meter reading (2 h/day) and supplies the data for CO2 emissions reporting.",
         "Deployed a plant-wide wireless network of 25 Moxa access points with Turbo Roaming and supported the rollout of an AMR for QC sample transport, cutting the time per QC round from 20 to 10 minutes.",
-        "Built an AGV control and navigation system (Keyence KV-8000 PLC, Hokuyo LiDAR, Keyence IV-3 vision) for line-triggered material dispatch, reducing the daily PPC workload from 8 to 6.4 hours."
+        "Built an AGV control and navigation system (Keyence PLC, Hokuyo LiDAR, Keyence IV vision) for line-triggered material dispatch, reducing the daily PPC workload from 8 to 6.4 hours."
       ],
       "de": [
         "Setzte MAC um: eine zentrale IIoT-Plattform, die Produktions-, Maschinen-, AGV/AMR- und Energiedaten in einem Echtzeit-Dashboard für die wöchentliche Produktionsauswertung bündelt (Zweierteam).",
-        "Band 13 Schmiedemaschinen (je 33 Parameter) und 9 Wärmebehandlungsanlagen (je 28) unterschiedlicher SPS-Hersteller über OPC UA und Modbus TCP an das zentrale Monitoring an – darunter eine Siemens S7-1200 als OPC-UA-Server, der Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereitstellt.",
+        "Band 13 Schmiedemaschinen (je 33 Parameter) und 9 Wärmebehandlungsanlagen (je 28) unterschiedlicher SPS-Hersteller über OPC UA und Modbus TCP an das zentrale Monitoring an – darunter eine Siemens SIMATIC S7-1500 als OPC-UA-Server, der Taktzeit, Stückzahl, Störstatus und OEE der Hatebur-Schmiedemaschinen in Echtzeit bereitstellt.",
         "Baute ein Energiemonitoring mit 130 Messpunkten (Zähler PM5500 und ME96SSHB) auf; es ersetzt das manuelle Ablesen der Zähler (2 h/Tag) und liefert die Daten für die CO2-Emissionsberichterstattung.",
         "Errichtete ein werksweites WLAN mit 25 Moxa-Access-Points und Turbo Roaming und unterstützte die Einführung eines AMR für den Transport von QS-Proben: Die Zeit pro QS-Runde sank von 20 auf 10 Minuten.",
-        "Entwickelte ein AGV-Steuerungs- und Navigationssystem (Keyence-KV-8000-SPS, Hokuyo-LiDAR, Keyence-IV-3-Vision) für die linienausgelöste Materialbereitstellung; der tägliche Aufwand in der Produktionsplanung (PPC) sank von 8 auf 6,4 Stunden."
+        "Entwickelte ein AGV-Steuerungs- und Navigationssystem (Keyence-SPS, Hokuyo-LiDAR, Keyence-IV-Vision) für die linienausgelöste Materialbereitstellung; der tägliche Aufwand in der Produktionsplanung (PPC) sank von 8 auf 6,4 Stunden."
       ],
       "id": [
         "Mengimplementasikan MAC, platform IIoT terpusat yang menyatukan data produksi, mesin, AGV/AMR, dan energi dalam satu dashboard real-time untuk evaluasi produksi mingguan (tim dua orang).",
-        "Menghubungkan 13 mesin forging (masing-masing 33 parameter) dan 9 mesin heat treatment (masing-masing 28) dari beberapa merek PLC ke monitoring terpusat melalui OPC UA dan Modbus TCP, termasuk Siemens S7-1200 sebagai OPC UA server yang menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time.",
+        "Menghubungkan 13 mesin forging (masing-masing 33 parameter) dan 9 mesin heat treatment (masing-masing 28) dari beberapa merek PLC ke monitoring terpusat melalui OPC UA dan Modbus TCP, termasuk PLC Siemens SIMATIC S7-1500 sebagai OPC UA server yang menyediakan cycle time, jumlah produk, status gangguan, dan OEE mesin forging Hatebur secara real-time.",
         "Membangun sistem monitoring energi dengan 130 titik ukur (meter PM5500 dan ME96SSHB) yang menggantikan pencatatan meter manual (2 jam/hari) dan menyediakan data untuk pelaporan emisi CO2.",
         "Membangun jaringan wireless di seluruh pabrik dengan 25 access point Moxa dan Turbo Roaming, serta mendukung penerapan AMR untuk transport sampel QC yang memangkas waktu per putaran QC dari 20 menjadi 10 menit.",
-        "Membangun sistem kontrol dan navigasi AGV (PLC Keyence KV-8000, LiDAR Hokuyo, vision Keyence IV-3) untuk pengiriman material yang dipicu sinyal lini, sehingga beban kerja harian PPC turun dari 8 menjadi 6,4 jam."
+        "Membangun sistem kontrol dan navigasi AGV (PLC Keyence, LiDAR Hokuyo, vision Keyence IV) untuk pengiriman material yang dipicu sinyal lini, sehingga beban kerja harian PPC turun dari 8 menjadi 6,4 jam."
       ]
     }
   },

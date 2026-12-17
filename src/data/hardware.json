@@ -1,0 +1,133 @@
+[
+  {
+    "domain": {
+      "en": "PLC",
+      "de": "SPS",
+      "id": "PLC"
+    },
+    "lines": [
+      [
+        [
+          "Mitsubishi",
+          "MELSEC iQ-F, Q Series, iQ-R Series"
+        ]
+      ],
+      [
+        [
+          "KEYENCE",
+          "KV Nano, KV-7000, KV-8000 Series (+ KV-XLE02, XCM02, XD02)"
+        ]
+      ],
+      [
+        [
+          "Siemens",
+          "SIMATIC S7-1200, S7-300/400, S7-1500"
+        ]
+      ]
+    ]
+  },
+  {
+    "domain": "HMI",
+    "lines": [
+      [
+        [
+          "Mitsubishi",
+          "GOT1000, GOT2000"
+        ]
+      ],
+      [
+        [
+          "KEYENCE",
+          "VT Series (VT3 / VT5)"
+        ]
+      ],
+      [
+        [
+          "Siemens",
+          "SIMATIC HMI (KTP, TP, Comfort)"
+        ]
+      ]
+    ]
+  },
+  {
+    "domain": "IIoT & Gateway",
+    "lines": [
+      [
+        [
+          "KEYENCE",
+          "TR-W1000, NQ-MP8L"
+        ]
+      ],
+      [
+        [
+          "PUSR",
+          "USR-EG628"
+        ],
+        [
+          "PATLITE",
+          "WDR-LE-Z2 / Z2-PRO"
+        ]
+      ]
+    ]
+  },
+  {
+    "domain": {
+      "en": "Networking",
+      "de": "Netzwerktechnik",
+      "id": "Jaringan"
+    },
+    "lines": [
+      [
+        [
+          "Moxa",
+          "AWK-1131A, AWK-1137C, AWK-3252"
+        ]
+      ],
+      [
+        [
+          "PUSR",
+          "USR-W660"
+        ],
+        [
+          "Cisco",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "domain": {
+      "en": "Sensors, Vision & Power",
+      "de": "Sensorik, Vision & Energie",
+      "id": "Sensor, Vision & Daya"
+    },
+    "lines": [
+      [
+        [
+          "KEYENCE",
+          "IV-HG300CA, FD-H, FD-C"
+        ]
+      ],
+      [
+        [
+          "Hokuyo",
+          "UST-30LC-X01"
+        ],
+        [
+          "VIVOTEK",
+          "IB9369"
+        ]
+      ],
+      [
+        [
+          "Mitsubishi",
+          "ME96SSHB"
+        ],
+        [
+          "Schneider",
+          "PM5500"
+        ]
+      ]
+    ]
+  }
+]

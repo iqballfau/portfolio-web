@@ -16,7 +16,7 @@
     "hero": {
       "eyebrow": "OT/IT INTEGRATION ENGINEER",
       "tagline": "Machine connectivity, OPC UA, PLC and production data: I connect shop-floor machines to IT systems.",
-      "status": "Available from 09/2027 · open to relocation across Germany",
+      "status": "Open to relocation across Germany",
       "ctaProjects": "View case studies",
       "ctaCV": "Download CV",
       "greeting": "hi, i’m"
@@ -34,7 +34,10 @@
     },
     "skills": {
       "label": "REC.04 — SKILLS",
-      "heading": "Technical skills"
+      "heading": "Technical skills",
+      "hardwareHeading": "System domains & hardware",
+      "hardwareDomain": "System Domain",
+      "hardwareBrands": "Brands & Hardware"
     },
     "experience": {
       "label": "REC.03 — EXPERIENCE",
@@ -123,7 +126,7 @@
       },
       "projects": {
         "title": "Projects — Iqbal Fauzan",
-        "description": "OT/IT integration projects by Iqbal Fauzan: four case studies (IIoT platform, OPC UA on Siemens S7-1200, energy monitoring, heat treatment) and nine projects in short form."
+        "description": "OT/IT integration projects by Iqbal Fauzan: four case studies (IIoT platform, OPC UA machine connectivity, energy monitoring, heat treatment) and nine projects in short form."
       },
       "project": {
         "title": "Project detail — Iqbal Fauzan"
@@ -167,7 +170,7 @@
     "hero": {
       "eyebrow": "OT/IT INTEGRATION ENGINEER",
       "tagline": "Maschinenanbindung, OPC UA, SPS und Produktionsdaten: Ich verbinde Maschinen der Fertigung mit IT-Systemen.",
-      "status": "Verfügbar ab 09/2027 · umzugsbereit innerhalb Deutschlands",
+      "status": "Umzugsbereit innerhalb Deutschlands",
       "ctaProjects": "Fallstudien ansehen",
       "ctaCV": "Lebenslauf herunterladen",
       "greeting": "hallo, ich bin"
@@ -185,7 +188,10 @@
     },
     "skills": {
       "label": "REC.04 — FÄHIGKEITEN",
-      "heading": "Technische Fähigkeiten"
+      "heading": "Technische Fähigkeiten",
+      "hardwareHeading": "Systembereiche & Hardware",
+      "hardwareDomain": "Systembereich",
+      "hardwareBrands": "Hersteller & Hardware"
     },
     "experience": {
       "label": "REC.03 — ERFAHRUNG",
@@ -274,7 +280,7 @@
       },
       "projects": {
         "title": "Projekte — Iqbal Fauzan",
-        "description": "OT/IT-Integrationsprojekte von Iqbal Fauzan: vier Fallstudien (IIoT-Plattform, OPC UA auf Siemens S7-1200, Energiemonitoring, Wärmebehandlung) und neun Projekte in Kurzform."
+        "description": "OT/IT-Integrationsprojekte von Iqbal Fauzan: vier Fallstudien (IIoT-Plattform, OPC-UA-Maschinenanbindung, Energiemonitoring, Wärmebehandlung) und neun Projekte in Kurzform."
       },
       "project": {
         "title": "Projektdetails — Iqbal Fauzan"
@@ -318,7 +324,7 @@
     "hero": {
       "eyebrow": "OT/IT INTEGRATION ENGINEER",
       "tagline": "Konektivitas mesin, OPC UA, PLC, dan data produksi: saya menghubungkan mesin di lantai produksi dengan sistem IT.",
-      "status": "Tersedia mulai 09/2027 · bersedia pindah ke seluruh Jerman",
+      "status": "Bersedia pindah ke seluruh Jerman",
       "ctaProjects": "Lihat studi kasus",
       "ctaCV": "Unduh CV",
       "greeting": "hai, saya"
@@ -336,7 +342,10 @@
     },
     "skills": {
       "label": "REC.04 — KEAHLIAN",
-      "heading": "Keahlian teknis"
+      "heading": "Keahlian teknis",
+      "hardwareHeading": "Domain sistem & hardware",
+      "hardwareDomain": "Domain Sistem",
+      "hardwareBrands": "Merek & Hardware"
     },
     "experience": {
       "label": "REC.03 — PENGALAMAN",
@@ -425,7 +434,7 @@
       },
       "projects": {
         "title": "Project — Iqbal Fauzan",
-        "description": "Project integrasi OT/IT oleh Iqbal Fauzan: empat studi kasus (platform IIoT, OPC UA pada Siemens S7-1200, monitoring energi, heat treatment) dan sembilan project dalam bentuk ringkas."
+        "description": "Project integrasi OT/IT oleh Iqbal Fauzan: empat studi kasus (platform IIoT, konektivitas mesin OPC UA, monitoring energi, heat treatment) dan sembilan project dalam bentuk ringkas."
       },
       "project": {
         "title": "Detail project — Iqbal Fauzan"
