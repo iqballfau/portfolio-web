@@ -8,18 +8,10 @@ Setiap item berisi lokasi, masalah, langkah atau pertanyaan tertutup, dan versi 
 
 1. **Tutup akses file pribadi di Google Drive** · MENUNGGU SAYA · 2026-12-16 (segera)
    - Situs tidak lagi menautkan ijazah, sertifikat, atau surat penyetaraan, tetapi file di Drive masih "anyone with the link" dan URL-nya masih ada di riwayat git repo publik ini. Ubah berbagi kelima file itu (ijazah, surat penyetaraan, dua sertifikat BNSP, KRAI) menjadi "Restricted" (scan ijazah memuat NIK dan data lahir).
-2. **Teks di dalam gambar proyek** · MENUNGGU SAYA · 2026-12-18
-   - Status: gambar baru PRJ-01 s.d. PRJ-13 dari pemilik sudah dipasang (original 2304x1728 di `src/images/originals/assets/images/pictpro/PRJ-xx.png`, varian 768/1535 di `assets/images/pictpro/`, kartu OG ikut diperbarui).
-   - Tinjau ulang teks di dalam gambar (tidak bisa diperiksa otomatis oleh `verify`):
-     - PRJ-01: salah ketik ("Mitaubishi", "Reyence", "Grobal HQ (Jepan)", dll.); "MQTT Broker" di jalur utama, sedangkan teks proyek menyebut Node-RED; "HQ Japan" dapat mengarah ke identitas perusahaan.
-     - PRJ-02: kata "predictive" (istilah terlarang di situs).
-     - PRJ-03: "13 Forging Machines" untuk Hatebur belum dikonfirmasi sumber; tidak ada Node-RED.
-     - PRJ-04: salah ketik ("Furging, hesting", "machinary clasters").
-     - PRJ-05: "IO-Link" dan "custom middleware" tidak ada di sumber (teks proyek: Node-RED).
-     - PRJ-06: "AMR Fleet Management", "4 active AMRs", pelatihan operator tidak ada di sumber.
-     - PRJ-07: "<50ms roaming", "Zero dropped packets", "IP30/68" tidak ada di sumber.
-     - PRJ-08: label "PRJ07", "2 AGV types", "gate integration", "6.4h / shift" (sumber: per hari), salah ketik.
-   - Langkah setelah gambar diperbaiki: ganti original di `src/images/originals/assets/images/pictpro/PRJ-xx.png`, lalu `npm run images && npm run og && npm run build && npm run verify`.
+2. **Teks di dalam gambar proyek** · SELESAI · 2026-12-18
+   - Gambar PRJ-01 s.d. PRJ-07 diganti dengan versi revisi pemilik (dipasang apa adanya, atas permintaan pemilik). PRJ-08 s.d. PRJ-13 tetap.
+   - PRJ-08: "2 AGV types: fork & towing" dikonfirmasi benar oleh pemilik.
+   - Langkah bila gambar diganti lagi: original di `src/images/originals/assets/images/pictpro/PRJ-xx.png`, lalu `npm run images && npm run og && npm run build && npm run verify`.
 3. **Gambar proyek yang belum ada** · SELESAI · 2026-12-18
    - Semua 13 proyek kini punya gambar (PRJ-05, 07, 08, 10, 12, 13 ditambahkan).
 4. **Perbaikan di sisi profil Upwork** · MENUNGGU SAYA · 2026-12-15 (dicatat di `docs/upwork-reference.md`)
