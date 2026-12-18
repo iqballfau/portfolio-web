@@ -304,7 +304,7 @@ async function extraBrowserChecks({ newPage, ok, section, BASE }) {
     const firstVisible = r.imgs.filter((i) => i.top < 800 && i.src)[0];
     if (firstVisible)
       ok(firstVisible.lazy !== "lazy" && firstVisible.prio === "high", `${path}: above-the-fold image not lazy + fetchpriority=high (${JSON.stringify(firstVisible)})`);
-    if (path === "/") ok(/profile-960\.avif$/.test(r.imgs[0].src), `${path} @${width}x2: hero uses 960 AVIF (${r.imgs[0].src})`);
+    if (path === "/") ok(/profile-960\.avif(\?v=\w+)?$/.test(r.imgs[0].src), `${path} @${width}x2: hero uses 960 AVIF (${r.imgs[0].src})`);
     console.log(`  ${path} @${width}: ${(r.total / 1024).toFixed(0)} KB, ${r.n + 1} requests`);
     await ctx.close();
   }

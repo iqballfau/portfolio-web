@@ -83,7 +83,9 @@ async function imageManifest() {
     const out = [];
     for (const f of readdirSync(dir)) {
       const m = f.match(re);
-      if (m) out.push({ src: rel(join(dir, f)), ...(await dims(join(dir, f))) });
+      // ?v=<content hash>: image names are stable and cached for 30 days,
+      // so a replaced image needs a new URL to reach returning visitors.
+      if (m) out.push({ src: `${rel(join(dir, f))}?v=${hash(readFileSync(join(dir, f)))}`, ...(await dims(join(dir, f))) });
     }
     return out.sort((a, b) => a.width - b.width);
   };
